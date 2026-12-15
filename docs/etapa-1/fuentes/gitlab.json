@@ -1,0 +1,202 @@
+{
+  "fuente": "gitlab",
+  "fecha": "2026-11-29",
+  "estado": "pendiente",
+  "motivo": "Revisión documental completada. La prueba manual de descubrimiento del proyecto, búsqueda del archivo y segunda página queda pendiente de confirmar la instancia, la cuenta, la muestra, el permiso de lectura y la cuota o el gasto aplicable. La decisión 3 de la etapa 0 sigue pendiente y el registro de GitLab indica que no hay gasto autorizado.",
+  "plan": {
+    "desconocido": "La etapa 0 prevé la Cuenta GitLab del propietario. Falta confirmar la instancia y su oferta (GitLab.com, Self-Managed o Dedicated), el plan vigente del grupo o la instancia, la versión cuando corresponda y la modalidad de lectura autorizada (REST autenticada o web)."
+  },
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "Descubrimiento de proyectos. Search API con scope=projects requiere autenticación. Projects API también permite listar por término y documenta acceso anónimo con campos reducidos para proyectos públicos. Contenido. Search API con scope=blobs requiere autenticación, incluso para la muestra pública. En la web hay controles propios de acceso y alcance. Self-Managed permite restringir la búsqueda web anónima y desactivar ámbitos globales. La lectura con la cuenta prevista está pendiente para las dos operaciones.",
+    "evidencia": ["search-api", "projects-api", "busqueda-web", "pruebas-etapa-0", "decisiones-etapa-0"]
+  },
+  "resultado_esperado": {
+    "desconocido": "Falta aprobar el proyecto público propio o autorizado (URL y ruta con espacio de nombres), el archivo inocuo (ruta, rama o referencia y marcador exclusivo de su contenido) y las consultas. En descubrimiento se espera el proyecto conocido, con su ID, ruta con espacio de nombres y URL según la modalidad. En búsqueda de contenido se espera una coincidencia del marcador dentro del archivo, con proyecto, ruta y referencia devuelta o URL si está disponible. Cualquier prueba autorizada por grupo o instancia tendrá su propio ID de muestra y dejará constancia del ámbito, la consulta y el motor."
+  },
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "Comprobación manual pendiente. Una coincidencia de contenido obtenida desde el proyecto acredita únicamente ese proyecto, con la cuenta, instancia, modalidad y referencia registradas. Una coincidencia obtenida por grupo acredita el grupo consultado. Si ampliar el alcance exige otro plan o instancia, el propietario debe decidir si acepta el ámbito disponible o autoriza evaluar otra modalidad y su gasto. Registrar como vacío una respuesta válida sin elementos ni señales de continuación, error o recorte. Si hay elementos sin la muestra esperada, registrar ese hecho y el alcance recorrido. Usar restringido ante una limitación confirmada de permisos, ámbito, índice o cuota, incluido un 429 cuando el proveedor indica ese límite. Usar fallo ante un error de consulta, transporte o servicio que impida obtener resultados. Usar parcial cuando se obtengan resultados pero quede una continuación, un recorte documentado o una interrupción antes de completar la lectura. No constan resultados simulados ni en vivo.",
+    "documentada": "Proyectos. En Free, Premium y Ultimate, la búsqueda básica de proyectos está documentada a nivel de instancia y grupo, con los ámbitos habilitados y la visibilidad aplicable. Por REST se puede usar GET /api/v4/search con scope=projects, o GET /api/v4/projects con search y visibility=public. Projects API coteja nombre, ruta o descripción. Abrir un proyecto conocido por ID o ruta acredita su acceso directo. El descubrimiento se comprueba mediante una consulta de búsqueda.\nContenido. En Free, Premium y Ultimate, la búsqueda básica de código se limita al proyecto y GitLab la usa en la web para ramas distintas de la predeterminada. En REST, GET /api/v4/projects/:id/search con scope=blobs admite ref y puede devolver coincidencias de nombre de archivo y de contenido. La coincidencia del marcador dentro del contenido es la evidencia esperada. Por grupo e instancia, la referencia de Search API condiciona scope=blobs a Premium o Ultimate y a la disponibilidad de búsqueda avanzada o exacta.\nInstancias y motores. La avanzada (search_type=advanced) cubre código de la rama predeterminada e indexada. En GitLab.com está habilitada por defecto en suscripciones de pago y en Self-Managed requiere habilitación administrativa e indexación. La exacta (search_type=zoekt) se documenta para Premium y Ultimate en GitLab.com y Self-Managed, también para la rama predeterminada. GitLab.com la habilita por defecto en suscripciones de pago y Self-Managed requiere Zoekt habilitado. GitLab.com documenta código por proyecto y por grupo cuando corresponde, con el ámbito global de código deshabilitado tanto en avanzada como en exacta. En Self-Managed, el ámbito global de código depende del motor habilitado, del índice y de los ajustes administrados. GitLab Dedicated es una oferta Ultimate con búsqueda avanzada gestionada y habilitada por defecto. La documentación de avanzada contempla búsqueda global dentro de esa instancia, sujeta a los ámbitos habilitados y a la cobertura del índice. En todos los casos el ámbito se circunscribe a la instancia consultada.",
+    "observada": []
+  },
+  "paginacion": "Search API usa paginación por desplazamiento con page (1 por defecto) y per_page (20 por defecto, máximo 100 en la referencia REST). Link con rel=next señala continuación y x-next-page puede indicarla cuando está presente. La falta de continuación en una respuesta válida marca el fin de lo que el proveedor entrega para esa consulta y motor. Algunos encabezados de totales pueden omitirse. La búsqueda avanzada limita la recuperación a 10 000 resultados según page × per_page y devuelve una página vacía sin next al rebasar el tope. Ese tope específico corresponde a avanzada. Projects API también admite paginación por clave para su listado. La comprobación está pendiente. En REST se registrarán cantidad y señal de continuación de la primera página y, si la misma consulta autorizada ofrece una segunda, se comprobará únicamente esa segunda página. En la web se registrará el control de continuación visible para la consulta. Si la segunda deja continuación, la cobertura de la lectura se registrará como parcial.",
+  "cuotas": [
+    {
+      "limite": 100,
+      "unidad": "peticiones",
+      "periodo": "minuto",
+      "ambito": "GitLab.com. Límite vigente publicado para la API de búsqueda avanzada, por proyecto o por grupo. Se aplica por usuario y también por IP.",
+      "referencia": "cuotas-gitlab-com"
+    },
+    {
+      "limite": 2000,
+      "unidad": "peticiones",
+      "periodo": "10 minutos",
+      "ambito": "GitLab.com. Límite publicado para el listado de Projects API (GET /api/v4/projects).",
+      "referencia": "cuotas-gitlab-com"
+    },
+    {
+      "limite": 400,
+      "unidad": "peticiones",
+      "periodo": "10 minutos",
+      "ambito": "GitLab.com. Listado de Projects API sin autenticar, por IP.",
+      "referencia": "cuotas-gitlab-com"
+    },
+    {
+      "limite": 30,
+      "unidad": "peticiones",
+      "periodo": "minuto",
+      "ambito": "GitLab Self-Managed. Valor por defecto documentado para el límite de búsqueda de un usuario autenticado. El límite efectivo depende de la instancia.",
+      "referencia": "cuotas-self-managed"
+    },
+    {
+      "limite": {"desconocido": "Falta identificar el tamaño de la arquitectura de la instancia Dedicated si se elige esa oferta."},
+      "unidad": "peticiones",
+      "periodo": "minuto",
+      "ambito": "GitLab Dedicated. Límites de usuario autenticado que GitLab fija por tamaño de arquitectura y por separado para API y web.",
+      "referencia": "cuotas-dedicated"
+    }
+  ],
+  "condiciones": "Para lecturas automatizadas por API, GitLab exige cumplir los requisitos de acceso, proteger los tokens y respetar los límites. Sus términos restringen la recopilación o extracción masiva, incluida la exportación sistemática, salvo cuando la ley aplicable la permita. Los términos del sitio restringen la extracción de contenido salvo permiso de la licencia aplicable. Para la prueba prevista se requiere una lectura acotada de la muestra autorizada y evidencia depurada. En GitLab.com, respetar Retry-After si se recibe y registrar cualquier 429 sin guardar el cuerpo íntegro. La cuota efectiva y el costo para la cuenta prevista quedan por confirmar. Los límites por plan identificados como propuestos por GitLab.com quedan fuera de las cifras vigentes de esta ficha.",
+  "tarifa": [
+    {
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {"desconocido": "El precio público de Free es cero y la página no detalla tratamiento fiscal para ese plan."},
+      "unidad": "usuario al mes en GitLab Free, referencia de suscripción",
+      "fecha": "2026-11-29",
+      "referencia": "precios"
+    },
+    {
+      "importe": 29,
+      "moneda": "USD",
+      "impuestos": "El precio publicado puede estar sujeto a impuestos locales y retenciones aplicables.",
+      "unidad": "usuario al mes en GitLab Premium, con facturación anual",
+      "fecha": "2026-11-29",
+      "referencia": "precios"
+    },
+    {
+      "importe": {"desconocido": "GitLab Ultimate se ofrece por cotización. Falta cotización si el propietario decide evaluar ese plan."},
+      "moneda": {"desconocido": "Falta la moneda de una cotización aplicable."},
+      "impuestos": {"desconocido": "Falta el tratamiento fiscal de una cotización aplicable."},
+      "unidad": {"desconocido": "Falta la unidad y periodicidad de una cotización aplicable."},
+      "fecha": "2026-11-29",
+      "referencia": "precios"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "search-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/api/search/",
+      "resumen": "Documenta autenticación, ámbitos por instancia, grupo y proyecto, scope=projects, scope=blobs, campos de respuesta y paginación con el tope de avanzada."
+    },
+    {
+      "id": "projects-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/api/projects/#list-all-projects",
+      "resumen": "Documenta la consulta por metadatos, el filtro de visibilidad pública, el acceso anónimo limitado y la paginación del listado."
+    },
+    {
+      "id": "busqueda-web",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/user/search/",
+      "resumen": "Explica ámbitos de búsqueda básica, prioridad de motores, uso en ramas distintas de la predeterminada y controles de acceso en Self-Managed."
+    },
+    {
+      "id": "avanzada",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/user/search/advanced_search/",
+      "resumen": "Indica planes, habilitación por oferta, cobertura de la rama predeterminada y exclusión de código del ámbito global de GitLab.com."
+    },
+    {
+      "id": "exacta",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/user/search/exact_code_search/",
+      "resumen": "Indica planes y ofertas de Zoekt, requisito de habilitación en Self-Managed, rama predeterminada y exclusión del ámbito global de GitLab.com."
+    },
+    {
+      "id": "oferta-dedicated",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/administration/dedicated/#use-platform-tools",
+      "resumen": "Identifica Dedicated como oferta Ultimate de instancia exclusiva y documenta búsqueda avanzada gestionada y disponible por defecto."
+    },
+    {
+      "id": "paginacion-rest",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/api/rest/#pagination",
+      "resumen": "Describe desplazamiento, tamaños de página, Link, encabezados adicionales y paginación por clave."
+    },
+    {
+      "id": "cuotas-gitlab-com",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/user/gitlab_com/rate_limits/",
+      "resumen": "Publica límites vigentes de búsqueda y listado, distingue límites por plan aún propuestos y explica cómo tratar 429 y Retry-After."
+    },
+    {
+      "id": "cuotas-self-managed",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/administration/instance_limits/#search-rate-limit",
+      "resumen": "Publica los valores por defecto del límite de búsqueda para usuarios autenticados y anónimos en Self-Managed."
+    },
+    {
+      "id": "cuotas-dedicated",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/administration/dedicated/user_rate_limits/",
+      "resumen": "Vincula los límites de peticiones API y web al tamaño de la arquitectura de la instancia Dedicated."
+    },
+    {
+      "id": "terminos-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://handbook.gitlab.com/handbook/legal/api-terms/",
+      "resumen": "La sección 1.3 establece requisitos de acceso, protección de tokens, respeto de cuotas y restricciones de uso y recopilación masiva."
+    },
+    {
+      "id": "terminos-web",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://handbook.gitlab.com/handbook/legal/policies/website-terms-of-use/",
+      "resumen": "La sección 3.2 restringe la extracción y reproducción de contenido del sitio, con la excepción indicada para las licencias aplicables."
+    },
+    {
+      "id": "precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://about.gitlab.com/pricing/",
+      "resumen": "Publica Free a $0 por usuario al mes, Premium a $29 por usuario al mes con facturación anual y Ultimate por cotización. La sección Payments and Pricing indica que pueden aplicar impuestos locales y retenciones. Son precios de suscripción. Falta confirmar el costo aplicable a la cuenta y operación de prueba."
+    },
+    {
+      "id": "moneda-premium",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://about.gitlab.com/de-de/blog/gitlab-18-10-agentic-ai-now-open-to-even-more-teams-on-gitlab/",
+      "resumen": "GitLab identifica expresamente como USD la moneda del precio de referencia de Premium de 29 por usuario al mes."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md",
+      "resumen": "La fila de GitLab deja pendientes la instancia, el plan, el proyecto, el archivo, el permiso, la cuota y el gasto."
+    },
+    {
+      "id": "decisiones-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/decisiones.md",
+      "resumen": "La decisión 3 sigue pendiente y exige confirmar acceso, muestra, autorización y gasto por fuente."
+    }
+  ]
+}

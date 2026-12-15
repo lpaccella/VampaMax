@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit schedule for {{ company.name }} | VampaMax</title>
+</head>
+<body>
+    <main>
+        <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
+        <h1>Edit monitoring schedule</h1>
+        <p>Monitor {% if company.monitor_active %}active{% elif company.monitor_next_due_at %}paused{% else %}inactive{% endif %}</p>
+        {% if next_due_local %}
+            {% load tz %}
+            {% timezone company.time_zone %}
+            <p>Next due {{ next_due_local|date:"Y-m-d H:i:s O" }} ({{ company.time_zone }})</p>
+            {% endtimezone %}
+        {% endif %}
+        <form method="post" action="{% url 'companies:schedule' company.pk %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" name="action" value="save">Save schedule</button>
+            <button type="submit" name="action" value="activate">Save and activate</button>
+        </form>
+        {% if company.monitor_next_due_at %}
+        <form method="post" action="{% url 'companies:schedule' company.pk %}">
+            {% csrf_token %}
+            {% if company.monitor_active %}
+            <button type="submit" name="action" value="pause">Pause monitor</button>
+            {% else %}
+            <button type="submit" name="action" value="resume">Resume monitor</button>
+            {% endif %}
+        </form>
+        {% endif %}
+    </main>
+</body>
+</html>

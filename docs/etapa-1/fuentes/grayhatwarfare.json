@@ -1,0 +1,192 @@
+{
+  "fuente": "grayhatwarfare",
+  "fecha": "2026-11-29",
+  "estado": "probado",
+  "motivo": "La cuenta Premium de pruebas devolvió por la API v2 los metadatos de la muestra pública de NOAA en el bucket y la ruta esperados. El resultado acredita la búsqueda de esa referencia de AWS dentro del índice.",
+  "plan": "Premium, según confirmación del propietario de la cuenta de pruebas.",
+  "acceso": {
+    "estado": "probado",
+    "detalle": "La referencia de Buckets API v2 usa la grafía Grayhatwarfare en el título y la FAQ oficial usa GrayhatWarfare. La ficha usa el ID grayhatwarfare del contrato de etapa 1. La referencia de v1 remite a la v2. La cuenta Premium de pruebas, autenticada con Authorization: Bearer, recibió HTTP 200 de GET /api/v2/files con los metadatos esperados. La lectura anterior de GET /api/v2/stats también devolvió HTTP 200. Registered ofrece acceso básico con límites de cobertura y resultados. Premium amplía la cobertura y los filtros. Enterprise añade paginación por cursor.",
+    "evidencia": ["buckets-api-v2", "buckets-api-v1", "planes", "faq", "pruebas-etapa-0", "decisiones-etapa-0", "grayhatwarfare-stats-20261129", "grayhatwarfare-noaa-20261129"]
+  },
+  "resultado_esperado": [
+    {
+      "muestra": "noaa-ghcn-inventory",
+      "descripcion": "Metadatos de ghcnd-inventory.txt en el bucket noaa-ghcn-pds, inventario público de estaciones del conjunto GHCN-D de NOAA publicado bajo CC0."
+    }
+  ],
+  "cobertura": {
+    "estado": "probado",
+    "detalle": "La API devolvió una coincidencia en el bucket y la ruta de la muestra pública GHCN-D de NOAA. La fila de Azure Blob Storage aportada por el propietario permanece documentada como transcripción depurada. Ante una consulta autorizada, registrar vacío si la respuesta válida devuelve files vacío y meta.results igual a cero sin aviso de restricción. Registrar restringido si la respuesta acredita un límite de acceso, plan, filtros o cuota. Registrar fallo si se carece de datos utilizables por un error. Registrar parcial si se obtienen datos y queda continuación sin recorrer.",
+    "documentada": "Buckets indexa archivos y contenedores de almacenamiento en nube accesibles públicamente que el proveedor descubrió. La tabla consultada indica unos 2 900 millones de archivos consultables en Registered y 19 500 millones en Premium y Enterprise. La disponibilidad depende del índice y del plan. El esquema de files documenta id, bucket, bucketId, filename, fullPath, url, size en bytes, type y lastModified como marca Unix de última modificación. La fecha de modificación y la fecha de consulta se registran por separado de la de publicación. El proveedor avisa de que id y bucketId pueden cambiar cuando actualiza el índice. La URL devuelta se registra como metadato de la muestra, sin abrirla.",
+    "observada": [
+      {
+        "muestra": "noaa-ghcn-inventory",
+        "consulta": "GET /api/v2/files con buckets=noaa-ghcn-pds.s3.amazonaws.com, keywords=ghcnd-inventory.txt, start=0 y limit=1",
+        "resultado": "encontrado",
+        "detalle": "HTTP 200, meta.results=1 y un elemento coincidente por bucket y ruta, sin aviso en meta.notice. La respuesta dio id 15802840384, bucketId 617236, size 36400398, type aws y lastModified 1793250326 en formato Unix. Se leyó una página del índice y el objeto quedó sin descargar.",
+        "referencia_resultado": "noaa-ghcn-pds/ghcnd-inventory.txt",
+        "evidencia": "grayhatwarfare-noaa-20261129"
+      }
+    ]
+  },
+  "paginacion": "La API v2 usa offset por defecto. La primera página empieza en start=0. Comparar start más la cantidad de files con meta.results y revisar meta.notice para reconocer el fin o un tope del plan. Con continuación accesible y autorizada, repetir la consulta con los mismos filtros y limit y desplazar start para leer la segunda página. El recorrido por offset alcanza hasta 1 000 000 de resultados, sujeto a los topes del plan. Enterprise también admite paging-mode=scrolling y meta.nextScrollId para continuar. En la prueba de NOAA, la primera página devolvió el único resultado y agotó el conjunto. La segunda página no aplicó.",
+  "cuotas": [
+    {
+      "limite": 2000,
+      "unidad": "resultados listables",
+      "periodo": "por búsqueda o listado de archivos de un bucket",
+      "ambito": "Registered. La referencia v2 remite a los límites de búsqueda publicados para el plan.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 1000,
+      "unidad": "archivos",
+      "periodo": "por página",
+      "ambito": "Máximo documentado para limit en GET /api/v2/files. Valor predeterminado de 100 y restricciones del plan por separado.",
+      "referencia": "buckets-api-v2"
+    },
+    {
+      "limite": 1000000,
+      "unidad": "resultados recorribles",
+      "periodo": "por búsqueda",
+      "ambito": "Tope técnico de paginación por offset en GET /api/v2/files. Enterprise dispone además del modo por cursor.",
+      "referencia": "buckets-api-v2"
+    },
+    {
+      "limite": {"desconocido": "La referencia v2 y la tabla pública de planes consultadas no indican una cuota numérica de peticiones para esta lectura. Falta confirmar la tasa y la cuota incluidas de la cuenta prevista."},
+      "unidad": "peticiones API",
+      "periodo": {"desconocido": "Falta confirmar la ventana de la cuota de peticiones, si existe."},
+      "ambito": "Lectura del índice de Buckets con la cuenta prevista.",
+      "referencia": "buckets-api-v2"
+    }
+  ],
+  "condiciones": "La API autenticada figura como interfaz oficial del índice. La cláusula 5.3 de los términos generales limita el acceso a las interfaces provistas salvo acuerdo separado y restringe el acceso automatizado. Para el uso automatizado futuro queda por confirmar el alcance que cubren el plan y las condiciones aplicables a la cuenta. Los términos exigen atribución al usar material del proveedor. La prueba usó la cuenta Premium autorizada y un inventario de estaciones de NOAA publicado bajo CC0. Se realizó una lectura de metadatos en la API estándar, dentro del límite de dos páginas y costo adicional cero de la prueba. El saldo de créditos y la facturación no se midieron.",
+  "tarifa": [
+    {
+      "importe": 0,
+      "moneda": "EUR",
+      "impuestos": "Plan de registro gratuito.",
+      "unidad": "suscripción Registered",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 25,
+      "moneda": "EUR",
+      "impuestos": {"desconocido": "La tabla pública consultada no indica el tratamiento del IVA para la cuenta prevista."},
+      "unidad": "mes de Premium",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 80,
+      "moneda": "EUR",
+      "impuestos": {"desconocido": "La tabla pública consultada no indica el tratamiento del IVA para la cuenta prevista."},
+      "unidad": "mes de Enterprise a precio de referencia, mostrado junto al descuento",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 55,
+      "moneda": "EUR",
+      "impuestos": {"desconocido": "La tabla pública consultada no indica el tratamiento del IVA para la cuenta prevista."},
+      "unidad": "mes de Enterprise a precio promocional publicado",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "buckets-api-v2",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://buckets.grayhatwarfare.com/docs/api/v2",
+      "resumen": "Referencia oficial de Buckets v2. Documenta autenticación, filtro por bucket, campos de los archivos, límites de página y modalidades de paginación. El título usa Grayhatwarfare."
+    },
+    {
+      "id": "buckets-api-v1",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://buckets.grayhatwarfare.com/docs/api/v1",
+      "resumen": "Declara obsoleta la versión v1 de Buckets y dirige a la v2."
+    },
+    {
+      "id": "scrolling-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://buckets.grayhatwarfare.com/docs/api/v2/scrolling-api",
+      "resumen": "Guía de Enterprise para continuar con scroll-id, reconocer el fin y considerar la caducidad del cursor."
+    },
+    {
+      "id": "planes",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://buckets.grayhatwarfare.com/packages",
+      "resumen": "Compara cobertura, límites, acceso y créditos de los planes. Los importes mensuales son los publicados en la consulta e incluyen una oferta de Enterprise."
+    },
+    {
+      "id": "faq",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://grayhatwarfare.com/faq",
+      "resumen": "Usa la grafía GrayhatWarfare en el texto. Describe el alcance del índice de Buckets, la API REST autenticada y el uso de créditos."
+    },
+    {
+      "id": "terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://grayhatwarfare.com/terms",
+      "resumen": "Las secciones 4 y 5 tratan los límites de uso, las interfaces permitidas, la automatización y la atribución."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md",
+      "resumen": "La fila GreyHatWarfare deja pendientes el plan, el bucket, el objeto y el permiso. Registra que no hay gasto autorizado."
+    },
+    {
+      "id": "decisiones-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/decisiones.md",
+      "resumen": "La decisión 3 exige confirmar la cuenta, la muestra, la operación y el gasto antes de la prueba. El registro indica que la grafía del proyecto está pendiente de unificación."
+    },
+    {
+      "id": "grayhatwarfare-stats-20261129",
+      "tipo": "en vivo",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-1/decisiones.md#grayhatwarfare-stats-20261129",
+      "resumen": "Lectura autenticada de GET /api/v2/stats con HTTP 200 y estructura JSON de estadísticas agregadas."
+    },
+    {
+      "id": "grayhatwarfare-fila-aportada-20261129",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-1/decisiones.md#grayhatwarfare-fila-aportada-20261129",
+      "resumen": "Resumen depurado de una fila de la interfaz aportada por el propietario. Describe los campos visibles de una entrada de Azure Blob Storage."
+    },
+    {
+      "id": "noaa-ghcn-licencia",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://registry.opendata.aws/noaa-ghcn/",
+      "resumen": "Registro del conjunto GHCN-D de NOAA. Identifica el bucket público noaa-ghcn-pds y permite el uso del conjunto bajo CC0."
+    },
+    {
+      "id": "noaa-ghcn-inventario",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://github.com/awslabs/open-data-docs/tree/main/docs/noaa/noaa-ghcn",
+      "resumen": "Identifica la ruta ghcnd-inventory.txt y describe los períodos de observación registrados para cada estación y variable climática."
+    },
+    {
+      "id": "grayhatwarfare-noaa-20261129",
+      "tipo": "en vivo",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-1/decisiones.md#grayhatwarfare-noaa-20261129",
+      "resumen": "GET /api/v2/files autenticado con la cuenta Premium del propietario. HTTP 200 y una coincidencia validada para el bucket público y la ruta de la muestra NOAA."
+    }
+  ]
+}

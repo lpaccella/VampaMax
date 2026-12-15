@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New company | VampaMax</title>
+</head>
+<body>
+    <main>
+        <a href="{% url 'companies:list' %}">Companies</a>
+        <h1>New company</h1>
+        <form method="post" action="{% url 'companies:create' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Create company</button>
+        </form>
+    </main>
+</body>
+</html>

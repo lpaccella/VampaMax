@@ -1,0 +1,173 @@
+{
+  "fuente": "google",
+  "fecha": "2026-11-29",
+  "estado": "pendiente",
+  "motivo": "La revisión documental no confirmó una vía de búsqueda automatizada de toda la web disponible para VampaMax. Custom Search JSON API está cerrada a nuevos clientes y Google fija el cierre para el 1 de enero de 2027. El formulario oficial de interés para la solución de toda la web dejó de aceptar respuestas. El propietario debe decidir si busca acceso por otra vía autorizada, acepta una cobertura por dominios, aprueba otro proveedor o índice, o aplaza esta parte del alcance. Cualquier gasto requiere su aprobación.",
+  "plan": {
+    "desconocido": "Falta confirmar si la cuenta de búsqueda automatizada del propietario ya tiene acceso a Custom Search JSON API y un motor con el alcance requerido. Google deriva la solución de toda la web a un contacto comercial sin plan público confirmado para VampaMax."
+  },
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "Google documenta Custom Search JSON API como vía temporal para clientes existentes, con un motor Programmable Search Engine configurado y una clave de API. Se abrió el enlace público de contacto para la opción de toda la web y el formulario indicó que ya no recibe respuestas. Esa comprobación fue documental. La lectura con cuenta quedó pendiente porque no constan una modalidad habilitada, la URL y las consultas aprobadas, el permiso para la operación ni un tope autorizado, incluso si la lectura pudiera entrar en la cuota incluida.",
+    "evidencia": ["custom-search", "formulario-web", "pruebas-etapa-0"]
+  },
+  "resultado_esperado": {
+    "desconocido": "La etapa 0 prevé una página pública inocua, propia o autorizada, ya indexada. Faltan su URL de referencia, el literal acordado, la plantilla con {empresa} y {dominio} y los valores aprobados para expandirla. Para cada consulta se espera poder comprobar el texto recibido por el mecanismo y registrar si devuelve esa URL."
+  },
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "Fidelidad y recuperación pendientes de comprobación en vivo. Si se autoriza la prueba, comparar por separado el literal intacto y el texto que resulta de sustituir solo {empresa} y {dominio} con el valor que recibe el mecanismo, sin añadir filtros ni convertir el dominio en site:. En Custom Search JSON API, comparar el valor de q antes de codificarlo para el transporte con queries.request[0].searchTerms y anotar si la respuesta informa una corrección. Una coincidencia en esos metadatos acredita el texto registrado, mientras que la recuperación de la muestra se comprueba con items[].link para cada consulta. Registrar como vacío una respuesta válida sin resultados, como restringido un límite de acceso o cobertura confirmado, como fallo una lectura sin respuesta utilizable, y como parcial una lectura con continuación sin revisar o interrumpida tras obtener resultados. No se ejecutó ninguna consulta de muestra y no hay observaciones de esos tipos.",
+    "documentada": "Custom Search JSON API devuelve resultados del motor configurado. Los motores nuevos de Programmable Search Engine se configuran por sitios designados, con un máximo general de 50 dominios. Los motores existentes que ya tenían activada la búsqueda de toda la web pueden conservar esa opción hasta el 1 de enero de 2027. Google describe diferencias de cobertura y relevancia frente a Google Search. Google propone Vertex AI Search, ahora Agent Search, como alternativa para búsquedas en hasta 50 dominios definidos. Su API REST acepta una consulta de texto, con expansión desactivada por defecto y corrección ortográfica automática por defecto. Google menciona por separado una solución de toda la web. Quedan por confirmar sus condiciones de acceso, cobertura para la cuenta, tratamiento del literal y formato de resultados.",
+    "observada": []
+  },
+  "paginacion": "En Custom Search JSON API, queries.nextPage[0].startIndex indica el índice que se pasa a start para continuar. Si no aparece nextPage se alcanzó el fin de los resultados ofrecidos. Google documenta un máximo de 10 por página y hasta 100 por consulta. El total estimado no acredita una lectura completa. La comprobación en vivo quedó pendiente y se limitaría a la segunda página si la primera ofreciera continuación. El mecanismo de paginación de la solución de toda la web sigue sin confirmarse.",
+  "cuotas": [
+    {
+      "limite": 100,
+      "unidad": "consultas incluidas",
+      "periodo": "día",
+      "ambito": "Custom Search JSON API para clientes existentes hasta el cierre del 2027-01-01",
+      "referencia": "custom-search"
+    },
+    {
+      "limite": 10000,
+      "unidad": "consultas",
+      "periodo": "día",
+      "ambito": "Tope publicado de Custom Search JSON API con facturación habilitada para clientes existentes hasta el cierre del 2027-01-01",
+      "referencia": "custom-search"
+    },
+    {
+      "limite": {"desconocido": "Google no publica la cuota en la página de acceso a la solución de toda la web."},
+      "unidad": {"desconocido": "Falta conocer cómo mide el consumo la solución de toda la web."},
+      "periodo": {"desconocido": "Falta conocer la ventana de cuota de la solución de toda la web."},
+      "ambito": "Solución de búsqueda de toda la web mencionada por Google",
+      "referencia": "custom-search"
+    }
+  ],
+  "condiciones": "Custom Search JSON API exige aceptar los términos de Google APIs, Programmable Search Engine y los términos adicionales de la API. Las consultas adicionales requieren facturación habilitada. Para el buscador incorporado a un sitio, los términos de Programmable Search Engine restringen las consultas automatizadas y el almacenamiento persistente de resultados. Los términos generales de Google APIs limitan las copias permanentes y el tiempo de caché del contenido devuelto, salvo permiso expreso del titular o de la ley aplicable. La política de Google Search exige permiso expreso para automatizar el acceso a los resultados de la interfaz pública. Para la solución de toda la web quedan por confirmar la elegibilidad, el permiso para la búsqueda periódica, qué evidencia puede conservar el inventario y la aprobación del propietario.",
+  "tarifa": [
+    {
+      "importe": 5,
+      "moneda": "USD",
+      "impuestos": "El importe publicado excluye impuestos según los términos adicionales de Custom Search JSON API.",
+      "unidad": "1000 consultas adicionales a la cuota incluida de 100 consultas diarias (Custom Search JSON API para clientes existentes hasta el cierre del 2027-01-01)",
+      "fecha": "2026-11-29",
+      "referencia": "custom-search-precios"
+    },
+    {
+      "importe": {"desconocido": "La página oficial remite a un contacto para informarse sobre la solución de toda la web y el formulario enlazado está cerrado. Falta una tarifa oficial aplicable."},
+      "moneda": {"desconocido": "Falta conocer la moneda contractual de la solución de toda la web."},
+      "impuestos": {"desconocido": "Falta conocer el tratamiento fiscal de la solución de toda la web."},
+      "unidad": {"desconocido": "Falta conocer la unidad de cobro de la solución de toda la web."},
+      "fecha": {"desconocido": "Falta una tarifa oficial fechada para la solución de toda la web."},
+      "referencia": "custom-search"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "custom-search",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/v1/overview",
+      "resumen": "Custom Search JSON API está cerrada a clientes nuevos. La documentación fija el plazo de transición, describe los requisitos y cuotas de los clientes existentes y remite a un formulario para la solución de toda la web."
+    },
+    {
+      "id": "formulario-web",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.google.com/forms/d/e/1FAIpQLSfYcIpOzj57MoetWyeFpJf9Cf4yezG5HDq3VsqbJhlngp5pXw/viewform",
+      "resumen": "El enlace de la documentación oficial redirigió a la página de formulario cerrado, que indica que ya no acepta respuestas."
+    },
+    {
+      "id": "sitios-del-motor",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://support.google.com/programmable-search/answer/12397162",
+      "resumen": "Configuración por sitios designados y plazo de transición de los motores existentes con búsqueda de toda la web."
+    },
+    {
+      "id": "cobertura-del-motor",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://support.google.com/programmable-search/answer/4513751",
+      "resumen": "Programmable Search Engine prioriza los sitios elegidos y puede devolver solo un subconjunto del índice de Google."
+    },
+    {
+      "id": "agent-search",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse",
+      "resumen": "La guía de migración describe Agent Search como búsqueda sobre sitios definidos en un almacén de datos web."
+    },
+    {
+      "id": "agent-search-consulta",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results#rest",
+      "resumen": "La guía de consulta de Agent Search documenta el valor de texto y los ajustes de expansión y corrección ortográfica, incluida la corrección automática por defecto."
+    },
+    {
+      "id": "custom-search-consulta",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/v1/reference/rest/v1/cse/list",
+      "resumen": "El método documenta q como texto de búsqueda, los parámetros de filtro opcionales y los topes de paginación."
+    },
+    {
+      "id": "custom-search-respuesta",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/v1/reference/rest/v1/Search",
+      "resumen": "La respuesta documenta searchTerms, las correcciones, el total estimado, la continuación y los enlaces devueltos."
+    },
+    {
+      "id": "custom-search-paginacion",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/v1/using_rest#search_request_metadata",
+      "resumen": "La guía REST indica que el papel nextPage se omite al llegar a la última página disponible."
+    },
+    {
+      "id": "custom-search-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/v1/overview#pricing",
+      "resumen": "Precio publicado y cuota incluida para clientes existentes de Custom Search JSON API hasta el cierre."
+    },
+    {
+      "id": "custom-search-terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/terms",
+      "resumen": "Términos exigidos para la API. Los cargos se expresan en USD salvo acuerdo distinto y excluyen impuestos."
+    },
+    {
+      "id": "google-apis-terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/terms#e_prohibitions_on_content",
+      "resumen": "La sección 5.e establece límites al almacenamiento y a la conservación en caché del contenido devuelto por las APIs."
+    },
+    {
+      "id": "programmable-search-terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://support.google.com/programmable-search/answer/1714300",
+      "resumen": "Las secciones 1.3 y 1.4 de los términos del buscador incorporado al sitio regulan el origen de las consultas, la automatización y la persistencia de resultados."
+    },
+    {
+      "id": "google-search-politica",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/search/docs/essentials/spam-policies#machine-generated-traffic",
+      "resumen": "Google Search identifica como contrario a sus políticas el acceso automatizado a la búsqueda pública sin permiso expreso."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md#decisiones-pendientes-por-fuente",
+      "resumen": "El registro actual de Google deja pendientes la modalidad, la URL y las consultas, el permiso de lectura y el gasto permitido."
+    }
+  ]
+}

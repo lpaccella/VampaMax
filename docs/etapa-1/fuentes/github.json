@@ -1,0 +1,173 @@
+{
+  "fuente": "github",
+  "fecha": "2026-11-29",
+  "estado": "pendiente",
+  "motivo": "Se documentaron por separado la búsqueda REST de repositorios, la búsqueda REST de código y GitHub Code Search en la web. Faltan la cuenta o modalidad autorizada, el repositorio y el archivo de muestra, la operación y el consumo permitido. La referencia de otra cuenta depende de la autorización de su titular. La recuperación de las muestras y la segunda página siguen pendientes.",
+  "plan": {
+    "desconocido": "La cuenta GitHub del propietario figura como prevista en la etapa 0. Faltan confirmar su plan, la modalidad de autenticación de lectura y la cuota disponible para la prueba."
+  },
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "Repositorios públicos por REST. GitHub documenta acceso con o sin autenticación. Código público por REST. La descripción de Search code y el anuncio oficial exigen autenticación, mientras que la sección de tokens de la misma referencia indica que se puede consultar sin autenticar para recursos públicos. Se toma la modalidad autenticada como referencia documental para la prueba prevista y queda sin confirmar el acceso anónimo a ese endpoint. Código en la web. GitHub exige iniciar sesión, también para repositorios públicos. No consta autorización para realizar las lecturas con la cuenta prevista.",
+    "evidencia": ["rest-repositorios", "rest-codigo", "cambio-rest-codigo", "web-codigo", "pruebas-etapa-0"]
+  },
+  "resultado_esperado": {
+    "desconocido": "Faltan aprobar la URL del repositorio público propio, la ruta y URL del archivo inocuo y las consultas que deben encontrarlos. Para repositorios por REST se espera el nombre completo y el enlace del repositorio. Para código por REST se espera el repositorio, la ruta y el enlace del archivo. Si el titular de otra cuenta autoriza una referencia equivalente, registrar su repositorio y URL y separar el publicador de la empresa relacionada, con la evidencia de esa relación. Cualquier coincidencia en la web se atribuirá a la modalidad web."
+  },
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "Revisión documental únicamente. Ninguna modalidad se consultó contra una muestra, por lo que sigue pendiente saber cuál devuelve el repositorio, el archivo o la referencia de otro publicador. En una lectura autorizada, registrar la modalidad, la consulta y la referencia devuelta. Una respuesta válida sin elementos y sin señal de parcialidad se registra como vacío. Una limitación confirmada de acceso, índice o cuota se registra como restringido con su motivo. Un error de transporte, del servicio o de validación de la consulta se registra como fallo y se conserva su causa. Una respuesta con incomplete_results igual a true, una continuación sin leer o una interrupción tras obtener resultados se registra como parcial. Una respuesta con elementos que no incluye la muestra se describe como tal.",
+    "documentada": "REST de repositorios (GET /search/repositories) permite descubrir repositorios por nombre, descripción y otros campos según la consulta, incluido README. REST de código (GET /search/code) busca coincidencias en archivos con la sintaxis de búsqueda anterior. Solo considera la rama por defecto y archivos menores de 384 KB. GitHub también documenta restricciones de indexación para repositorios archivados, de gran tamaño o sin actividad reciente y condiciones específicas para forks. En la web, la búsqueda de repositorios consulta por defecto nombre, descripción y temas, con la opción de buscar en README. GitHub Code Search en la web usa su propia sintaxis e índice. Busca en ramas por defecto y excluye, entre otros, binarios, código generado y archivos de más de 350 KiB. GitHub describe esa cobertura como no exhaustiva y limita la búsqueda web de código a 100 resultados en cinco páginas. La recuperación en una modalidad acredita únicamente esa modalidad.",
+    "observada": []
+  },
+  "paginacion": "Para ambos endpoints REST, la página por defecto devuelve hasta 30 elementos y per_page admite hasta 100. GitHub publica un máximo de 1000 resultados por consulta REST y un máximo de 4000 repositorios considerados según los filtros. La cabecera Link con rel=next indica la continuación. Su ausencia marca el fin de lo que la API ofrece para esa respuesta, sujeto al tope de resultados y a incomplete_results. La comprobación de cada modalidad REST queda pendiente. En la prueba autorizada, registrar la presencia o ausencia de rel=next en la primera página y, si existe, comprobar solo la segunda dentro de la misma consulta autorizada. Anotar el número de elementos y si queda continuación o hay señal de parcialidad. Para código en la web, las cinco páginas son el máximo documentado y su navegación tampoco se observó.",
+  "cuotas": [
+    {
+      "limite": 30,
+      "unidad": "peticiones",
+      "periodo": "minuto",
+      "ambito": "REST autenticada. Búsqueda de repositorios dentro de la cuota compartida search, que excluye código.",
+      "referencia": "rest-cuotas"
+    },
+    {
+      "limite": 10,
+      "unidad": "peticiones",
+      "periodo": "minuto",
+      "ambito": "REST sin autenticar. Límite de búsqueda aplicable a la consulta pública de repositorios.",
+      "referencia": "rest-cuotas"
+    },
+    {
+      "limite": 10,
+      "unidad": "peticiones",
+      "periodo": "minuto",
+      "ambito": "REST autenticada. Búsqueda de código con cuota propia code_search.",
+      "referencia": "rest-cuotas"
+    }
+  ],
+  "condiciones": "El uso de la API está sujeto a la sección H de los términos de GitHub y a sus políticas de privacidad y uso aceptable. GitHub restringe las solicitudes excesivas, compartir tokens para superar cuotas y el uso de los datos para spam. También aplica límites secundarios. La cuota efectiva de la cuenta queda pendiente. GitHub recomienda consultar las cabeceras x-ratelimit-* para identificar el recurso, el saldo y el reinicio, y respetar Retry-After cuando se aplique. La eventual lectura se acota al repositorio y archivo de muestra autorizados, con sus identificadores y enlaces registrados como evidencia depurada.",
+  "tarifa": [
+    {
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {"desconocido": "La página de precios no especifica tratamiento fiscal para el plan gratuito."},
+      "unidad": "mes de GitHub Free, plan de referencia documental para cuentas personales y organizaciones",
+      "fecha": "2026-11-29",
+      "referencia": "precios-github"
+    },
+    {
+      "importe": {"desconocido": "No se identificó una tarifa pública por petición para estos endpoints. Falta confirmar el plan y cualquier costo aplicable a la cuenta prevista. Los términos contemplan suscripciones para acceso de alto volumen sin publicar una tarifa en esa sección."},
+      "moneda": {"desconocido": "Falta confirmar si hay un cargo aplicable a la cuenta y su moneda."},
+      "impuestos": {"desconocido": "Falta confirmar si hay un cargo aplicable y su tratamiento fiscal."},
+      "unidad": {"desconocido": "Las peticiones por minuto son una unidad de cuota. Falta confirmar si hay unidad de cobro para el uso previsto."},
+      "fecha": {"desconocido": "Falta una tarifa aplicable fechada si la modalidad prevista implica un cargo."},
+      "referencia": "terminos-api"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "rest-repositorios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/search/search#search-repositories",
+      "resumen": "Documenta la búsqueda REST de repositorios, acceso a recursos públicos, campos de búsqueda y paginación."
+    },
+    {
+      "id": "rest-codigo",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/search/search#search-code",
+      "resumen": "Documenta la rama y tamaño de archivos, la cuota y la paginación de Search code. La descripción exige autenticación y la sección de tokens indica acceso anónimo para recursos públicos."
+    },
+    {
+      "id": "cambio-rest-codigo",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://github.blog/changelog/2023-03-10-changes-to-the-code-search-api/",
+      "resumen": "GitHub anunció autenticación obligatoria para la búsqueda de código por API y una cuota independiente de 10 peticiones por minuto."
+    },
+    {
+      "id": "rest-codigo-indice",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/search-github/searching-on-github/searching-code#considerations-for-code-search",
+      "resumen": "Describe la sintaxis de búsqueda de código por REST y las restricciones del índice para repositorios, archivos y forks."
+    },
+    {
+      "id": "web-repositorios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories",
+      "resumen": "Describe los campos consultados por defecto y el calificador de búsqueda en README para repositorios."
+    },
+    {
+      "id": "web-codigo",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/search-github/github-code-search/about-github-code-search",
+      "resumen": "Documenta el inicio de sesión, los límites del índice y el máximo de 100 resultados de la búsqueda web de código."
+    },
+    {
+      "id": "rest-alcance",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/search/search#about-search",
+      "resumen": "Documenta el límite de 1000 resultados por búsqueda, el alcance de hasta 4000 repositorios y la señal incomplete_results al agotar el tiempo de búsqueda."
+    },
+    {
+      "id": "rest-paginacion",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api#using-link-headers",
+      "resumen": "Describe la cabecera Link y la relación next para continuar en la página siguiente."
+    },
+    {
+      "id": "rest-cuotas",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/search/search#rate-limit",
+      "resumen": "Publica cuotas por minuto para búsqueda autenticada, búsqueda anónima y búsqueda de código."
+    },
+    {
+      "id": "rest-recursos-cuota",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/rate-limit/rate-limit",
+      "resumen": "Distingue los recursos search y code_search de la API REST."
+    },
+    {
+      "id": "rest-cabeceras-cuota",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "resumen": "Documenta las cabeceras de cuota, los límites secundarios y cómo reconocer su agotamiento."
+    },
+    {
+      "id": "terminos-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#h-api-terms",
+      "resumen": "Establece condiciones de uso de la API y contempla suscripciones para acceso de alto volumen."
+    },
+    {
+      "id": "uso-aceptable",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies#7-information-usage-restrictions",
+      "resumen": "Describe restricciones de uso de la información y el vínculo con la política de privacidad."
+    },
+    {
+      "id": "precios-github",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://github.com/pricing",
+      "resumen": "Publica GitHub Free a 0 USD por mes y su disponibilidad para cuentas personales y organizaciones."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md#decisiones-pendientes-por-fuente",
+      "resumen": "El registro actual deja pendientes la cuenta, el repositorio, el archivo, los permisos y la cuota aplicable a la prueba de GitHub."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+services:
+  db:
+    network_mode: none
+    volumes:
+      - postgres_socket:/var/run/postgresql
+
+  web:
+    network_mode: none
+    ports: !reset []
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+    volumes:
+      - postgres_socket:/var/run/postgresql:ro
+
+  worker:
+    network_mode: none
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      PGOPTIONS: -c client_connection_check_interval=100ms
+      VAMPAMAX_WORKER_HEARTBEAT_SECONDS: "2"
+      VAMPAMAX_WORKER_STALLED_SECONDS: "8"
+      VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS: "2"
+    volumes:
+      - postgres_socket:/var/run/postgresql:ro
+
+volumes:
+  postgres_socket:

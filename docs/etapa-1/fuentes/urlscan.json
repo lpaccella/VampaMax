@@ -1,0 +1,211 @@
+{
+  "fuente": "urlscan",
+  "fecha": "2026-11-29",
+  "estado": "pendiente",
+  "motivo": "Revisión documental completada. La etapa 0 deja pendientes la modalidad de acceso, el escaneo público existente de la muestra, el permiso para buscarlo y leer sus metadatos, y la cuota o el costo aplicable. La prueba manual y la comprobación de la segunda página siguen pendientes.",
+  "plan": {
+    "desconocido": "La cuenta prevista es la Cuenta urlscan.io del propietario. Falta confirmar el plan vigente, su acceso a Search API y Result API, la ventana histórica disponible para la muestra y la cuota de lectura autorizada. Free publica acceso al índice público dentro de sus límites."
+  },
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "GET /api/v1/search consulta escaneos históricos en el índice de urlscan.io. La modalidad prevista usa la cabecera API-Key de la cuenta autorizada. El proveedor documenta una modalidad de búsqueda anónima con cuotas menores y posibles límites de antigüedad. GET /api/v1/result/{scanId}/ lee el resultado existente por UUID y exige autenticación desde el 4 de mayo de 2026. Si se aprueba esa operación, conservar solo los metadatos depurados de la muestra. El acceso con la cuenta prevista queda sin comprobar.",
+    "evidencia": ["api-busqueda", "api-resultado", "autenticacion", "cuotas-api", "pruebas-etapa-0", "decisiones-etapa-0"]
+  },
+  "resultado_esperado": {
+    "desconocido": "Falta confirmar una URL propia o autorizada, el UUID de su escaneo público existente, la fecha de referencia y el permiso de lectura. Se espera recuperar el registro que coincida con el UUID y la URL autorizados y confirmar su visibilidad public. Registrar el UUID como referencia depurada, task.time en ISO 8601, task.visibility y task.url depurada. Si resulta pertinente, registrar page.url depurada como URL final tras las redirecciones registradas. Conservar separadas la fecha del registro y la de la consulta."
+  },
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "Comprobación manual pendiente. La visibilidad esperada es public y la visibilidad de la muestra está sin verificar. Registrar vacío si la búsqueda HTTP 200 devuelve results vacío y total cero dentro del alcance consultado. Si la ventana de búsqueda excluye la fecha esperada, registrar esa restricción aunque la respuesta esté vacía. Registrar restringido ante una limitación acreditada de visibilidad, autenticación, plan o cuota, incluido HTTP 429. Registrar fallo ante un error de consulta, transporte o servicio sin datos utilizables. Registrar parcial si se revisó una parte de los resultados y quedan páginas sin consultar o la continuación falla. En la lectura por UUID, un HTTP 404 deja la disponibilidad del registro por confirmar. Un HTTP 410 indica que urlscan.io retiró el resultado según su guía. Ambos se refieren al registro alojado por el proveedor. La conclusión sobre el activo queda limitada a la fecha histórica del registro observado (A21).",
+    "documentada": "Los escaneos public son visibles en la búsqueda pública. La búsqueda de una cuenta también puede incluir escaneos unlisted y private propios o de sus equipos. Para escaneos ajenos, Free y Automate muestran public. Professional, Enterprise y Ultimate amplían la búsqueda a unlisted según los permisos de urlscan Pro. Los escaneos private quedan fuera de la búsqueda pública y pueden tener un periodo de retención. El proveedor tampoco garantiza la retención de los escaneos públicos. Las búsquedas Free y anónimas pueden limitarse a escaneos recientes. search_date_limit_days indica la ventana cuando se aplica. La referencia de búsqueda documenta los filtros task.uuid, task.visibility y date. La referencia de resultados define task.time como la fecha de creación del escaneo, task.url como la URL original y page.url como la URL final que registró el escaneo.",
+    "observada": []
+  },
+  "paginacion": "Search API ordena del escaneo más reciente al más antiguo. Si la primera página indica que quedan resultados accesibles y la continuación está autorizada para la muestra, repetir la misma consulta y size una sola vez. Pasar en search_after los valores de sort del último resultado de la primera página, separados por comas. Una página válida con menos resultados que size indica el fin del recorrido accesible. total es exacto hasta 10 000. Por encima de esa cifra se limita a 10 000 y has_more indica ese desbordamiento, por lo que has_more=false puede coexistir con otra página. Comparar el total cuando sea exacto con los resultados recorridos y registrar cualquier límite de antigüedad o del plan. Si quedan resultados después de la segunda página, registrar recorrido parcial. La búsqueda por un UUID exacto apunta a un registro único. La lectura directa por UUID carece de paginación. Falta determinar si la consulta autorizada admite una segunda página.",
+  "cuotas": [
+    {
+      "limite": 1000,
+      "unidad": "peticiones de búsqueda",
+      "periodo": "día",
+      "ambito": "Plan Free, Search API o interfaz web.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 12500,
+      "unidad": "peticiones de búsqueda",
+      "periodo": "día",
+      "ambito": "Plan Automate, Search API o interfaz web.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 150000,
+      "unidad": "peticiones de búsqueda",
+      "periodo": "día",
+      "ambito": "Plan Professional, Search API o interfaz web.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 500000,
+      "unidad": "peticiones de búsqueda",
+      "periodo": "día",
+      "ambito": "Planes Enterprise y Ultimate, Search API o interfaz web.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 10000,
+      "unidad": "peticiones de resultado por UUID",
+      "periodo": "día",
+      "ambito": "Plan Free, Result API. Es una cuota separada de la de búsqueda.",
+      "referencia": "planes"
+    },
+    {
+      "limite": {"desconocido": "Falta confirmar el plan, las ventanas de tasa y el saldo de search y retrieve para la cuenta prevista."},
+      "unidad": "peticiones por acción",
+      "periodo": "minuto, hora y día, con límites independientes",
+      "ambito": "Cuenta urlscan.io del propietario. Confirmar en el panel de cuotas o, si se autoriza, en GET /api/v1/quotas.",
+      "referencia": "cuotas-api"
+    }
+  ],
+  "condiciones": "Los términos exigen respetar la documentación, las cuotas y la espera ante límites de tasa, y restringen la redistribución del material. La guía de uso pide evitar la extracción masiva. La FAQ contempla el uso comercial ordinario y remite al proveedor para grandes volúmenes o integración de datos en una oferta comercial. Las cuotas tienen ventanas fijas por acción y la diaria se reinicia a medianoche UTC. Según la guía, cada petición que devuelve HTTP 200 cuenta para su acción, incluida una segunda página correcta. Los encabezados X-Rate-Limit informan el saldo y el reinicio de la ventana que se agotaría antes. La tabla publica precios por plan y cuotas incluidas de búsqueda y lectura por UUID, sin indicar un precio por petición. El consumo efectivo y el costo aplicable de la prueba siguen pendientes de confirmación. La etapa 0 registra que no hay gasto autorizado. El alcance de la prueba se limita a metadatos del índice de la muestra autorizada.",
+  "tarifa": [
+    {
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": "La tabla publica precios sin impuestos aplicables.",
+      "unidad": "mes de Free",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 5000,
+      "moneda": "USD",
+      "impuestos": "La tabla publica precios sin impuestos aplicables.",
+      "unidad": "año de Automate",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 1250,
+      "moneda": "USD",
+      "impuestos": "La tabla publica precios sin impuestos aplicables.",
+      "unidad": "mes de Professional",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 2500,
+      "moneda": "USD",
+      "impuestos": "La tabla publica precios sin impuestos aplicables.",
+      "unidad": "mes de Enterprise",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 5000,
+      "moneda": "USD",
+      "impuestos": "La tabla publica precios sin impuestos aplicables.",
+      "unidad": "mes de Ultimate",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "api-busqueda",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/apis/urlscan-openapi/search/searchdatasource",
+      "resumen": "Describe la lectura del índice, el ámbito de búsqueda de una cuenta, el límite de antigüedad y la paginación por search_after."
+    },
+    {
+      "id": "campos-busqueda",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/pages/search-api-reference",
+      "resumen": "Define los campos consultables para identificar un escaneo histórico por UUID, visibilidad, URL y fecha."
+    },
+    {
+      "id": "api-resultado",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/apis/urlscan-openapi/scanning/getresult",
+      "resumen": "Documenta la lectura por UUID, la autenticación y el significado de los metadatos de task y page."
+    },
+    {
+      "id": "autenticacion",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://urlscan.io/blog/2026/03/18/api-auth-required/",
+      "resumen": "Anuncia la autenticación obligatoria en Result API desde el 4 de mayo de 2026."
+    },
+    {
+      "id": "disponibilidad-resultado",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/guides/quickstart",
+      "resumen": "En la sección de lectura de resultados describe respuestas para un resultado aún sin terminar o retirado."
+    },
+    {
+      "id": "visibilidad",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/pages/visibility",
+      "resumen": "Distingue las visibilidades public, unlisted y private."
+    },
+    {
+      "id": "faq",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/pages/faq",
+      "resumen": "Aclara que cada escaneo representa un momento pasado, que la retención pública carece de garantía y qué usos comerciales requieren consultar al proveedor."
+    },
+    {
+      "id": "limites-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/pages/api-rate-limits",
+      "resumen": "Define ventanas de tasa, contabilización de las peticiones correctas, encabezados de cuota y respuesta HTTP 429."
+    },
+    {
+      "id": "cuotas-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/apis/urlscan-openapi/generic/getquotas",
+      "resumen": "Documenta los límites y uso de la cuenta, incluidas las acciones search y retrieve y el alcance de la búsqueda."
+    },
+    {
+      "id": "planes",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://urlscan.io/pricing",
+      "resumen": "Publica precios sin impuestos en USD, cuotas diarias por plan y visibilidad de escaneos ajenos en Search API."
+    },
+    {
+      "id": "terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://urlscan.io/terms/",
+      "resumen": "Fija las condiciones de uso de la API, el respeto a las cuotas y límites, y las restricciones de redistribución."
+    },
+    {
+      "id": "buenas-practicas",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.urlscan.io/pages/api-best-practices",
+      "resumen": "Indica la cabecera API-Key, pide limitar el volumen y desaconseja extraer datos de forma masiva."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md",
+      "resumen": "La fila urlscan.io deja pendientes la URL, el identificador previo, el permiso y la cuota. Registra que no hay gasto autorizado."
+    },
+    {
+      "id": "decisiones-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/decisiones.md",
+      "resumen": "La decisión 3 deja pendiente confirmar cuenta, muestra, operación y gasto antes de cada prueba en vivo."
+    }
+  ]
+}

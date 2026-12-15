@@ -1,0 +1,183 @@
+{
+  "fuente": "shodan",
+  "fecha": "2026-11-29",
+  "estado": "pendiente",
+  "motivo": "Revisión documental completada. La consulta manual, la fecha del registro, el consumo y la paginación quedan pendientes. La etapa 0 deja por confirmar la cuenta y el plan, el servicio de demostración ya indexado, su permiso de lectura, la operación concreta y la cuota o el gasto aplicable.",
+  "plan": {
+    "desconocido": "La etapa 0 prevé la Cuenta Shodan del propietario. Falta confirmar su plan vigente, el acceso a la modalidad de lectura y el saldo y tope de créditos autorizados, incluido si la lectura individual por IP puede hacerse sin gasto adicional."
+  },
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "Para la API REST se requiere una clave de Shodan. La consulta individual de registros por IP (GET /shodan/host/{ip}) requiere al menos Membership. Es la modalidad propuesta para la IP de la muestra, una vez autorizada. La búsqueda paginada (GET /shodan/host/search) es una operación distinta y depende de los filtros, el plan y los créditos. GET /api-info devuelve información del plan asociado a la clave. El acceso a estas operaciones con la cuenta prevista sigue pendiente.",
+    "evidencia": ["api-requisitos", "api-rest", "consulta-ip", "planes", "pruebas-etapa-0", "decisiones-etapa-0"]
+  },
+  "resultado_esperado": {
+    "desconocido": "Falta identificar y autorizar la IP del servicio de demostración propio o autorizado, su puerto, transporte o servicio esperado y la referencia previa que permite reconocer el registro indexado. En la consulta aprobada se espera identificar el servicio con IP, puerto, transporte y módulo o producto si está disponible. Registrar el identificador devuelto cuando exista y el timestamp UTC del banner junto con la fecha de la consulta. Si el dato de cuenta está disponible y su lectura está aprobada, registrar el saldo de créditos de consulta y su variación durante la prueba."
+  },
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "Comprobación manual pendiente. Fecha de observación del registro y consumo real sin verificar. Para medirlo con la cuenta prevista, consultar plan, query_credits y usage_limits.query_credits de GET /api-info antes y después de la lectura, si la operación está autorizada y esos datos están disponibles. El primer valor de créditos es el saldo y el segundo describe el límite del plan cuando se devuelve. Si el saldo es comparable y no hubo otras operaciones ni renovación entre lecturas, registrar la diferencia y distinguir cero observado de consumo desconocido. Registrar vacío ante una búsqueda válida con matches vacío y total cero, o si Shodan confirma explícitamente la ausencia de datos indexados para la IP autorizada. Si la IP tiene otros servicios, anotar que el registro esperado quedó fuera de los resultados revisados. Registrar restringido si el proveedor confirma una limitación de credencial, plan, filtro, tasa o saldo. Registrar fallo ante un error de consulta, transporte o servicio sin resultados utilizables. Registrar parcial cuando queden resultados por recorrer o la lectura se interrumpa después de obtener resultados. La ficha reúne únicamente evidencia documental.",
+    "documentada": "La consulta individual por IP y la búsqueda REST normal leen registros existentes. Según Shodan, la ventana normal abarca los últimos 30 días y presenta el banner más reciente disponible para cada IP y puerto en esa ventana. La opción histórica por IP cubre hasta 90 días y hasta 1 000 banners. La ficha evalúa la lectura normal del registro de muestra. El campo timestamp del banner fecha la captura del servicio en UTC. last_update describe el host a nivel general y se conserva separado de la fecha del banner y de la consulta. La coincidencia acredita la observación indexada en esa fecha. Confirmar el estado actual del servicio exigiría evidencia independiente. La opción minify de la consulta por IP omite los banners, por lo que la observación del servicio requiere el registro con su timestamp. GET /shodan/host/count devuelve agregados y carece de resultados individuales para verificar esa marca temporal.",
+    "observada": []
+  },
+  "paginacion": "En la consulta individual por IP no se documenta un parámetro de paginación. Si esa es la operación aprobada, la segunda página no aplica. En GET /shodan/host/search, page comienza en 1 y cada página puede devolver hasta 100 coincidencias. Comparar la cantidad de matches con total para determinar si quedan resultados. Si la primera página indica continuación y la búsqueda y su crédito están autorizados, comprobar únicamente page=2 con la misma consulta. Registrar página, cantidad y total comunicado. Si queda continuación o una restricción interrumpe la lectura tras obtener datos, registrar el alcance recorrido como parcial. La modalidad y el estado efectivo de paginación quedan pendientes.",
+  "cuotas": [
+    {
+      "limite": 1,
+      "unidad": "peticiones",
+      "periodo": "segundo",
+      "ambito": "Límite de tasa publicado para los planes de la API.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 100,
+      "unidad": "créditos de consulta",
+      "periodo": "mes",
+      "ambito": "Shodan Membership.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 10000,
+      "unidad": "créditos de consulta",
+      "periodo": "mes",
+      "ambito": "Plan Freelancer.",
+      "referencia": "planes"
+    },
+    {
+      "limite": 200000,
+      "unidad": "créditos de consulta",
+      "periodo": "mes",
+      "ambito": "Plan Small Business.",
+      "referencia": "planes"
+    },
+    {
+      "limite": {"desconocido": "El proveedor publica créditos mensuales ilimitados, sin tope numérico de créditos para estos planes."},
+      "unidad": "créditos de consulta",
+      "periodo": "mes",
+      "ambito": "Planes Corporate y Enterprise. La tasa y los límites por consulta se evalúan por separado.",
+      "referencia": "planes"
+    }
+  ],
+  "condiciones": "El cargo documentado de la consulta individual por IP es cero créditos de consulta. El conteo de coincidencias tampoco consume créditos de consulta. En la búsqueda REST, una petición con filtro o a partir de la segunda página consume un crédito de consulta por hasta 100 resultados. El proveedor muestra un solo crédito para una página posterior de una búsqueda filtrada. La primera página sin filtros está exenta según su guía. Los créditos de consulta se renuevan al inicio del mes y los créditos de escaneo tienen un saldo separado. Estos son cargos documentados. El saldo y el consumo de la cuenta prevista quedan pendientes. Confirmar la modalidad aplicable en el plan, atribuir a Shodan los datos que se registren y limitar la prueba a lecturas del índice sobre la muestra aprobada. Los términos restringen el acceso automatizado y la redistribución. Shodan documenta el uso de su API en integraciones con atribución, sujeto a las condiciones de la cuenta. El acceso académico o de investigación está limitado a uso no comercial salvo autorización distinta. La ficha solo prevé metadatos depurados del registro de prueba.",
+  "tarifa": [
+    {
+      "importe": 49,
+      "moneda": {"desconocido": "La tabla pública indica $ sin código de moneda. Falta confirmarlo en facturación."},
+      "impuestos": "Los términos asignan al cliente los impuestos sobre ventas, uso y similares que correspondan.",
+      "unidad": "pago único de Shodan Membership",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 69,
+      "moneda": {"desconocido": "La tabla pública indica $ sin código de moneda. Falta confirmarlo en facturación."},
+      "impuestos": "Los términos asignan al cliente los impuestos sobre ventas, uso y similares que correspondan.",
+      "unidad": "mes del plan Freelancer",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 359,
+      "moneda": {"desconocido": "La tabla pública indica $ sin código de moneda. Falta confirmarlo en facturación."},
+      "impuestos": "Los términos asignan al cliente los impuestos sobre ventas, uso y similares que correspondan.",
+      "unidad": "mes del plan Small Business",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": 1099,
+      "moneda": {"desconocido": "La tabla pública indica $ sin código de moneda. Falta confirmarlo en facturación."},
+      "impuestos": "Los términos asignan al cliente los impuestos sobre ventas, uso y similares que correspondan.",
+      "unidad": "mes del plan Corporate",
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    },
+    {
+      "importe": {"desconocido": "Shodan Enterprise se ofrece por cotización."},
+      "moneda": {"desconocido": "Falta una cotización aplicable."},
+      "impuestos": {"desconocido": "Falta confirmar los impuestos de la cotización aplicable."},
+      "unidad": {"desconocido": "Falta la unidad de cobro de la cotización de Shodan Enterprise."},
+      "fecha": "2026-11-29",
+      "referencia": "planes"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "api-requisitos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developer.shodan.io/api/requirements",
+      "resumen": "Documenta el requisito de una clave API obtenida con una cuenta Shodan."
+    },
+    {
+      "id": "api-rest",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developer.shodan.io/api",
+      "resumen": "Documenta la lectura por IP, la búsqueda, el conteo, la paginación y la respuesta de GET /api-info con plan, saldo de créditos y límites de uso."
+    },
+    {
+      "id": "consulta-ip",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.shodan.io/developer-fundamentals/looking-up-ip-info",
+      "resumen": "Indica el requisito mínimo de Membership para la consulta de IP de la API REST principal y describe los datos de servicio del host."
+    },
+    {
+      "id": "uso-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://book.shodan.io/developer-apis/shodan-api/#usage-limits",
+      "resumen": "Establece que la consulta individual por IP está exenta de créditos de consulta y distingue créditos de consulta, escaneo y alertas."
+    },
+    {
+      "id": "creditos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.shodan.io/the-basics/credit-types-explained",
+      "resumen": "Explica la renovación mensual, los cargos de búsquedas con filtros o páginas posteriores y el número de resultados asociado a un crédito."
+    },
+    {
+      "id": "ventana-indice",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.shodan.io/mastery/data_timeline",
+      "resumen": "Distingue la ventana normal de 30 días y la consulta histórica por IP de hasta 90 días y 1 000 banners."
+    },
+    {
+      "id": "esquema-banner",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://datapedia.shodan.io/",
+      "resumen": "Define timestamp como fecha y hora UTC de captura del banner y lista los campos del registro de servicio."
+    },
+    {
+      "id": "planes",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://account.shodan.io/billing",
+      "resumen": "Compara precios, créditos de consulta por mes, tasa de peticiones, filtros y modalidades por plan. También describe la integración de la API con atribución."
+    },
+    {
+      "id": "terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://static.shodan.io/legal/terms.html",
+      "resumen": "Establece condiciones de acceso, atribución, uso académico, redistribución e impuestos aplicables."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md",
+      "resumen": "La fila de Shodan deja pendientes la muestra, el acceso, el permiso y los créditos. Registra que no hay gasto autorizado."
+    },
+    {
+      "id": "decisiones-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/decisiones.md",
+      "resumen": "La decisión 3 deja pendiente confirmar cuenta, muestra, operación y gasto antes de cada prueba en vivo."
+    }
+  ]
+}

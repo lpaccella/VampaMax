@@ -1,0 +1,24 @@
+{
+  "fuente": "ID",
+  "fecha": "AAAA-MM-DD",
+  "estado": "pendiente",
+  "motivo": "Evaluación de la fuente pendiente.",
+  "plan": {"desconocido": "Falta identificar el plan o la modalidad de acceso prevista."},
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "Falta comprobar la operación de lectura con la cuenta o modalidad prevista.",
+    "evidencia": []
+  },
+  "resultado_esperado": {"desconocido": "Falta identificar la muestra y los resultados que debe devolver la prueba."},
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "Falta comprobar el alcance sobre las muestras previstas.",
+    "documentada": {"desconocido": "Documentación sobre cobertura pendiente de revisar."},
+    "observada": []
+  },
+  "paginacion": {"desconocido": "Falta identificar el mecanismo de continuación y cómo se indica el final."},
+  "cuotas": {"desconocido": "Falta comprobar los límites aplicables al plan o a la operación."},
+  "condiciones": {"desconocido": "Falta revisar las condiciones aplicables al uso previsto."},
+  "tarifa": {"desconocido": "Falta una tarifa aplicable al plan previsto."},
+  "referencias": []
+}

@@ -1,0 +1,74 @@
+name: vampamax
+
+services:
+  db:
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    environment:
+      POSTGRES_DB: vampamax
+      POSTGRES_USER: vampamax
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 3s
+      start_period: 5s
+      retries: 30
+
+  web:
+    build:
+      context: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret_key
+      CREDENTIALS_MASTER_KEY_FILE: /run/secrets/credentials_master_key
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: vampamax
+      POSTGRES_USER: vampamax
+      POSTGRES_HOST: db
+    secrets:
+      - django_secret_key
+      - credentials_master_key
+      - postgres_password
+    ports:
+      - "127.0.0.1:${VAMPAMAX_WEB_PORT:-8000}:8000"
+
+  worker:
+    build:
+      context: .
+    command: ["python", "manage.py", "procrastinate", "worker"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret_key
+      CREDENTIALS_MASTER_KEY_FILE: /run/secrets/credentials_master_key
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: vampamax
+      POSTGRES_USER: vampamax
+      POSTGRES_HOST: db
+      VAMPAMAX_WORKER_HEARTBEAT_SECONDS: ${VAMPAMAX_WORKER_HEARTBEAT_SECONDS:-10}
+      VAMPAMAX_WORKER_STALLED_SECONDS: ${VAMPAMAX_WORKER_STALLED_SECONDS:-30}
+      VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS: ${VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS:-60}
+      VAMPAMAX_INVENTORY_REAL_ENABLED: ${VAMPAMAX_INVENTORY_REAL_ENABLED:-0}
+      VAMPAMAX_INVENTORY_APPROVED_SCOPE: ${VAMPAMAX_INVENTORY_APPROVED_SCOPE:-}
+    secrets:
+      - django_secret_key
+      - credentials_master_key
+      - postgres_password
+
+secrets:
+  django_secret_key:
+    file: "${VAMPAMAX_SECRETS_DIR:?Set VAMPAMAX_SECRETS_DIR}/django_secret_key"
+  credentials_master_key:
+    file: "${VAMPAMAX_SECRETS_DIR:?Set VAMPAMAX_SECRETS_DIR}/credentials_master_key"
+  postgres_password:
+    file: "${VAMPAMAX_SECRETS_DIR:?Set VAMPAMAX_SECRETS_DIR}/postgres_password"
+
+volumes:
+  postgres_data:

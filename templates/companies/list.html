@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Companies | VampaMax</title>
+</head>
+<body>
+    <main>
+        <a href="{% url 'home' %}">Home</a>
+        <h1>Companies</h1>
+        <a href="{% url 'companies:create' %}">New company</a>
+        {% if companies %}
+            <ul>
+                {% for company in companies %}
+                    <li><a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No companies yet.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

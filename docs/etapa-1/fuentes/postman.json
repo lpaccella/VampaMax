@@ -1,0 +1,196 @@
+{
+  "fuente": "postman",
+  "fecha": "2026-11-29",
+  "estado": "pendiente",
+  "motivo": "Revisión documental completada. La búsqueda manual y la comprobación de la segunda página siguen pendientes. La etapa 0 deja por confirmar la cuenta, su plan y región, la colección pública de datos ficticios, el espacio de trabajo, la operación autorizada y la cuota o el gasto permitido. La muestra de otro publicador requiere autorización separada.",
+  "plan": {
+    "desconocido": "La etapa 0 prevé la Cuenta Postman del propietario. Falta confirmar el plan vigente, el equipo o la organización, la región del servicio, la modalidad de lectura y la cuota disponible."
+  },
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "POST https://api.postman.com/search es una operación de búsqueda del catálogo. La referencia específica documenta el encabezado X-API-Key y describe las consultas sin clave como limitadas a recursos públicos. La referencia general de la API indica que se requiere clave. La lectura con la cuenta prevista y el comportamiento anónimo de este endpoint quedan por comprobar. Una lectura anónima, si se autoriza, acreditaría esa modalidad. La prueba prevista se limita a los metadatos de búsqueda de las colecciones autorizadas y mantiene sin ejecutar las peticiones contenidas en ellas.",
+    "evidencia": ["api-busqueda", "api-general", "pruebas-etapa-0", "decisiones-etapa-0"]
+  },
+  "resultado_esperado": {
+    "desconocido": "Falta aprobar la consulta, el ID y la URL de la colección pública propia con datos ficticios, el ID de su espacio de trabajo y su publicador esperado. En la consulta del equipo propio se espera un resultado que identifique la colección y el espacio autorizados. Para la muestra externa se requieren por separado la consulta, los identificadores, el publicador esperado y su autorización. En cada caso se espera poder cotejar el ID devuelto y, cuando estén disponibles, el enlace, workspace.id y los datos de organización o equipo. Registrar la fecha, modalidad, filtros y procedencia de cada coincidencia. La atribución A01 distingue al publicador de la empresa relacionada y exige evidencia de la relación."
+  },
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "La prueba en vivo queda pendiente para ambos espacios. La prueba propuesta usa elementType=collections, un término q aprobado y dos condiciones en filters.$and, visibility.$eq=public y workspaceId.$eq con el ID del espacio autorizado. Para el espacio propio se usa ownership=organization en el contexto del equipo previsto. Con autorización separada, usar ownership=external y el ID del espacio del otro publicador. Cada resultado solo acredita la consulta, la modalidad y el espacio comprobados. Registrar vacío si la respuesta válida devuelve data vacío y carece de señales de continuación o truncamiento. Si devuelve otros elementos, anotar que la muestra quedó fuera de los resultados recorridos. Registrar restringido cuando haya evidencia de un límite de permisos, plan, región, cobertura o cuota y conservar la causa. Registrar fallo ante una consulta inválida, un error de transporte o un error del servicio que impida leer los resultados. Registrar parcial cuando queden páginas, haya señales de recorte o la lectura se interrumpa tras obtener resultados. La ficha contiene evidencia documental y cero observaciones de la cuenta prevista.",
+    "documentada": "Tipos. La referencia de POST /search documenta requests, collections, workspaces, environments, documents, flows y specs como valores de elementType. Para estas muestras corresponde collections. q admite texto sin distinción entre mayúsculas y minúsculas.\nPropiedad y visibilidad. ownership=organization es el valor por defecto y acota al equipo del usuario. external selecciona recursos ajenos a ese equipo y all admite ambas procedencias. visibility filtra el espacio que contiene el recurso y distingue public, internal y partner. workspaceId acota por separado al espacio autorizado. Para colecciones también se documentan collectionId y tags. La referencia documenta el filtro externo. Su cobertura efectiva para una colección y una cuenta concretas sigue pendiente.\nProcedencia y límites. El esquema ofrece id, name, workspace, team, organization y enlaces web o de API cuando estén disponibles. createdBy identifica al creador. team y organization pueden ser nulos para publicadores individuales. La visibilidad del espacio, la identidad del publicador y su vínculo con la empresa investigada requieren evidencia propia. GET /collections es un listado de colecciones propias y suscritas, con filtro opcional por espacio. La búsqueda en la interfaz web de Public API Network es otra modalidad. Postman incluye la red pública y los espacios públicos en su tabla general de planes, y documenta que la red pública queda fuera de Postman Enterprise con residencia de datos en la UE. La disponibilidad de POST /search para la región y el plan previstos sigue pendiente de confirmar.",
+    "observada": []
+  },
+  "paginacion": "POST /search admite limit de 1 a 25 (10 por defecto). La continuación documentada usa meta.nextCursor de la respuesta como parámetro cursor de la misma consulta, con el mismo cuerpo y límite. meta.total, si aparece, informa el total comunicado. El cursor es la señal para pedir la página siguiente. Una página válida sin cursor marca el fin de la continuación ofrecida para esa consulta. Si el total u otra señal indica resultados sin recorrer, registrar la lectura como parcial. La verificación en vivo queda pendiente. Si la primera página trae cursor, comprobar únicamente la segunda y registrar su cantidad y si ofrece continuación. Si la segunda trae cursor, registrar la lectura parcial.",
+  "cuotas": [
+    {
+      "limite": 300,
+      "unidad": "peticiones",
+      "periodo": "minuto",
+      "ambito": "Límite general documentado de la Postman API por usuario. El límite efectivo de POST /search en la modalidad y la cuenta previstas queda pendiente.",
+      "referencia": "api-general"
+    },
+    {
+      "limite": 10000,
+      "unidad": "llamadas a la Postman API",
+      "periodo": "mes",
+      "ambito": "Plan Free de la tabla comercial vigente.",
+      "referencia": "precios"
+    },
+    {
+      "limite": 100000,
+      "unidad": "llamadas a la Postman API",
+      "periodo": "mes",
+      "ambito": "Plan Solo de la tabla comercial vigente.",
+      "referencia": "precios"
+    },
+    {
+      "limite": 1000000,
+      "unidad": "llamadas a la Postman API",
+      "periodo": "mes",
+      "ambito": "Plan Team de la tabla comercial vigente.",
+      "referencia": "precios"
+    },
+    {
+      "limite": 10000000,
+      "unidad": "llamadas a la Postman API",
+      "periodo": "mes",
+      "ambito": "Plan Enterprise de la tabla comercial vigente.",
+      "referencia": "precios"
+    }
+  ],
+  "condiciones": "La política de uso aceptable de Postman abarca la API y la red pública. Su punto 2 exige autorización escrita de Postman y/o del titular del espacio para la extracción de contenido destinada a productos, aplicaciones, conjuntos de datos o bots. El punto 3 restringe las solicitudes excesivas. La prueba se limita a la lectura de metadatos de muestras autorizadas con datos ficticios y al registro depurado de la procedencia. La tarifa pública describe suscripciones y cupos mensuales de la API. El costo específico de POST /search y su consumo efectivo en la cuenta prevista siguen pendientes. Antes de la lectura, confirmar la cuota incluida o el gasto aplicable. La referencia general distingue 429 por tasa (rateLimited, con espera indicada) y por cuota de servicio (serviceLimitExhausted). Cuando estén presentes, anotar los encabezados de saldo y espera relevantes. Un 401 indica un problema de autenticación. Un 403 puede señalar una función restringida por región o plan si el detalle de Postman lo confirma.",
+  "tarifa": [
+    {
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {"desconocido": "La tabla publica el plan Free sin cargo de suscripción y no detalla su tratamiento fiscal."},
+      "unidad": "mes de suscripción Postman Free",
+      "fecha": "2026-11-29",
+      "referencia": "precios"
+    },
+    {
+      "importe": 9,
+      "moneda": "USD",
+      "impuestos": "Impuestos aplicables excluidos según la sección 7.10 de los términos de servicio.",
+      "unidad": "mes de suscripción individual Postman Solo, con facturación anual",
+      "fecha": "2026-11-29",
+      "referencia": "precios"
+    },
+    {
+      "importe": 19,
+      "moneda": "USD",
+      "impuestos": "Impuestos aplicables excluidos según la sección 7.10 de los términos de servicio.",
+      "unidad": "usuario al mes en Postman Team, con facturación anual",
+      "fecha": "2026-11-29",
+      "referencia": "precios"
+    },
+    {
+      "importe": {"desconocido": "Postman Enterprise se ofrece por cotización. Falta cotización si se considera esa modalidad."},
+      "moneda": {"desconocido": "Falta una cotización aplicable. Los términos de servicio indican USD salvo previsión distinta en el pedido."},
+      "impuestos": "Los términos de servicio prevén impuestos aplicables aparte. Falta un pedido concreto.",
+      "unidad": {"desconocido": "Falta la unidad de cobro de la cotización aplicable."},
+      "fecha": "2026-11-29",
+      "referencia": "precios"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "api-busqueda",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/api-docs/api-reference/search/postman-resources",
+      "resumen": "Referencia específica de POST /search. Documenta recursos, ámbitos de propiedad, acceso público sin clave y parámetros limit y cursor."
+    },
+    {
+      "id": "esquema-busqueda",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/api-docs/api-reference/search/postman-resources.md",
+      "resumen": "Expone los siete valores de elementType, los filtros de visibilidad y espacio de trabajo, los campos de procedencia y meta.nextCursor."
+    },
+    {
+      "id": "api-general",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/api-docs/api-reference/",
+      "resumen": "Describe autenticación general, disponibilidad condicionada por región o plan, límite por usuario y distinción entre 429 de tasa y de cuota."
+    },
+    {
+      "id": "cuotas-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/latest-v-12/docs/reference/postman-api/postman-api-rate-limits",
+      "resumen": "Documenta los encabezados de tasa, espera y saldo mensual."
+    },
+    {
+      "id": "uso-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/docs/billing/resource-usage#postman-api-usage",
+      "resumen": "Describe los cupos mensuales por plan y el agotamiento del servicio. La revisión de tarifas públicas dejó pendiente el costo específico de POST /search para la cuenta prevista."
+    },
+    {
+      "id": "listado-colecciones",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/api-docs/api-reference/collections/get-collections",
+      "resumen": "Describe GET /collections, el alcance propio y suscrito y el filtro por espacio de trabajo."
+    },
+    {
+      "id": "espacios-publicos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/docs/collaborating-in-postman/using-workspaces/public-workspaces",
+      "resumen": "Explica la publicación de espacios y la visibilidad de sus elementos en Postman API Network."
+    },
+    {
+      "id": "busqueda-web",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/latest-v-12/docs/postman-api-network/explore/find/search",
+      "resumen": "Describe la búsqueda interactiva en Postman API Network."
+    },
+    {
+      "id": "residencia-ue",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/docs/administration/enterprise/about-eu-data-residency/#feature-availability",
+      "resumen": "Enumera Postman API Network entre las funciones excluidas de la oferta Enterprise con residencia de datos en la UE y menciona un dominio regional para la API."
+    },
+    {
+      "id": "uso-aceptable",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://www.postman.com/legal/postman-acceptable-use-policy/",
+      "resumen": "Aplica a la API y a la red pública. Sus puntos 2 y 3 establecen condiciones de autorización escrita y de volumen de consultas."
+    },
+    {
+      "id": "precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://www.postman.com/pricing/",
+      "resumen": "Publica precios de suscripción, cuotas mensuales de la API y disponibilidad general de espacios públicos. Quedan por confirmar el plan, la cuota y el costo aplicables a la lectura prevista."
+    },
+    {
+      "id": "terminos-servicio",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://www.postman.com/legal/terms/",
+      "resumen": "La sección 7 fija USD como moneda salvo acuerdo distinto en el pedido y prevé impuestos aplicables aparte."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md#decisiones-pendientes-por-fuente",
+      "resumen": "Deja pendientes ambos espacios, colecciones, permisos, modalidad y cuota. La fila de Postman no registra gasto autorizado."
+    },
+    {
+      "id": "decisiones-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/decisiones.md",
+      "resumen": "La decisión 3 deja pendiente confirmar acceso, muestra, operación y gasto por fuente antes de la prueba en vivo."
+    }
+  ]
+}

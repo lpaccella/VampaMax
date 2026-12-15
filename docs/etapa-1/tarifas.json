@@ -1,0 +1,1262 @@
+{
+  "fecha": "2026-11-29",
+  "criterio": "Fecha de consulta de las referencias. Los importes numéricos son documentales. El estado pendiente indica que falta resolver el importe o su aplicación para VampaMax. Las fichas 1.2–1.9 conservan la evidencia de acceso y cobertura. Este catálogo se revisó sin cuentas, operaciones de proveedor ni pruebas de consumo.",
+  "partidas": [
+    {
+      "id": "google-custom-search-cuota",
+      "categoria": "fuentes",
+      "fuente": "google",
+      "proveedor": "Google",
+      "plan": "Custom Search JSON API para clientes existentes",
+      "fecha": "2026-11-29",
+      "tipo": "cuota incluida",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": "Los cargos publicados excluyen los impuestos aplicables.",
+      "unidad": "consulta incluida",
+      "condiciones": "Disponible solo para clientes existentes hasta la descontinuación del servicio el 2027-01-01.",
+      "referencia": "google-precios",
+      "motivo": "Falta confirmar acceso de cliente existente y cobertura del motor antes del cierre del servicio.",
+      "cuota": {
+        "limite": 100,
+        "unidad": "consultas",
+        "periodo": "día"
+      },
+      "referencias_adicionales": [
+        "google-terminos"
+      ]
+    },
+    {
+      "id": "google-custom-search-adicional",
+      "categoria": "fuentes",
+      "fuente": "google",
+      "proveedor": "Google",
+      "plan": "Custom Search JSON API para clientes existentes",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 5,
+      "moneda": "USD",
+      "impuestos": "Los cargos publicados excluyen los impuestos aplicables.",
+      "unidad": "1 000 consultas adicionales",
+      "condiciones": "Cargo por uso sobre las 100 consultas incluidas diarias. La facturación habilitada permite hasta 10 000 consultas totales al día hasta la descontinuación del 2027-01-01.",
+      "referencia": "google-precios",
+      "motivo": "Falta confirmar acceso de cliente existente y cobertura del motor antes del cierre del servicio. Falta autorización de facturación.",
+      "referencias_adicionales": [
+        "google-terminos"
+      ]
+    },
+    {
+      "id": "google-toda-la-web",
+      "categoria": "fuentes",
+      "fuente": "google",
+      "proveedor": "Google",
+      "plan": "Solución de búsqueda de toda la web",
+      "fecha": "2026-11-29",
+      "tipo": "precio desconocido",
+      "estado": "pendiente",
+      "importe": {
+        "desconocido": "Falta una oferta oficial aplicable, confirmar cobertura y autorizar el gasto."
+      },
+      "moneda": {
+        "desconocido": "Falta la moneda aplicable a la oferta."
+      },
+      "impuestos": {
+        "desconocido": "Falta el tratamiento fiscal de la oferta."
+      },
+      "unidad": {
+        "desconocido": "Falta la unidad de cobro de la oferta."
+      },
+      "condiciones": "Google remite a un contacto para informar sobre la oferta de toda la web.",
+      "referencia": "google-precios",
+      "motivo": "Falta una oferta oficial aplicable, confirmar cobertura y autorizar el gasto."
+    },
+    {
+      "id": "github-free",
+      "categoria": "fuentes",
+      "fuente": "github",
+      "proveedor": "GitHub",
+      "plan": "GitHub Free",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "La página de precios no publica el tratamiento fiscal de GitHub Free."
+      },
+      "unidad": "suscripción",
+      "condiciones": "Plan gratuito para personas y organizaciones. La búsqueda REST se rige por los límites de la API.",
+      "referencia": "github-precios",
+      "motivo": "Falta confirmar cuenta, alcance y cuota disponible para la lectura prevista.",
+      "referencias_adicionales": [
+        "github-cuotas"
+      ]
+    },
+    {
+      "id": "github-alto-volumen",
+      "categoria": "fuentes",
+      "fuente": "github",
+      "proveedor": "GitHub",
+      "plan": "Acceso API de alto volumen",
+      "fecha": "2026-11-29",
+      "tipo": "precio desconocido",
+      "estado": "pendiente",
+      "importe": {
+        "desconocido": "Falta determinar si se requiere la modalidad de alto volumen y obtener su tarifa si corresponde."
+      },
+      "moneda": {
+        "desconocido": "Falta la moneda aplicable a la oferta."
+      },
+      "impuestos": {
+        "desconocido": "Falta el tratamiento fiscal de la oferta."
+      },
+      "unidad": {
+        "desconocido": "Falta la unidad de cobro de la oferta."
+      },
+      "condiciones": "GitHub contempla un acceso de alta capacidad por suscripción. La búsqueda REST ordinaria tiene límites de tasa.",
+      "referencia": "github-terminos-api",
+      "motivo": "Falta determinar si se requiere la modalidad de alto volumen y obtener su tarifa si corresponde."
+    },
+    {
+      "id": "gitlab-free",
+      "categoria": "fuentes",
+      "fuente": "gitlab",
+      "proveedor": "GitLab",
+      "plan": "GitLab.com Free",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "La tabla no detalla el tratamiento fiscal específico de Free."
+      },
+      "unidad": "usuario al mes",
+      "condiciones": "La búsqueda básica de código se limita al proyecto.",
+      "referencia": "gitlab-precios",
+      "motivo": "Falta confirmar la instancia, la cuenta y si el alcance de la búsqueda básica es suficiente.",
+      "referencias_adicionales": [
+        "gitlab-busqueda"
+      ]
+    },
+    {
+      "id": "gitlab-premium",
+      "categoria": "fuentes",
+      "fuente": "gitlab",
+      "proveedor": "GitLab",
+      "plan": "GitLab Premium",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 29,
+      "moneda": "USD",
+      "impuestos": "La lista de precios advierte que pueden aplicar impuestos locales y retenciones.",
+      "unidad": "usuario al mes",
+      "condiciones": "Facturación anual. En GitLab.com el ámbito global de búsqueda avanzada sigue excluyendo el código.",
+      "referencia": "gitlab-precios",
+      "motivo": "Falta confirmar la instancia y el alcance útil del plan, y autorizar el gasto.",
+      "referencias_adicionales": [
+        "gitlab-moneda",
+        "gitlab-busqueda"
+      ]
+    },
+    {
+      "id": "gitlab-ultimate",
+      "categoria": "fuentes",
+      "fuente": "gitlab",
+      "proveedor": "GitLab",
+      "plan": "GitLab Ultimate",
+      "fecha": "2026-11-29",
+      "tipo": "precio desconocido",
+      "estado": "pendiente",
+      "importe": {
+        "desconocido": "Falta decidir si se requiere Ultimate, pedir cotización y autorizar el gasto."
+      },
+      "moneda": {
+        "desconocido": "Falta la moneda aplicable a la oferta."
+      },
+      "impuestos": {
+        "desconocido": "Falta el tratamiento fiscal de la oferta."
+      },
+      "unidad": {
+        "desconocido": "Falta la unidad de cobro de la oferta."
+      },
+      "condiciones": "El proveedor remite a ventas. El ámbito útil depende de la oferta y de los motores habilitados en la instancia.",
+      "referencia": "gitlab-precios",
+      "motivo": "Falta decidir si se requiere Ultimate, pedir cotización y autorizar el gasto."
+    },
+    {
+      "id": "postman-free",
+      "categoria": "fuentes",
+      "fuente": "postman",
+      "proveedor": "Postman",
+      "plan": "Free",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "La tabla no detalla el tratamiento fiscal específico de Free."
+      },
+      "unidad": "mes de suscripción",
+      "condiciones": "Suscripción sin cargo. La tabla incluye 10 000 llamadas generales a la Postman API por mes. Falta confirmar su aplicación a la búsqueda.",
+      "referencia": "postman-precios",
+      "motivo": "Falta confirmar cuenta, región, cuota de búsqueda y cobertura de recursos públicos de terceros.",
+      "referencias_adicionales": [
+        "postman-terminos",
+        "postman-busqueda"
+      ]
+    },
+    {
+      "id": "postman-solo",
+      "categoria": "fuentes",
+      "fuente": "postman",
+      "proveedor": "Postman",
+      "plan": "Solo",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 9,
+      "moneda": "USD",
+      "impuestos": "Los términos excluyen del precio los impuestos aplicables.",
+      "unidad": "mes de suscripción individual",
+      "condiciones": "Facturación anual. La tabla incluye 100 000 llamadas generales a la Postman API por mes. Falta confirmar su aplicación a la búsqueda.",
+      "referencia": "postman-precios",
+      "motivo": "Falta confirmar cuenta, región, cuota de búsqueda y cobertura de recursos públicos de terceros. Falta autorización de gasto.",
+      "referencias_adicionales": [
+        "postman-terminos",
+        "postman-busqueda"
+      ]
+    },
+    {
+      "id": "postman-team",
+      "categoria": "fuentes",
+      "fuente": "postman",
+      "proveedor": "Postman",
+      "plan": "Team",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 19,
+      "moneda": "USD",
+      "impuestos": "Los términos excluyen del precio los impuestos aplicables.",
+      "unidad": "usuario al mes",
+      "condiciones": "Facturación anual. La tabla incluye 1 000 000 llamadas generales a la Postman API por mes. Falta confirmar su aplicación a la búsqueda.",
+      "referencia": "postman-precios",
+      "motivo": "Falta confirmar cuenta, región, cuota de búsqueda y cobertura de recursos públicos de terceros. Falta autorización de gasto.",
+      "referencias_adicionales": [
+        "postman-terminos",
+        "postman-busqueda"
+      ]
+    },
+    {
+      "id": "postman-enterprise",
+      "categoria": "fuentes",
+      "fuente": "postman",
+      "proveedor": "Postman",
+      "plan": "Enterprise",
+      "fecha": "2026-11-29",
+      "tipo": "precio desconocido",
+      "estado": "pendiente",
+      "importe": {
+        "desconocido": "Falta confirmar si hace falta Enterprise, obtener su cotización y autorizar el gasto."
+      },
+      "moneda": {
+        "desconocido": "Falta la moneda aplicable a la oferta."
+      },
+      "impuestos": {
+        "desconocido": "Falta el tratamiento fiscal de la oferta."
+      },
+      "unidad": {
+        "desconocido": "Falta la unidad de cobro de la oferta."
+      },
+      "condiciones": "Cotización comercial. La tabla publica 10 000 000 llamadas generales a la Postman API por mes. Sigue pendiente la cobertura efectiva de la búsqueda.",
+      "referencia": "postman-precios",
+      "motivo": "Falta confirmar si hace falta Enterprise, obtener su cotización y autorizar el gasto."
+    },
+    {
+      "id": "shodan-membership",
+      "categoria": "fuentes",
+      "fuente": "shodan",
+      "proveedor": "Shodan",
+      "plan": "Membership",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 49,
+      "moneda": {
+        "desconocido": "Shodan muestra el símbolo $ en la tabla. Falta confirmar el código de moneda en facturación."
+      },
+      "impuestos": "El cliente asume los impuestos de venta, uso y similares aplicables.",
+      "unidad": "pago único",
+      "condiciones": "Mejora de cuenta de por vida, con 100 créditos de consulta al mes.",
+      "referencia": "shodan-precios",
+      "motivo": "Falta confirmar el plan, el saldo y el gasto autorizado para las lecturas.",
+      "referencias_adicionales": [
+        "shodan-terminos",
+        "shodan-creditos"
+      ]
+    },
+    {
+      "id": "shodan-freelancer",
+      "categoria": "fuentes",
+      "fuente": "shodan",
+      "proveedor": "Shodan",
+      "plan": "Freelancer",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 69,
+      "moneda": {
+        "desconocido": "Shodan muestra el símbolo $ en la tabla. Falta confirmar el código de moneda en facturación."
+      },
+      "impuestos": "El cliente asume los impuestos de venta, uso y similares aplicables.",
+      "unidad": "mes de suscripción",
+      "condiciones": "Incluye 10 000 créditos de consulta al mes.",
+      "referencia": "shodan-precios",
+      "motivo": "Falta confirmar el plan, el saldo y el gasto autorizado para las lecturas.",
+      "referencias_adicionales": [
+        "shodan-terminos",
+        "shodan-creditos"
+      ]
+    },
+    {
+      "id": "shodan-small-business",
+      "categoria": "fuentes",
+      "fuente": "shodan",
+      "proveedor": "Shodan",
+      "plan": "Small Business",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 359,
+      "moneda": {
+        "desconocido": "Shodan muestra el símbolo $ en la tabla. Falta confirmar el código de moneda en facturación."
+      },
+      "impuestos": "El cliente asume los impuestos de venta, uso y similares aplicables.",
+      "unidad": "mes de suscripción",
+      "condiciones": "Incluye 200 000 créditos de consulta al mes.",
+      "referencia": "shodan-precios",
+      "motivo": "Falta confirmar el plan, el saldo y el gasto autorizado para las lecturas.",
+      "referencias_adicionales": [
+        "shodan-terminos",
+        "shodan-creditos"
+      ]
+    },
+    {
+      "id": "shodan-corporate",
+      "categoria": "fuentes",
+      "fuente": "shodan",
+      "proveedor": "Shodan",
+      "plan": "Corporate",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 1099,
+      "moneda": {
+        "desconocido": "Shodan muestra el símbolo $ en la tabla. Falta confirmar el código de moneda en facturación."
+      },
+      "impuestos": "El cliente asume los impuestos de venta, uso y similares aplicables.",
+      "unidad": "mes de suscripción",
+      "condiciones": "Publica créditos de consulta ilimitados, sujetos a límites de tasa.",
+      "referencia": "shodan-precios",
+      "motivo": "Falta confirmar el plan, el saldo y el gasto autorizado para las lecturas.",
+      "referencias_adicionales": [
+        "shodan-terminos",
+        "shodan-creditos"
+      ]
+    },
+    {
+      "id": "shodan-membership-cuota",
+      "categoria": "fuentes",
+      "fuente": "shodan",
+      "proveedor": "Shodan",
+      "plan": "Membership",
+      "fecha": "2026-11-29",
+      "tipo": "cuota incluida",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": {
+        "desconocido": "Shodan muestra el símbolo $ en la tabla. Falta confirmar el código de moneda en facturación."
+      },
+      "impuestos": "El cliente asume los impuestos de venta, uso y similares aplicables.",
+      "unidad": "crédito de consulta incluido",
+      "condiciones": "La cuota se renueva al inicio del mes y se incluye en el pago único de Membership.",
+      "referencia": "shodan-precios",
+      "motivo": "Falta confirmar el plan, el saldo y el gasto autorizado para las lecturas.",
+      "cuota": {
+        "limite": 100,
+        "unidad": "créditos de consulta",
+        "periodo": "mes"
+      },
+      "referencias_adicionales": [
+        "shodan-terminos",
+        "shodan-creditos"
+      ]
+    },
+    {
+      "id": "shodan-enterprise",
+      "categoria": "fuentes",
+      "fuente": "shodan",
+      "proveedor": "Shodan",
+      "plan": "Enterprise",
+      "fecha": "2026-11-29",
+      "tipo": "precio desconocido",
+      "estado": "pendiente",
+      "importe": {
+        "desconocido": "Falta decidir si se requiere Enterprise, obtener cotización y autorizar el gasto."
+      },
+      "moneda": {
+        "desconocido": "Falta la moneda aplicable a la oferta."
+      },
+      "impuestos": {
+        "desconocido": "Falta el tratamiento fiscal de la oferta."
+      },
+      "unidad": {
+        "desconocido": "Falta la unidad de cobro de la oferta."
+      },
+      "condiciones": "Oferta con precio comercial personalizado.",
+      "referencia": "shodan-precios",
+      "motivo": "Falta decidir si se requiere Enterprise, obtener cotización y autorizar el gasto."
+    },
+    {
+      "id": "grayhatwarfare-registered",
+      "categoria": "fuentes",
+      "fuente": "grayhatwarfare",
+      "proveedor": "GrayHatWarfare",
+      "plan": "Registered",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "EUR",
+      "impuestos": {
+        "desconocido": "La tabla de planes no especifica el tratamiento del IVA."
+      },
+      "unidad": "suscripción",
+      "condiciones": "El registro es gratuito. La cuenta aplica los límites del plan.",
+      "referencia": "grayhatwarfare-precios",
+      "motivo": "Falta seleccionar el plan, confirmar su cuota efectiva y autorizar el gasto si aplica."
+    },
+    {
+      "id": "grayhatwarfare-premium",
+      "categoria": "fuentes",
+      "fuente": "grayhatwarfare",
+      "proveedor": "GrayHatWarfare",
+      "plan": "Premium",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 25,
+      "moneda": "EUR",
+      "impuestos": {
+        "desconocido": "La tabla de planes no especifica el tratamiento del IVA."
+      },
+      "unidad": "mes de suscripción",
+      "condiciones": "Precio mensual de referencia.",
+      "referencia": "grayhatwarfare-precios",
+      "motivo": "Falta seleccionar el plan, confirmar su cuota efectiva y autorizar el gasto si aplica."
+    },
+    {
+      "id": "grayhatwarfare-enterprise",
+      "categoria": "fuentes",
+      "fuente": "grayhatwarfare",
+      "proveedor": "GrayHatWarfare",
+      "plan": "Enterprise",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 80,
+      "moneda": "EUR",
+      "impuestos": {
+        "desconocido": "La tabla de planes no especifica el tratamiento del IVA."
+      },
+      "unidad": "mes de suscripción",
+      "condiciones": "Precio mensual de referencia que figura junto a la oferta.",
+      "referencia": "grayhatwarfare-precios",
+      "motivo": "Falta seleccionar el plan, confirmar su cuota efectiva y autorizar el gasto si aplica."
+    },
+    {
+      "id": "grayhatwarfare-enterprise-promocion",
+      "categoria": "fuentes",
+      "fuente": "grayhatwarfare",
+      "proveedor": "GrayHatWarfare",
+      "plan": "Enterprise · promoción mensual",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 55,
+      "moneda": "EUR",
+      "impuestos": {
+        "desconocido": "La tabla de planes no especifica el tratamiento del IVA."
+      },
+      "unidad": "mes de suscripción",
+      "condiciones": "Precio promocional publicado junto a 80 EUR. Confirmar vigencia y renovación.",
+      "referencia": "grayhatwarfare-precios",
+      "motivo": "Falta seleccionar el plan, confirmar su cuota efectiva y autorizar el gasto si aplica."
+    },
+    {
+      "id": "grayhatwarfare-creditos-15",
+      "categoria": "fuentes",
+      "fuente": "grayhatwarfare",
+      "proveedor": "GrayHatWarfare",
+      "plan": "Paquete adicional de créditos",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 25,
+      "moneda": "EUR",
+      "impuestos": {
+        "desconocido": "La tabla de planes no especifica el tratamiento del IVA."
+      },
+      "unidad": "paquete de 15 créditos",
+      "condiciones": "Paquete de referencia para acciones adicionales y complementos. La necesidad de créditos para el flujo previsto queda por determinar.",
+      "referencia": "grayhatwarfare-precios",
+      "motivo": "Falta confirmar si corresponde usar créditos y autorizar el gasto."
+    },
+    {
+      "id": "urlscan-free",
+      "categoria": "fuentes",
+      "fuente": "urlscan",
+      "proveedor": "urlscan.io",
+      "plan": "Free",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": "La lista excluye los impuestos aplicables.",
+      "unidad": "mes de suscripción",
+      "condiciones": "Búsqueda de escaneos públicos de terceros dentro de las cuotas del plan.",
+      "referencia": "urlscan-precios",
+      "motivo": "Falta confirmar cuenta, ventana histórica y cuotas disponibles para las lecturas previstas."
+    },
+    {
+      "id": "urlscan-automate",
+      "categoria": "fuentes",
+      "fuente": "urlscan",
+      "proveedor": "urlscan.io",
+      "plan": "Automate",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 5000,
+      "moneda": "USD",
+      "impuestos": "La lista excluye los impuestos aplicables.",
+      "unidad": "año de suscripción",
+      "condiciones": "Precio anual. La búsqueda de escaneos de terceros se limita a registros públicos.",
+      "referencia": "urlscan-precios",
+      "motivo": "Falta confirmar cuenta, ventana histórica y cuotas disponibles para las lecturas previstas. Falta autorización de gasto."
+    },
+    {
+      "id": "urlscan-professional",
+      "categoria": "fuentes",
+      "fuente": "urlscan",
+      "proveedor": "urlscan.io",
+      "plan": "Professional",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 1250,
+      "moneda": "USD",
+      "impuestos": "La lista excluye los impuestos aplicables.",
+      "unidad": "mes de suscripción",
+      "condiciones": "Precio con facturación mensual. Amplía la búsqueda a registros unlisted de terceros según permisos.",
+      "referencia": "urlscan-precios",
+      "motivo": "Falta confirmar cuenta, ventana histórica y cuotas disponibles para las lecturas previstas. Falta autorización de gasto."
+    },
+    {
+      "id": "urlscan-enterprise",
+      "categoria": "fuentes",
+      "fuente": "urlscan",
+      "proveedor": "urlscan.io",
+      "plan": "Enterprise",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 2500,
+      "moneda": "USD",
+      "impuestos": "La lista excluye los impuestos aplicables.",
+      "unidad": "mes de suscripción",
+      "condiciones": "Precio con facturación mensual. Amplía la búsqueda a registros unlisted de terceros según permisos.",
+      "referencia": "urlscan-precios",
+      "motivo": "Falta confirmar cuenta, ventana histórica y cuotas disponibles para las lecturas previstas. Falta autorización de gasto."
+    },
+    {
+      "id": "urlscan-ultimate",
+      "categoria": "fuentes",
+      "fuente": "urlscan",
+      "proveedor": "urlscan.io",
+      "plan": "Ultimate",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 5000,
+      "moneda": "USD",
+      "impuestos": "La lista excluye los impuestos aplicables.",
+      "unidad": "mes de suscripción",
+      "condiciones": "Precio con facturación mensual. Amplía la búsqueda a registros unlisted de terceros según permisos.",
+      "referencia": "urlscan-precios",
+      "motivo": "Falta confirmar cuenta, ventana histórica y cuotas disponibles para las lecturas previstas. Falta autorización de gasto."
+    },
+    {
+      "id": "urlscan-free-busqueda",
+      "categoria": "fuentes",
+      "fuente": "urlscan",
+      "proveedor": "urlscan.io",
+      "plan": "Free",
+      "fecha": "2026-11-29",
+      "tipo": "cuota incluida",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": "La lista excluye los impuestos aplicables.",
+      "unidad": "petición incluida",
+      "condiciones": "Cuota diaria independiente para esta acción.",
+      "referencia": "urlscan-precios",
+      "motivo": "Falta confirmar cuenta, ventana histórica y cuotas disponibles para las lecturas previstas.",
+      "cuota": {
+        "limite": 1000,
+        "unidad": "peticiones de búsqueda",
+        "periodo": "día"
+      }
+    },
+    {
+      "id": "urlscan-free-resultados",
+      "categoria": "fuentes",
+      "fuente": "urlscan",
+      "proveedor": "urlscan.io",
+      "plan": "Free",
+      "fecha": "2026-11-29",
+      "tipo": "cuota incluida",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": "La lista excluye los impuestos aplicables.",
+      "unidad": "petición incluida",
+      "condiciones": "Cuota diaria independiente para esta acción.",
+      "referencia": "urlscan-precios",
+      "motivo": "Falta confirmar cuenta, ventana histórica y cuotas disponibles para las lecturas previstas.",
+      "cuota": {
+        "limite": 10000,
+        "unidad": "peticiones de resultado por UUID",
+        "periodo": "día"
+      }
+    },
+    {
+      "id": "wayback-cdx-publico",
+      "categoria": "fuentes",
+      "fuente": "wayback",
+      "proveedor": "Internet Archive",
+      "plan": "Wayback Machine · acceso público al índice CDX",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": {
+        "desconocido": "El acceso público gratuito se describe sin moneda de facturación."
+      },
+      "impuestos": "Sin cargo por el acceso público descrito.",
+      "unidad": "acceso público",
+      "condiciones": "Acceso público gratuito sujeto a disponibilidad, restricciones del índice y límites de tasa. Falta confirmar el alcance para la muestra.",
+      "referencia": "wayback-acceso-publico",
+      "motivo": "Falta confirmar la modalidad CDX y su disponibilidad para la muestra autorizada.",
+      "referencias_adicionales": [
+        "wayback-cdx"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-luna-entrada",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6-luna · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.1,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de entrada sin caché",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Sobre ese umbral se aplican 2× a entrada y caché y 1,5× a salida para toda la solicitud. Los endpoints regionales aplicables tienen un suplemento del 10 %. La escritura de caché tiene tarifa independiente.",
+      "referencia": "openai-luna",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-luna-salida",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6-luna · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.5,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de salida",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Sobre ese umbral se aplican 2× a entrada y caché y 1,5× a salida para toda la solicitud. Los endpoints regionales aplicables tienen un suplemento del 10 %. La escritura de caché tiene tarifa independiente.",
+      "referencia": "openai-luna",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-luna-cache",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6-luna · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.01,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de entrada leídos de caché",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Sobre ese umbral se aplican 2× a entrada y caché y 1,5× a salida para toda la solicitud. Los endpoints regionales aplicables tienen un suplemento del 10 %. La escritura de caché tiene tarifa independiente.",
+      "referencia": "openai-luna",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-sol-entrada",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6.2-sol · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 2.0,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de entrada sin caché",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Sobre ese umbral se aplican 2× a entrada y caché y 1,5× a salida para toda la solicitud. Los endpoints regionales aplicables tienen un suplemento del 10 %. La escritura de caché tiene tarifa independiente.",
+      "referencia": "openai-sol",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-sol-salida",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6.2-sol · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 10.0,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de salida",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Sobre ese umbral se aplican 2× a entrada y caché y 1,5× a salida para toda la solicitud. Los endpoints regionales aplicables tienen un suplemento del 10 %. La escritura de caché tiene tarifa independiente.",
+      "referencia": "openai-sol",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-sol-cache",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6.2-sol · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.1,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de entrada leídos de caché",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Sobre ese umbral se aplican 2× a entrada y caché y 1,5× a salida para toda la solicitud. Los endpoints regionales aplicables tienen un suplemento del 10 %. La escritura de caché tiene tarifa independiente.",
+      "referencia": "openai-sol",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-luna-escritura-cache",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6-luna · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.125,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de escritura de caché",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Verificar elegibilidad y retención efectiva antes de presupuestar escrituras.",
+      "referencia": "openai-luna",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-sol-escritura-cache-30m",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6.2-sol · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 2.5,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de escritura de caché con retención de 30 minutos",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Verificar elegibilidad y retención efectiva antes de presupuestar escrituras.",
+      "referencia": "openai-sol",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-sol-escritura-cache-12h",
+      "categoria": "ia",
+      "proveedor": "OpenAI",
+      "plan": "Responses API · gpt-6.2-sol · Standard",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 5,
+      "moneda": "USD",
+      "impuestos": "Tarifa publicada sin impuestos. El impuesto concreto depende de la cuenta.",
+      "unidad": "1 000 000 de tokens de escritura de caché con retención de 12 horas",
+      "condiciones": "Procesamiento Standard global, hasta 272 000 tokens de entrada. Verificar elegibilidad y retención efectiva antes de presupuestar escrituras.",
+      "referencia": "openai-sol",
+      "motivo": "Falta confirmar acceso y tarifa de la cuenta, elegir modelo tras la comparación y autorizar el gasto y el tratamiento de datos.",
+      "referencias_adicionales": [
+        "openai-precios",
+        "openai-terminos"
+      ]
+    },
+    {
+      "id": "ocr-tesseract-5",
+      "categoria": "ocr",
+      "proveedor": "Proyecto Tesseract OCR",
+      "plan": "Tesseract 5 local · Apache 2.0",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "documentado",
+      "importe": 0,
+      "moneda": {
+        "desconocido": "El uso del software libre no tiene moneda de facturación."
+      },
+      "impuestos": "Sin cargo de licencia.",
+      "unidad": "licencia de software",
+      "condiciones": "OCR local sin cargo de proveedor por página. El consumo de CPU, memoria y disco temporal se imputa al alojamiento elegido.",
+      "referencia": "tesseract-licencia"
+    },
+    {
+      "id": "infra-digitalocean-basic",
+      "categoria": "infraestructura",
+      "proveedor": "DigitalOcean",
+      "plan": "Basic regular · 2 vCPU, 4 GiB RAM, 80 GiB SSD",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 24,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "Falta el domicilio fiscal y el tratamiento aplicable a la cuenta de facturación."
+      },
+      "unidad": "mes por servidor, tope del plan",
+      "condiciones": "Opción de referencia para Docker Compose sobre Linux. Cobro por tiempo de existencia con mínimo de 60 segundos y tope mensual. Para instalación local, el costo de equipo y energía sigue por estimar.",
+      "referencia": "digitalocean-droplet",
+      "motivo": "Falta elegir instalación local o servidor, validar capacidad y región en su caso, y autorizar el gasto.",
+      "referencias_adicionales": [
+        "digitalocean-impuestos"
+      ]
+    },
+    {
+      "id": "infra-tailscale-personal",
+      "categoria": "infraestructura",
+      "proveedor": "Tailscale",
+      "plan": "Personal",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "La tabla no detalla el tratamiento fiscal del plan gratuito."
+      },
+      "unidad": "suscripción",
+      "condiciones": "Plan gratuito limitado a uso no comercial y hasta 6 usuarios en una red privada.",
+      "referencia": "tailscale-precios",
+      "motivo": "Falta decidir el acceso privado y confirmar que el uso reúne las condiciones de Personal."
+    },
+    {
+      "id": "infra-tailscale-standard",
+      "categoria": "infraestructura",
+      "proveedor": "Tailscale",
+      "plan": "Standard",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 8,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "La tabla consultada no especifica el tratamiento fiscal de la cuenta."
+      },
+      "unidad": "usuario al mes",
+      "condiciones": "Opción de pago de referencia para el acceso privado si se requiere un plan para equipos.",
+      "referencia": "tailscale-precios",
+      "motivo": "Falta elegir la modalidad de acceso privado, el plan y autorizar el gasto."
+    },
+    {
+      "id": "copias-digitalocean-spaces-base",
+      "categoria": "copias",
+      "proveedor": "DigitalOcean",
+      "plan": "Spaces Standard Storage",
+      "fecha": "2026-11-29",
+      "tipo": "costo fijo",
+      "estado": "pendiente",
+      "importe": 5,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "Falta el domicilio fiscal y el tratamiento aplicable a la cuenta de facturación."
+      },
+      "unidad": "mes por suscripción",
+      "condiciones": "Opción de almacenamiento de copias de PostgreSQL y configuración recuperable. La base incluye 250 GiB compartidos entre buckets. Los temporales quedan fuera de las copias.",
+      "referencia": "digitalocean-spaces",
+      "motivo": "Falta elegir alojamiento, política de copias y retención, y autorizar el gasto de almacenamiento.",
+      "referencias_adicionales": [
+        "digitalocean-impuestos"
+      ]
+    },
+    {
+      "id": "copias-digitalocean-spaces-exceso",
+      "categoria": "copias",
+      "proveedor": "DigitalOcean",
+      "plan": "Spaces Standard Storage",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.02,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "Falta el domicilio fiscal y el tratamiento aplicable a la cuenta de facturación."
+      },
+      "unidad": "GiB de almacenamiento excedente al mes",
+      "condiciones": "Cargo de almacenamiento por encima de los 250 GiB incluidos. La transferencia de restauración se mide por separado.",
+      "referencia": "digitalocean-spaces",
+      "motivo": "Falta elegir alojamiento, política de copias y retención, y autorizar el gasto de almacenamiento.",
+      "referencias_adicionales": [
+        "digitalocean-impuestos"
+      ]
+    },
+    {
+      "id": "transferencia-digitalocean-droplet-cuota",
+      "categoria": "transferencia",
+      "proveedor": "DigitalOcean",
+      "plan": "Basic regular · 2 vCPU, 4 GiB RAM, 80 GiB SSD",
+      "fecha": "2026-11-29",
+      "tipo": "cuota incluida",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "Falta el domicilio fiscal y el tratamiento aplicable a la cuenta de facturación."
+      },
+      "unidad": "GiB de salida incluido",
+      "condiciones": "Cuota de salida del servidor que se acumula según el tiempo de existencia y se comparte a nivel de equipo. La entrada al servidor es gratuita.",
+      "referencia": "digitalocean-droplet",
+      "motivo": "Falta elegir alojamiento y rutas de tráfico, confirmar la cuota aplicable y autorizar el gasto.",
+      "cuota": {
+        "limite": 4000,
+        "unidad": "GiB de salida",
+        "periodo": "mes"
+      },
+      "referencias_adicionales": [
+        "digitalocean-transferencia",
+        "digitalocean-impuestos"
+      ]
+    },
+    {
+      "id": "transferencia-digitalocean-droplet-exceso",
+      "categoria": "transferencia",
+      "proveedor": "DigitalOcean",
+      "plan": "Basic regular · 2 vCPU, 4 GiB RAM, 80 GiB SSD",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.01,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "Falta el domicilio fiscal y el tratamiento aplicable a la cuenta de facturación."
+      },
+      "unidad": "GiB de salida excedente",
+      "condiciones": "Se aplica a la salida facturable que excede la cuota correspondiente.",
+      "referencia": "digitalocean-transferencia",
+      "motivo": "Falta elegir alojamiento y rutas de tráfico, confirmar la cuota aplicable y autorizar el gasto.",
+      "referencias_adicionales": [
+        "digitalocean-impuestos"
+      ]
+    },
+    {
+      "id": "transferencia-digitalocean-spaces-cuota",
+      "categoria": "transferencia",
+      "proveedor": "DigitalOcean",
+      "plan": "Spaces Standard Storage",
+      "fecha": "2026-11-29",
+      "tipo": "cuota incluida",
+      "estado": "pendiente",
+      "importe": 0,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "Falta el domicilio fiscal y el tratamiento aplicable a la cuenta de facturación."
+      },
+      "unidad": "GiB de salida incluido",
+      "condiciones": "Cuota de salida a Internet compartida entre buckets. Las rutas privadas compatibles pueden quedar exentas.",
+      "referencia": "digitalocean-spaces",
+      "motivo": "Falta elegir alojamiento y rutas de tráfico, confirmar la cuota aplicable y autorizar el gasto.",
+      "cuota": {
+        "limite": 1024,
+        "unidad": "GiB de salida",
+        "periodo": "mes"
+      },
+      "referencias_adicionales": [
+        "digitalocean-transferencia",
+        "digitalocean-impuestos"
+      ]
+    },
+    {
+      "id": "transferencia-digitalocean-spaces-exceso",
+      "categoria": "transferencia",
+      "proveedor": "DigitalOcean",
+      "plan": "Spaces Standard Storage",
+      "fecha": "2026-11-29",
+      "tipo": "precio por unidad",
+      "estado": "pendiente",
+      "importe": 0.01,
+      "moneda": "USD",
+      "impuestos": {
+        "desconocido": "Falta el domicilio fiscal y el tratamiento aplicable a la cuenta de facturación."
+      },
+      "unidad": "GiB de salida excedente",
+      "condiciones": "Se aplica a la salida facturable que excede la cuota correspondiente.",
+      "referencia": "digitalocean-transferencia",
+      "motivo": "Falta elegir alojamiento y rutas de tráfico, confirmar la cuota aplicable y autorizar el gasto.",
+      "referencias_adicionales": [
+        "digitalocean-impuestos"
+      ]
+    }
+  ],
+  "referencias": [
+    {
+      "id": "google-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/v1/overview#pricing",
+      "resumen": "Publica cuota diaria incluida, precio adicional, límite diario, cierre a nuevos clientes y fecha de descontinuación. Remite a un contacto para la solución de toda la web."
+    },
+    {
+      "id": "google-terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.google.com/custom-search/terms",
+      "resumen": "Establece dólares estadounidenses salvo acuerdo escrito y excluye impuestos de los cargos por uso."
+    },
+    {
+      "id": "github-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://github.com/pricing",
+      "resumen": "Publica 0 USD para GitHub Free."
+    },
+    {
+      "id": "github-cuotas",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/rest/search/search#rate-limit",
+      "resumen": "Distingue el límite de búsquedas de repositorios del límite de búsqueda de código."
+    },
+    {
+      "id": "github-terminos-api",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#h-api-terms",
+      "resumen": "Prevé suscripciones para acceso de alto volumen y fija las condiciones de uso de la API."
+    },
+    {
+      "id": "gitlab-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://about.gitlab.com/pricing/",
+      "resumen": "Publica Free y Premium, el cobro anual de Premium, la consulta comercial de Ultimate y condiciones fiscales."
+    },
+    {
+      "id": "gitlab-moneda",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://about.gitlab.com/de-de/blog/gitlab-18-10-agentic-ai-now-open-to-even-more-teams-on-gitlab/",
+      "resumen": "Identifica en USD la tarifa publicada de Premium."
+    },
+    {
+      "id": "gitlab-busqueda",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.gitlab.com/user/search/advanced_search/",
+      "resumen": "Describe la búsqueda avanzada por plan, los ámbitos habilitados y la exclusión del código global en GitLab.com."
+    },
+    {
+      "id": "postman-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://www.postman.com/pricing/",
+      "resumen": "Publica las suscripciones, sus ciclos y las cuotas mensuales generales de Postman API. Remite a ventas para Enterprise."
+    },
+    {
+      "id": "postman-terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://www.postman.com/legal/terms/",
+      "resumen": "Los términos de facturación establecen USD salvo acuerdo en el pedido e impuestos aplicables por separado."
+    },
+    {
+      "id": "postman-busqueda",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://learning.postman.com/api-docs/api-reference/search/postman-resources",
+      "resumen": "Documenta la búsqueda de recursos y el ámbito de los filtros del catálogo."
+    },
+    {
+      "id": "shodan-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://account.shodan.io/billing",
+      "resumen": "Publica precios con símbolo $ y créditos de consulta por plan. Enterprise figura con precio personalizado."
+    },
+    {
+      "id": "shodan-terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://static.shodan.io/legal/terms.html",
+      "resumen": "Establece que el cliente asume los impuestos de venta, uso y similares aplicables."
+    },
+    {
+      "id": "shodan-creditos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.shodan.io/the-basics/credit-types-explained",
+      "resumen": "Explica la renovación mensual y el consumo de créditos de consulta."
+    },
+    {
+      "id": "grayhatwarfare-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://buckets.grayhatwarfare.com/packages",
+      "resumen": "Publica planes en EUR, precio de referencia, ofertas y paquetes adicionales de créditos."
+    },
+    {
+      "id": "urlscan-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://urlscan.io/pricing",
+      "resumen": "Publica precios sin impuestos en USD, ciclos de facturación, cuotas diarias y visibilidad de registros de terceros."
+    },
+    {
+      "id": "wayback-acceso-publico",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.archive.org/help/wayback-machine-general-information/",
+      "resumen": "Internet Archive ofrece acceso público a las colecciones sin cargo."
+    },
+    {
+      "id": "wayback-cdx",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md",
+      "resumen": "Documentación oficial de Internet Archive sobre acceso de lectura al índice CDX."
+    },
+    {
+      "id": "openai-luna",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "resumen": "Publica precios por millón de tokens de GPT-6 Luna y condiciones de contexto y región."
+    },
+    {
+      "id": "openai-sol",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "resumen": "Publica precios por millón de tokens de GPT-6.2 Sol y condiciones de caché y contexto."
+    },
+    {
+      "id": "openai-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://developers.openai.com/api/docs/pricing",
+      "resumen": "Distingue niveles de procesamiento, precios por contexto y suplementos regionales."
+    },
+    {
+      "id": "openai-terminos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://openai.com/policies/services-agreement/",
+      "resumen": "Establece cargos sin impuestos y la aplicación de impuestos según los datos de facturación."
+    },
+    {
+      "id": "tesseract-licencia",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://tesseract-ocr.github.io/tessdoc/",
+      "resumen": "Documentación oficial de Tesseract 5.x. Describe el software libre y su licencia Apache 2.0."
+    },
+    {
+      "id": "digitalocean-droplet",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://www.digitalocean.com/pricing/droplets",
+      "resumen": "Publica el precio del Droplet Basic regular de 2 vCPU y 4 GiB, su tope mensual y la transferencia incluida."
+    },
+    {
+      "id": "digitalocean-impuestos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.digitalocean.com/platform/billing/taxes/",
+      "resumen": "Detalla los impuestos según el domicilio fiscal del equipo y el tratamiento de identificadores fiscales."
+    },
+    {
+      "id": "digitalocean-spaces",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.digitalocean.com/products/spaces/details/pricing/",
+      "resumen": "Publica precio base, almacenamiento incluido, precio adicional y transferencia de Spaces Standard."
+    },
+    {
+      "id": "digitalocean-transferencia",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://docs.digitalocean.com/platform/billing/bandwidth/",
+      "resumen": "Explica el prorrateo de la transferencia y los cargos por exceso de salida de Droplets y Spaces."
+    },
+    {
+      "id": "tailscale-precios",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://tailscale.com/pricing",
+      "resumen": "Publica los planes Personal gratuito para uso no comercial y Standard por usuario al mes."
+    }
+  ]
+}

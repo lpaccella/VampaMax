@@ -1,0 +1,88 @@
+{
+  "first": {
+    "query": {"start": 0, "limit": 3},
+    "meta": {"results": 3},
+    "files": [
+      {
+        "id": 2101,
+        "bucketId": "00421",
+        "filename": "Ficha-21.txt",
+        "type": "aws",
+        "bucket": "bruma-indice-ejemplo",
+        "fullPath": "Guías/Con Espacios/Ficha-21.txt",
+        "size": 42,
+        "lastModified": 1794474000
+      },
+      {
+        "id": "02102",
+        "bucketId": 422,
+        "filename": "Ficha-22.txt",
+        "type": "azure",
+        "bucket": "bruma-contenedor-ejemplo",
+        "fullPath": "guías/Ficha-22.txt",
+        "size": 0,
+        "lastModified": null
+      }
+    ]
+  },
+  "last": {
+    "query": {"start": 2, "limit": 3},
+    "meta": {"results": 3},
+    "files": [
+      {
+        "filename": "Ficha-23.txt",
+        "type": "gcp",
+        "bucket": "bruma-catalogo-ejemplo",
+        "fullPath": "Guías/Ficha-23.txt"
+      }
+    ]
+  },
+  "empty": {
+    "query": {"start": 0, "limit": 3},
+    "meta": {"results": 0},
+    "files": []
+  },
+  "restricted": {
+    "query": {"start": 0, "limit": 3},
+    "meta": {
+      "results": 1,
+      "notice": "Your current plan limits search results to one file."
+    },
+    "files": [
+      {
+        "filename": "Ficha-24.txt",
+        "type": "aws",
+        "bucket": "bruma-indice-ejemplo",
+        "fullPath": "Guías/Ficha-24.txt"
+      }
+    ]
+  },
+  "restricted_empty": {
+    "meta": {
+      "results": 0,
+      "notice": "Only the first 12 results are available under your current package."
+    },
+    "files": []
+  },
+  "invalid_count": {
+    "meta": {"results": true},
+    "files": []
+  },
+  "no_progress": {
+    "query": {"start": 2, "limit": 3},
+    "meta": {"results": 3},
+    "files": []
+  },
+  "offset_limit": {
+    "query": {"start": 999999, "limit": 1},
+    "meta": {"results": 1000001},
+    "files": [
+      {
+        "filename": "Ficha-25.txt",
+        "type": "aws",
+        "bucket": "bruma-indice-ejemplo",
+        "fullPath": "Guías/Ficha-25.txt"
+      }
+    ]
+  }
+}

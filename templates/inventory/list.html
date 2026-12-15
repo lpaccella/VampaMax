@@ -1,0 +1,115 @@
+{% load tz %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory for {{ company.name }} | VampaMax</title>
+</head>
+<body>
+    <main>
+        <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
+        <h1>Inventory</h1>
+        {% if action_notice %}<p role="status">{{ action_notice }}</p>{% endif %}
+        <h2>Search coverage</h2>
+        {% for entry in source_coverage %}
+            <section>
+                <h3>{{ entry.source.get_source_display }}{% if not entry.source.enabled %} (Disabled){% endif %}</h3>
+                {% if entry.run.status == "paused" %}
+                    <form method="post" action="{% url 'companies:inventory_resume' company.pk entry.run.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">Resume search</button>
+                    </form>
+                {% elif entry.run.status in active_statuses %}
+                    <p>A search is already active for this company source.</p>
+                {% elif entry.source.enabled and entry.source.source == "grayhatwarfare" %}
+                    <form method="post" action="{% url 'companies:inventory_start' company.pk entry.source.pk %}">
+                        {% csrf_token %}
+                        {% if domains|length > 1 %}
+                            <label>Domain for query templates
+                                <select name="domain_id">
+                                    <option value="">Select if required</option>
+                                    {% for domain in domains %}<option value="{{ domain.pk }}">{{ domain.hostname }}</option>{% endfor %}
+                                </select>
+                            </label>
+                        {% endif %}
+                        <button type="submit">Start search</button>
+                    </form>
+                {% endif %}
+                <dl>
+                    <dt>Last complete cycle</dt>
+                    <dd>{{ entry.last_complete_at|utc|date:"Y-m-d H:i:s T"|default:"Never" }}</dd>
+                    {% if entry.run %}
+                        <dt>Status</dt>
+                        <dd>{{ entry.run.get_status_display }}</dd>
+                        <dt>Coverage</dt>
+                        <dd>{{ entry.run.get_coverage_display }}</dd>
+                        <dt>Requests</dt>
+                        <dd>{{ entry.run.request_count }}</dd>
+                        {% if entry.run.reason_detail or entry.run.reason_code %}
+                            <dt>Reason</dt>
+                            <dd>{{ entry.run.reason_detail|default:entry.run.reason_code }}</dd>
+                        {% endif %}
+                    {% endif %}
+                </dl>
+                {% if entry.run %}
+                    {% for query in entry.run.queries.all %}
+                        <dl>
+                            <dt>Original query</dt>
+                            <dd><pre><code>{{ query.original_text }}</code></pre></dd>
+                            {% if query.effective_query != query.original_text %}
+                                <dt>Effective query</dt>
+                                <dd><pre><code>{{ query.effective_query }}</code></pre></dd>
+                            {% endif %}
+                            <dt>Query coverage</dt>
+                            <dd>{{ query.get_coverage_display }}</dd>
+                            <dt>Pages processed</dt>
+                            <dd>{{ query.pages_processed }}</dd>
+                            <dt>References recorded</dt>
+                            <dd>{{ query.reference_count }}</dd>
+                            {% if query.position != None %}
+                                <dt>Next position</dt>
+                                <dd>{{ query.position }}</dd>
+                            {% endif %}
+                            {% if query.next_retry_at %}
+                                <dt>Next retry</dt>
+                                <dd>{{ query.next_retry_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                            {% endif %}
+                        </dl>
+                    {% endfor %}
+                {% else %}
+                    <p>No searches recorded.</p>
+                {% endif %}
+            </section>
+        {% empty %}
+            <p>No sources configured.</p>
+        {% endfor %}
+
+        <h2>Resources</h2>
+        {% if resources %}
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Path</th>
+                        <th scope="col">Source</th>
+                        <th scope="col">Bucket</th>
+                        <th scope="col">Last observation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resource in resources %}
+                        <tr>
+                            <td><a href="{% url 'companies:inventory_detail' company.pk resource.pk %}">{{ resource.path }}</a></td>
+                            <td>{{ resource.company_source.get_source_display }}</td>
+                            <td>{{ resource.bucket }}</td>
+                            <td>{{ resource.last_observed_at|utc|date:"Y-m-d H:i:s T" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No references recorded.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "fuente": "wayback",
+  "fecha": "2026-11-29",
+  "estado": "pendiente",
+  "motivo": "Revisión documental completada. La etapa 0 deja pendientes la URL propia o autorizada, la fecha de una captura histórica conocida, el permiso de consulta, la modalidad y su costo aplicable. La lectura manual, la coincidencia histórica y el resultado de la paginación siguen pendientes.",
+  "plan": {
+    "desconocido": "La etapa 0 prevé Acceso de lectura a Wayback Machine. La modalidad propuesta es el índice público CDX de Internet Archive, con el acceso sin clave que muestra la documentación. Falta confirmar esa modalidad y las condiciones aplicables a la prueba de la muestra."
+  },
+  "acceso": {
+    "estado": "pendiente",
+    "detalle": "La operación propuesta es GET /cdx/search/cdx en web.archive.org. CDX admite consultas de lectura por URL exacta con matchType=exact y un intervalo inclusivo mediante from y to. La consulta básica pública solo requiere url. Internet Archive documenta campos y entradas de acceso restringido por separado. Wayback Availability JSON API devuelve como máximo la captura accesible más próxima a la fecha pedida y carece de paginación documentada. Para comprobar la fecha conocida y la continuación se propone CDX. El acceso a la muestra sigue sin comprobarse.",
+    "evidencia": ["cdx", "apis-wayback", "pruebas-etapa-0", "decisiones-etapa-0"]
+  },
+  "resultado_esperado": {
+    "desconocido": "Falta confirmar la URL pública de la muestra, la fecha conocida o el timestamp exacto de la captura archivada, una referencia previa si está disponible y el permiso de lectura. La prueba espera una entrada CDX con original y timestamp concordantes con la muestra. Registrar la URL original depurada y el timestamp de captura en formato YYYYMMDDhhmmss como referencia histórica, junto con el código archivado y el tipo de contenido si se devuelven. Conservar la fecha de consulta por separado. Una captura de otra fecha se registra como cercana cuando proceda y deja pendiente la coincidencia esperada."
+  },
+  "cobertura": {
+    "estado": "pendiente",
+    "detalle": "Comprobación manual pendiente. Registrar vacío cuando una respuesta CDX válida para la URL y el intervalo consultados carezca de filas de captura y de continuación, sin una restricción explícita. Registrar restringido cuando la respuesta acredite una exclusión o un límite de acceso o tasa. Registrar fallo ante un error de consulta, transporte o servicio, o una respuesta inválida sin resultados utilizables. Registrar parcial cuando una respuesta válida indique que queda continuación sin recorrer o cuando falle la segunda lectura tras obtener filas útiles. Cuando se obtenga una coincidencia, la conclusión se limita a la entrada indexada y su fecha histórica (A21).",
+    "documentada": "CDX devuelve metadatos de capturas existentes. Entre los campos públicos figuran original, timestamp, statuscode y mimetype. fl permite pedir solo esos campos. statuscode describe lo que recibió el rastreador en la captura y es independiente del estado HTTP de la consulta al índice. La cobertura depende de lo que Internet Archive pudo capturar y mantener accesible. Puede haber omisiones, exclusiones o retiradas. Una coincidencia confirma que el índice consultado contiene una referencia a una captura con esa fecha. La vigencia y el contenido actual quedan fuera del alcance de esa evidencia.",
+    "observada": []
+  },
+  "paginacion": "Para la primera lectura acotada, CDX documenta limit y showResumeKey=true. La clave aparece al final, en una línea aparte en texto o como elemento separado de las filas de captura en JSON. Su presencia indica que quedan resultados. Si la segunda página está autorizada, reenviar la misma consulta con esa clave en resumeKey, conservando URL, intervalo, campos y límite. Una respuesta completa y válida sin clave indica fin en el alcance consultado. Si la segunda página trae otra clave, el recorrido se registra como parcial. La API también documenta page para índices secundarios compatibles. La prueba propuesta usa la continuación secuencial por clave. La presencia o ausencia de continuación en la muestra aún no se ha observado.",
+  "cuotas": [
+    {
+      "limite": 150000,
+      "unidad": "filas CDX",
+      "periodo": "por consulta",
+      "ambito": "Máximo configurable documentado como valor predeterminado del software CDX. El límite efectivo del servicio público se registra por separado.",
+      "referencia": "cdx"
+    },
+    {
+      "limite": {"desconocido": "La cifra del servidor de referencia es configurable. Las fuentes revisadas no confirman el máximo efectivo de filas del índice público para la modalidad prevista."},
+      "unidad": "filas CDX",
+      "periodo": "por consulta",
+      "ambito": "Índice público CDX de web.archive.org.",
+      "referencia": "cdx"
+    },
+    {
+      "limite": {"desconocido": "Internet Archive describe controles de tasa contra abuso sin publicar un valor numérico de peticiones para esta operación en las fuentes consultadas."},
+      "unidad": "peticiones al índice CDX",
+      "periodo": {"desconocido": "Falta confirmar la ventana temporal del límite de tasa de la modalidad pública."},
+      "ambito": "Acceso de lectura al índice público CDX.",
+      "referencia": "controles-acceso"
+    }
+  ],
+  "condiciones": "Internet Archive documenta consultas públicas al índice y explica que el uso de sus colecciones está sujeto a la ley y a los derechos de terceros. Su centro de ayuda describe controles de tasa, filtrado y monitoreo para evitar abuso. La lectura prevista se limita a los metadatos de la URL y la fecha autorizadas, con un tamaño de respuesta acotado. Un bloqueo identificado se registra como restricción. La referencia histórica se conserva depurada sin abrir el enlace de reproducción, que puede remitir al sitio original. El acceso público de Wayback Machine se describe como gratuito. El costo aplicable de la operación prevista queda pendiente de confirmación en la etapa 0, que registra que no hay gasto autorizado.",
+  "tarifa": [
+    {
+      "importe": 0,
+      "moneda": {"desconocido": "Internet Archive describe acceso público gratuito, sin una moneda de facturación."},
+      "impuestos": "Acceso público descrito como gratuito.",
+      "unidad": "acceso público a Wayback Machine",
+      "fecha": "2026-11-29",
+      "referencia": "acceso-publico"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "cdx",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md",
+      "resumen": "Documentación de Internet Archive para el índice CDX. Describe el acceso por GET, los campos de captura, el filtro temporal, el máximo configurable y la continuación por clave."
+    },
+    {
+      "id": "apis-wayback",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://archive.org/help/wayback_api.php",
+      "resumen": "Distingue la API de disponibilidad, que devuelve la captura accesible más próxima, del índice CDX de capturas."
+    },
+    {
+      "id": "uso-wayback",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.archive.org/help/using-the-wayback-machine/",
+      "resumen": "Explica el formato de fecha de captura, las omisiones y exclusiones, y la posible navegación a otra fecha o al sitio original al reproducir una captura."
+    },
+    {
+      "id": "controles-acceso",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.archive.org/help/faq-publishers-blocking-the-wayback-machine/",
+      "resumen": "Describe el filtrado y los límites de tasa contra el acceso abusivo, sin una cuota numérica para el índice CDX."
+    },
+    {
+      "id": "derechos",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.archive.org/help/rights/",
+      "resumen": "El centro de ayuda resume el deber de respetar la ley y los derechos de terceros en el uso de las colecciones."
+    },
+    {
+      "id": "acceso-publico",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "https://help.archive.org/help/wayback-machine-general-information/",
+      "resumen": "Describe el acceso público y gratuito a las colecciones de Internet Archive para investigación, y la posibilidad de retirar o restringir el acceso a contenido."
+    },
+    {
+      "id": "pruebas-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/pruebas-fuentes.md",
+      "resumen": "La fila Wayback Machine deja pendientes la URL, la fecha conocida, el permiso de lectura y el costo aplicable. Registra que no hay gasto autorizado."
+    },
+    {
+      "id": "decisiones-etapa-0",
+      "tipo": "documental",
+      "fecha": "2026-11-29",
+      "referencia": "docs/etapa-0/decisiones.md",
+      "resumen": "La decisión 3 exige confirmar la modalidad, la muestra, la operación y el gasto antes de la prueba en vivo."
+    }
+  ]
+}

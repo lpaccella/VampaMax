@@ -1,0 +1,906 @@
+{
+  "fecha": "2026-11-29",
+  "evidencia": "simulada",
+  "ventana": {
+    "desde": "2026-11-30",
+    "hasta": "2026-12-31",
+    "hora_inventario_utc": "09:00"
+  },
+  "hipotesis": [
+    "En cada escenario todas las empresas habilitan las ocho fuentes y usan los perfiles por empresa de este archivo. Confirmar qué fuentes, consultas e intervalo necesita cada empresa.",
+    "Las empresas comparten la misma cuenta o ámbito de cuota por fuente. El modelo reserva la cuota para VampaMax. Confirmar credencial, plan, ámbito compartido, saldo disponible y tráfico externo.",
+    "El inventario se inicia una vez el primer día a las 09:00 UTC. El seguimiento empieza un intervalo después. El día del inventario es el ancla mensual y se recupera cuando el mes vuelve a tenerlo.",
+    "Las empresas se alinean y cada ciclo aporta todas las peticiones y reintentos al instante de vencimiento para medir demanda simultánea. Validar escalonamiento, límites de concurrencia, pausas y retrasos que cruzan un reinicio de cuota.",
+    "Una consulta incluye la primera página. Cada página prevista puede llegar a consumir sus reintentos completos y cada reintento cuenta como otra petición. Confirmar páginas y tasa real de reintentos.",
+    "Los picos de día y mes usan días y meses UTC. La ventana incluye solo parte de noviembre y todo diciembre. Validar los períodos y reinicios de cada proveedor.",
+    "Los hallazgos iniciales y las novedades mensuales son supuestos tras deduplicar, independientes del volumen de peticiones. Confirmarlos con muestras autorizadas.",
+    "Las lecturas abarcan registros ya indexados. Revalidar cuenta, muestra, permiso y gasto antes de cualquier comprobación en vivo."
+  ],
+  "fuentes": {
+    "google": {
+      "modalidad": "Custom Search JSON API de clientes existentes y referencia de alternativa comercial",
+      "validar": "Confirmar acceso vigente y mecanismo de sustitución para toda la web. La ventana termina antes del cierre del 2027-01-01. El tope publicado con facturación se compara sin asumir gasto autorizado.",
+      "operaciones": {
+        "busqueda": {
+          "inventario": {
+            "consultas": 2,
+            "paginas_por_consulta": 3,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 2,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          }
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "custom-search-incluida",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "custom-search",
+          "tarifa": "google-custom-search-cuota",
+          "ambito": "Custom Search JSON API para clientes existentes hasta el cierre del 2027-01-01"
+        },
+        {
+          "id": "custom-search-tope",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "custom-search",
+          "ambito": "Tope publicado de Custom Search JSON API con facturación habilitada para clientes existentes hasta el cierre del 2027-01-01"
+        },
+        {
+          "id": "toda-la-web",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "custom-search",
+          "ambito": "Solución de búsqueda de toda la web mencionada por Google"
+        }
+      ]
+    },
+    "github": {
+      "modalidad": "REST autenticada, búsquedas de repositorios y código",
+      "validar": "Confirmar la cuenta y las dos cuotas de búsqueda por separado. La comparación supone que el resto de métodos de búsqueda no ocupa la cuota compartida.",
+      "operaciones": {
+        "repositorios": {
+          "inventario": {
+            "consultas": 1,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 1,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          }
+        },
+        "codigo": {
+          "inventario": {
+            "consultas": 1,
+            "paginas_por_consulta": 3,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 1,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          }
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "repositorios-minuto",
+          "operacion": "repositorios",
+          "metrica": "llamadas",
+          "referencia": "rest-cuotas",
+          "ambito": "REST autenticada. Búsqueda de repositorios dentro de la cuota compartida search, que excluye código."
+        },
+        {
+          "id": "codigo-minuto",
+          "operacion": "codigo",
+          "metrica": "llamadas",
+          "referencia": "rest-cuotas",
+          "ambito": "REST autenticada. Búsqueda de código con cuota propia code_search."
+        }
+      ]
+    },
+    "gitlab": {
+      "modalidad": "GitLab.com, listado autenticado de proyectos y búsqueda avanzada de código por grupo o proyecto",
+      "validar": "Confirmar instancia, plan y ámbito disponible. La cuota de código avanzada se limita al ámbito habilitado en la instancia, con límites por usuario y por IP.",
+      "operaciones": {
+        "proyectos": {
+          "inventario": {
+            "consultas": 1,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 1,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          }
+        },
+        "codigo": {
+          "inventario": {
+            "consultas": 1,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 1,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          }
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "proyectos-10-minutos",
+          "operacion": "proyectos",
+          "metrica": "llamadas",
+          "referencia": "cuotas-gitlab-com",
+          "ambito": "GitLab.com. Límite publicado para el listado de Projects API (GET /api/v4/projects)."
+        },
+        {
+          "id": "codigo-avanzado-minuto",
+          "operacion": "codigo",
+          "metrica": "llamadas",
+          "referencia": "cuotas-gitlab-com",
+          "ambito": "GitLab.com. Límite vigente publicado para la API de búsqueda avanzada, por proyecto o por grupo. Se aplica por usuario y también por IP."
+        }
+      ]
+    },
+    "postman": {
+      "modalidad": "Free como referencia de llamadas generales a Postman API",
+      "validar": "Confirmar si los límites generales se aplican a la búsqueda en la cuenta y región previstas, y si la API devuelve recursos públicos de terceros. Solo se estima la lectura de metadatos.",
+      "operaciones": {
+        "busqueda": {
+          "inventario": {
+            "consultas": 2,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 2,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          }
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "api-general-minuto",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "api-general",
+          "ambito": "Límite general documentado de la Postman API por usuario. El límite efectivo de POST /search en la modalidad y la cuenta previstas queda pendiente."
+        },
+        {
+          "id": "api-free-mes",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "precios",
+          "ambito": "Plan Free de la tabla comercial vigente."
+        }
+      ]
+    },
+    "shodan": {
+      "modalidad": "Búsqueda de registros indexados con Membership como referencia de créditos",
+      "validar": "Confirmar que la cuenta ofrece la modalidad y autoriza cada lectura. Se reserva un crédito por intento de búsqueda que pudiera consumirlo, incluido el reintento. La lectura individual por IP queda fuera de este perfil.",
+      "operaciones": {
+        "busqueda": {
+          "inventario": {
+            "consultas": 1,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 1,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          },
+          "creditos_por_llamada": 1
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "api-segundo",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "planes",
+          "ambito": "Límite de tasa publicado para los planes de la API."
+        },
+        {
+          "id": "membership-creditos-mes",
+          "operacion": "busqueda",
+          "metrica": "creditos",
+          "referencia": "planes",
+          "tarifa": "shodan-membership-cuota",
+          "ambito": "Shodan Membership."
+        }
+      ]
+    },
+    "grayhatwarfare": {
+      "modalidad": "Buckets API v2, Registered como referencia de resultados listables",
+      "validar": "Confirmar que el plan permite la lectura. Se prevén 100 resultados por página. El límite por búsqueda se mide en resultados y la cuota de peticiones sigue por verificar.",
+      "operaciones": {
+        "busqueda": {
+          "inventario": {
+            "consultas": 1,
+            "paginas_por_consulta": 3,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 1,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          },
+          "resultados_por_pagina": 100
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "registered-resultados-busqueda",
+          "operacion": "busqueda",
+          "metrica": "resultados_por_consulta",
+          "referencia": "planes",
+          "ambito": "Registered. La referencia v2 remite a los límites de búsqueda publicados para el plan."
+        },
+        {
+          "id": "archivos-pagina",
+          "operacion": "busqueda",
+          "metrica": "resultados_por_pagina",
+          "referencia": "buckets-api-v2",
+          "ambito": "Máximo documentado para limit en GET /api/v2/files. Valor predeterminado de 100 y restricciones del plan por separado."
+        },
+        {
+          "id": "peticiones-api",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "buckets-api-v2",
+          "ambito": "Lectura del índice de Buckets con la cuenta prevista."
+        }
+      ]
+    },
+    "urlscan": {
+      "modalidad": "Free, lectura de escaneos existentes por búsqueda y por UUID",
+      "validar": "Confirmar dos saldos separados, ventanas de tasa por acción y cobertura histórica. Cada lectura por UUID ocupa una sola petición antes de reintentos.",
+      "operaciones": {
+        "busqueda": {
+          "inventario": {
+            "consultas": 2,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 2,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          }
+        },
+        "resultado_uuid": {
+          "inventario": {
+            "consultas": 2,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 1,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          }
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "free-busqueda-dia",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "planes",
+          "tarifa": "urlscan-free-busqueda",
+          "ambito": "Plan Free, Search API o interfaz web."
+        },
+        {
+          "id": "free-resultados-dia",
+          "operacion": "resultado_uuid",
+          "metrica": "llamadas",
+          "referencia": "planes",
+          "tarifa": "urlscan-free-resultados",
+          "ambito": "Plan Free, Result API. Es una cuota separada de la de búsqueda."
+        },
+        {
+          "id": "cuenta-busqueda",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "cuotas-api",
+          "ambito": "Cuenta urlscan.io del propietario. Confirmar en el panel de cuotas o, si se autoriza, en GET /api/v1/quotas."
+        },
+        {
+          "id": "cuenta-resultados",
+          "operacion": "resultado_uuid",
+          "metrica": "llamadas",
+          "referencia": "cuotas-api",
+          "ambito": "Cuenta urlscan.io del propietario. Confirmar en el panel de cuotas o, si se autoriza, en GET /api/v1/quotas."
+        }
+      ]
+    },
+    "wayback": {
+      "modalidad": "Lectura del índice público CDX",
+      "validar": "Confirmar límite de tasa y de filas del servicio público. Las 100 filas por página son una hipótesis de volumen de la simulación.",
+      "operaciones": {
+        "busqueda": {
+          "inventario": {
+            "consultas": 2,
+            "paginas_por_consulta": 2,
+            "reintentos_por_pagina": 1
+          },
+          "seguimiento": {
+            "consultas": 2,
+            "paginas_por_consulta": 1,
+            "reintentos_por_pagina": 1
+          },
+          "resultados_por_pagina": 100
+        }
+      },
+      "comparaciones": [
+        {
+          "id": "cdx-filas-por-consulta",
+          "operacion": "busqueda",
+          "metrica": "resultados_por_consulta",
+          "referencia": "cdx",
+          "ambito": "Índice público CDX de web.archive.org."
+        },
+        {
+          "id": "cdx-peticiones",
+          "operacion": "busqueda",
+          "metrica": "llamadas",
+          "referencia": "controles-acceso",
+          "ambito": "Acceso de lectura al índice público CDX."
+        }
+      ]
+    }
+  },
+  "escenarios": [
+    {
+      "empresas": 1,
+      "intervalo": "1 mes",
+      "hallazgos_por_empresa": {
+        "inventario": 20,
+        "novedades_por_mes": 2
+      },
+      "maximos": {
+        "google": {
+          "dia": {
+            "inventario": 12,
+            "seguimiento": 8,
+            "total": 12
+          },
+          "mes": {
+            "inventario": 12,
+            "seguimiento": 8,
+            "total": 12
+          },
+          "cuotas": {
+            "custom-search-incluida": {
+              "día": 12
+            },
+            "custom-search-tope": {
+              "día": 12
+            },
+            "toda-la-web": {}
+          }
+        },
+        "github": {
+          "dia": {
+            "inventario": 10,
+            "seguimiento": 4,
+            "total": 10
+          },
+          "mes": {
+            "inventario": 10,
+            "seguimiento": 4,
+            "total": 10
+          },
+          "cuotas": {
+            "repositorios-minuto": {
+              "minuto": 4
+            },
+            "codigo-minuto": {
+              "minuto": 6
+            }
+          }
+        },
+        "gitlab": {
+          "dia": {
+            "inventario": 8,
+            "seguimiento": 4,
+            "total": 8
+          },
+          "mes": {
+            "inventario": 8,
+            "seguimiento": 4,
+            "total": 8
+          },
+          "cuotas": {
+            "proyectos-10-minutos": {
+              "10 minutos": 4
+            },
+            "codigo-avanzado-minuto": {
+              "minuto": 4
+            }
+          }
+        },
+        "postman": {
+          "dia": {
+            "inventario": 8,
+            "seguimiento": 4,
+            "total": 8
+          },
+          "mes": {
+            "inventario": 8,
+            "seguimiento": 4,
+            "total": 8
+          },
+          "cuotas": {
+            "api-general-minuto": {
+              "minuto": 8
+            },
+            "api-free-mes": {
+              "mes": 8
+            }
+          }
+        },
+        "shodan": {
+          "dia": {
+            "inventario": 4,
+            "seguimiento": 2,
+            "total": 4
+          },
+          "mes": {
+            "inventario": 4,
+            "seguimiento": 2,
+            "total": 4
+          },
+          "cuotas": {
+            "api-segundo": {
+              "segundo": 4
+            },
+            "membership-creditos-mes": {
+              "mes": 4
+            }
+          }
+        },
+        "grayhatwarfare": {
+          "dia": {
+            "inventario": 6,
+            "seguimiento": 2,
+            "total": 6
+          },
+          "mes": {
+            "inventario": 6,
+            "seguimiento": 2,
+            "total": 6
+          },
+          "cuotas": {
+            "registered-resultados-busqueda": {
+              "por búsqueda o listado de archivos de un bucket": 300
+            },
+            "archivos-pagina": {
+              "por página": 100
+            },
+            "peticiones-api": {}
+          }
+        },
+        "urlscan": {
+          "dia": {
+            "inventario": 12,
+            "seguimiento": 6,
+            "total": 12
+          },
+          "mes": {
+            "inventario": 12,
+            "seguimiento": 6,
+            "total": 12
+          },
+          "cuotas": {
+            "free-busqueda-dia": {
+              "día": 8
+            },
+            "free-resultados-dia": {
+              "día": 4
+            },
+            "cuenta-busqueda": {
+              "minuto": 8,
+              "hora": 8,
+              "día": 8
+            },
+            "cuenta-resultados": {
+              "minuto": 4,
+              "hora": 4,
+              "día": 4
+            }
+          }
+        },
+        "wayback": {
+          "dia": {
+            "inventario": 8,
+            "seguimiento": 4,
+            "total": 8
+          },
+          "mes": {
+            "inventario": 8,
+            "seguimiento": 4,
+            "total": 8
+          },
+          "cuotas": {
+            "cdx-filas-por-consulta": {
+              "por consulta": 200
+            },
+            "cdx-peticiones": {}
+          }
+        }
+      }
+    },
+    {
+      "empresas": 5,
+      "intervalo": "24 horas",
+      "hallazgos_por_empresa": {
+        "inventario": 30,
+        "novedades_por_mes": 4
+      },
+      "maximos": {
+        "google": {
+          "dia": {
+            "inventario": 60,
+            "seguimiento": 40,
+            "total": 60
+          },
+          "mes": {
+            "inventario": 60,
+            "seguimiento": 1240,
+            "total": 1240
+          },
+          "cuotas": {
+            "custom-search-incluida": {
+              "día": 60
+            },
+            "custom-search-tope": {
+              "día": 60
+            },
+            "toda-la-web": {}
+          }
+        },
+        "github": {
+          "dia": {
+            "inventario": 50,
+            "seguimiento": 20,
+            "total": 50
+          },
+          "mes": {
+            "inventario": 50,
+            "seguimiento": 620,
+            "total": 620
+          },
+          "cuotas": {
+            "repositorios-minuto": {
+              "minuto": 20
+            },
+            "codigo-minuto": {
+              "minuto": 30
+            }
+          }
+        },
+        "gitlab": {
+          "dia": {
+            "inventario": 40,
+            "seguimiento": 20,
+            "total": 40
+          },
+          "mes": {
+            "inventario": 40,
+            "seguimiento": 620,
+            "total": 620
+          },
+          "cuotas": {
+            "proyectos-10-minutos": {
+              "10 minutos": 20
+            },
+            "codigo-avanzado-minuto": {
+              "minuto": 20
+            }
+          }
+        },
+        "postman": {
+          "dia": {
+            "inventario": 40,
+            "seguimiento": 20,
+            "total": 40
+          },
+          "mes": {
+            "inventario": 40,
+            "seguimiento": 620,
+            "total": 620
+          },
+          "cuotas": {
+            "api-general-minuto": {
+              "minuto": 40
+            },
+            "api-free-mes": {
+              "mes": 620
+            }
+          }
+        },
+        "shodan": {
+          "dia": {
+            "inventario": 20,
+            "seguimiento": 10,
+            "total": 20
+          },
+          "mes": {
+            "inventario": 20,
+            "seguimiento": 310,
+            "total": 310
+          },
+          "cuotas": {
+            "api-segundo": {
+              "segundo": 20
+            },
+            "membership-creditos-mes": {
+              "mes": 310
+            }
+          }
+        },
+        "grayhatwarfare": {
+          "dia": {
+            "inventario": 30,
+            "seguimiento": 10,
+            "total": 30
+          },
+          "mes": {
+            "inventario": 30,
+            "seguimiento": 310,
+            "total": 310
+          },
+          "cuotas": {
+            "registered-resultados-busqueda": {
+              "por búsqueda o listado de archivos de un bucket": 300
+            },
+            "archivos-pagina": {
+              "por página": 100
+            },
+            "peticiones-api": {}
+          }
+        },
+        "urlscan": {
+          "dia": {
+            "inventario": 60,
+            "seguimiento": 30,
+            "total": 60
+          },
+          "mes": {
+            "inventario": 60,
+            "seguimiento": 930,
+            "total": 930
+          },
+          "cuotas": {
+            "free-busqueda-dia": {
+              "día": 40
+            },
+            "free-resultados-dia": {
+              "día": 20
+            },
+            "cuenta-busqueda": {
+              "minuto": 40,
+              "hora": 40,
+              "día": 40
+            },
+            "cuenta-resultados": {
+              "minuto": 20,
+              "hora": 20,
+              "día": 20
+            }
+          }
+        },
+        "wayback": {
+          "dia": {
+            "inventario": 40,
+            "seguimiento": 20,
+            "total": 40
+          },
+          "mes": {
+            "inventario": 40,
+            "seguimiento": 620,
+            "total": 620
+          },
+          "cuotas": {
+            "cdx-filas-por-consulta": {
+              "por consulta": 200
+            },
+            "cdx-peticiones": {}
+          }
+        }
+      }
+    },
+    {
+      "empresas": 20,
+      "intervalo": "6 horas",
+      "hallazgos_por_empresa": {
+        "inventario": 40,
+        "novedades_por_mes": 6
+      },
+      "maximos": {
+        "google": {
+          "dia": {
+            "inventario": 240,
+            "seguimiento": 640,
+            "total": 640
+          },
+          "mes": {
+            "inventario": 240,
+            "seguimiento": 19840,
+            "total": 19840
+          },
+          "cuotas": {
+            "custom-search-incluida": {
+              "día": 640
+            },
+            "custom-search-tope": {
+              "día": 640
+            },
+            "toda-la-web": {}
+          }
+        },
+        "github": {
+          "dia": {
+            "inventario": 200,
+            "seguimiento": 320,
+            "total": 360
+          },
+          "mes": {
+            "inventario": 200,
+            "seguimiento": 9920,
+            "total": 9920
+          },
+          "cuotas": {
+            "repositorios-minuto": {
+              "minuto": 80
+            },
+            "codigo-minuto": {
+              "minuto": 120
+            }
+          }
+        },
+        "gitlab": {
+          "dia": {
+            "inventario": 160,
+            "seguimiento": 320,
+            "total": 320
+          },
+          "mes": {
+            "inventario": 160,
+            "seguimiento": 9920,
+            "total": 9920
+          },
+          "cuotas": {
+            "proyectos-10-minutos": {
+              "10 minutos": 80
+            },
+            "codigo-avanzado-minuto": {
+              "minuto": 80
+            }
+          }
+        },
+        "postman": {
+          "dia": {
+            "inventario": 160,
+            "seguimiento": 320,
+            "total": 320
+          },
+          "mes": {
+            "inventario": 160,
+            "seguimiento": 9920,
+            "total": 9920
+          },
+          "cuotas": {
+            "api-general-minuto": {
+              "minuto": 160
+            },
+            "api-free-mes": {
+              "mes": 9920
+            }
+          }
+        },
+        "shodan": {
+          "dia": {
+            "inventario": 80,
+            "seguimiento": 160,
+            "total": 160
+          },
+          "mes": {
+            "inventario": 80,
+            "seguimiento": 4960,
+            "total": 4960
+          },
+          "cuotas": {
+            "api-segundo": {
+              "segundo": 80
+            },
+            "membership-creditos-mes": {
+              "mes": 4960
+            }
+          }
+        },
+        "grayhatwarfare": {
+          "dia": {
+            "inventario": 120,
+            "seguimiento": 160,
+            "total": 200
+          },
+          "mes": {
+            "inventario": 120,
+            "seguimiento": 4960,
+            "total": 4960
+          },
+          "cuotas": {
+            "registered-resultados-busqueda": {
+              "por búsqueda o listado de archivos de un bucket": 300
+            },
+            "archivos-pagina": {
+              "por página": 100
+            },
+            "peticiones-api": {}
+          }
+        },
+        "urlscan": {
+          "dia": {
+            "inventario": 240,
+            "seguimiento": 480,
+            "total": 480
+          },
+          "mes": {
+            "inventario": 240,
+            "seguimiento": 14880,
+            "total": 14880
+          },
+          "cuotas": {
+            "free-busqueda-dia": {
+              "día": 320
+            },
+            "free-resultados-dia": {
+              "día": 160
+            },
+            "cuenta-busqueda": {
+              "minuto": 160,
+              "hora": 160,
+              "día": 320
+            },
+            "cuenta-resultados": {
+              "minuto": 80,
+              "hora": 80,
+              "día": 160
+            }
+          }
+        },
+        "wayback": {
+          "dia": {
+            "inventario": 160,
+            "seguimiento": 320,
+            "total": 320
+          },
+          "mes": {
+            "inventario": 160,
+            "seguimiento": 9920,
+            "total": 9920
+          },
+          "cuotas": {
+            "cdx-filas-por-consulta": {
+              "por consulta": 200
+            },
+            "cdx-peticiones": {}
+          }
+        }
+      }
+    }
+  ]
+}

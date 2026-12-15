@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit sources for {{ company.name }} | VampaMax</title>
+</head>
+<body>
+    <main>
+        <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
+        <h1>Edit sources</h1>
+        <p>Stage 1 verified metadata access for one public NOAA sample with GrayHatWarfare Premium.
+            Live validation of the other seven sources is scheduled for stage 8.</p>
+        <form method="post" action="{% url 'companies:sources' company.pk %}">
+            {% csrf_token %}
+            {{ form.as_div }}
+            <button type="submit">Save sources</button>
+        </form>
+        <h2>Source credentials</h2>
+        {% if credential_error %}<p role="alert">{{ credential_error }}</p>{% endif %}
+        {% if sources %}
+            <dl>
+                {% for source in sources %}
+                    <dt>{{ source.get_source_display }}</dt>
+                    <dd>{% if source.has_credential %}Configured{% else %}Not configured{% endif %}</dd>
+                {% endfor %}
+            </dl>
+            <p>Leave the token field empty to keep the existing credential.</p>
+            <form method="post" action="{% url 'companies:sources' company.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save_credential">
+                {{ credential_form.as_p }}
+                <button type="submit">Save credential</button>
+            </form>
+        {% else %}
+            <p>Save a source before adding its credential.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

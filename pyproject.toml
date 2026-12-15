@@ -1,0 +1,15 @@
+[project]
+name = "vampamax"
+version = "0.0.0"
+requires-python = "==3.14.10"
+dependencies = [
+    "cryptography==50.0.2",
+    "django==5.2.19",
+    "gunicorn==27.0.1",
+    "httpx==0.29.0",
+    "procrastinate[django]==3.12.0",
+    "psycopg[binary]==3.3.9",
+]
+
+[tool.uv]
+required-version = "==0.13.10"
