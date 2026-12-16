@@ -1,6 +1,6 @@
 # Etapa 4 · Matriz de aceptación del monitor
 
-**Plan de prueba de 4.1.** Todos los resultados siguientes son esperados y quedan pendientes de ejecución. Las fechas son de 2027 en UTC salvo indicación expresa. Preparar empresas, consultas y referencias ficticias, con transporte local y cero tráfico externo. El alcance es el seguimiento del inventario. [Casos originales](../etapa-0/casos-inventario.md) · [Acuerdos de 4.1](decisiones.md) · Secuencia de pruebas
+**Plan de prueba de 4.1.** La matriz conserva los resultados esperados. El acta al final recoge la ejecución de 4.16 y las pruebas previas reutilizadas. Las fechas del plan son de 2027 en UTC salvo indicación expresa. Los ensayos usan empresas, consultas y referencias ficticias con transporte local. [Casos originales](../etapa-0/casos-inventario.md) · [Acuerdos de 4.1](decisiones.md)
 
 | Caso | Estado inicial | Reloj y acción | Resultado observable | Paso de prueba |
 |---|---|---|---|---|
@@ -21,3 +21,50 @@
 1. **4.14 · Reloj controlado.** Seguir el recorrido desde el tick hasta la confirmación de página para las dos empresas. Cotejar ciclos, fechas, evidencias y procedencias de A03, A06, A18 y A21. Registrar cero tráfico externo.
 2. **4.15 · Reinicio del worker.** En el proyecto desechable y aislado, identificar contenedor, volumen y base. Interrumpir solo el worker después de observar el checkpoint. Registrar en PostgreSQL los IDs y el cursor antes y después, la unicidad de eventos, el próximo vencimiento intacto y el avance de Orla. Adjuntar el resultado del ensayo y de su limpieza.
 3. **4.16 · Recorrido web privado.** Desde el login y la ficha de cada empresa, configurar ambos calendarios, pausar Bruma, observar el avance de Orla, reanudar y abrir el historial. Cotejar fechas, causa de espera, cobertura y último ciclo completo. Registrar clics, IDs y esperado frente a observado por caso. El cierre requiere suite verde, ensayo 4.15 satisfactorio y recorrido observado en navegador. Si se interrumpe el recorrido, dejar el último clic verificable y el criterio visual pendiente.
+
+## Acta 4.16 · 16 de diciembre de 2026
+
+**Estado de cierre.** Regresión y reinicio aprobados. Comprobación HTTP autenticada y PostgreSQL aprobada para el recorrido descrito. El criterio visual queda pendiente en los cuatro casos.
+
+**Último clic verificable.** Ninguno. Se intentó abrir `http://127.0.0.1:59502/companies/` en el navegador integrado y en Chrome. Ambos devolvieron «The browser access host is unavailable» antes de mostrar la página. Los resultados del acta proceden de las respuestas HTML de Gunicorn y de consultas a PostgreSQL.
+
+### Comandos y entorno
+
+- `bash tools/check_stage2.sh` pasó con 44 pruebas de etapa 1 y 274 pruebas Django, comprobación del lock y las migraciones, y recuperación del job local tras reiniciar su worker.
+- El proyecto `vampamax-stage416-bf7aa747ee9b` usó PostgreSQL 18.7, base `vampamax`, identificador de clúster `7719861102668841003`, y volúmenes propios `postgres_data` y `postgres_socket`. El propietario ficticio tuvo ID 1. Bruma y Orla tuvieron IDs de empresa, fuente y consulta configurada 1 y 2, respectivamente.
+- Se usó un archivo de entorno temporal con nombre de proyecto, puerto libre, secretos ficticios, `VAMPAMAX_INVENTORY_REAL_ENABLED=0` y alcance externo vacío. El override temporal preservó el socket privado de [compose.stage2-smoke.yaml](../../compose.stage2-smoke.yaml). Para la web usó `network_mode: bridge` y publicó solo `127.0.0.1:59502:8000`. Base y worker quedaron en `network_mode: none`. El worker ejecutó `python manage.py prepare_monitor_smoke worker --timeout 240` con un tick cada dos segundos y un directorio de control montado en solo lectura en `/run/monitor-smoke`. El transporte del lector fue ficticio.
+
+```bash
+compose() {
+    docker compose --env-file "$scratch/compose.env" -f compose.yaml \
+        -f compose.stage2-smoke.yaml -f "$scratch/visual.yaml" "$@"
+}
+compose build web worker
+compose up -d --wait --wait-timeout 60 db
+compose run --rm --no-deps -T web python manage.py migrate --noinput --verbosity 0
+compose run --rm --no-deps -T web python manage.py prepare_monitor_smoke seed --web
+compose run --rm --no-deps web python manage.py bootstrap_owner
+compose up -d --wait --wait-timeout 60 web worker
+compose port web 8000
+```
+
+El cliente HTTP local siguió la redirección de `GET /companies/` a `/accounts/login/`, envió el formulario con CSRF y obtuvo el catálogo autenticado. Se comprobaron los formularios de horario, inventarios e historiales mediante HTTP y se cotejaron los IDs y estados por el socket de PostgreSQL. El archivo temporal `control/clock` avanzó el calendario del worker mediante reemplazo atómico. Las fechas de vencimiento de 2027 son simuladas. El texto «Last complete cycle» y las fechas de detección, observación y reintento usan el reloj real del ensayo en UTC.
+
+### Pasos del navegador y resultados registrados
+
+| Caso | Clics pendientes y resultado esperado | Observado por HTTP y PostgreSQL el 16 de diciembre de 2026 | Resultado |
+|---|---|---|---|
+| A03 | **Sign in → Companies → Bruma Nácar / Orla Junco → Edit schedule → Save and activate.** Editar zona de Bruma, pausar y volver a cargar el horario. Orla debe avanzar durante la pausa. | Ambas empezaron inactivas. Bruma mensual, ancla 31 a las 09:00 UTC, y Orla cada 24 horas desde las 15:00 UTC. Al editar Bruma a las 09:00 de Europe/Paris, el inventario mostró 08:00 UTC. Se restauró UTC antes del primer ciclo. Tras pausar y releer Bruma, su ciclo seguía siendo el #1 del 31 de enero. Orla completó el ciclo #3, búsqueda #3, del 27 de febrero a las 15:00. Tras otra pausa de Bruma, completó el ciclo #5, búsqueda #5, del 28 de febrero a las 15:00. Orla quedó prevista para el 1 de marzo a las 15:00 UTC. | HTTP y base aprobados. Pendiente el recorrido visual. |
+| A06 | **Orla Junco → Inventory → Public/Contacto.txt → View previous observation.** Abrir también Horarios y Visitas. El historial debe distinguir repetición, cambio y novedad y conservar la procedencia. | En la búsqueda #3, Contacto, recurso #2, mostró «Relevant change», observaciones #1 y #4, 100 → 120 bytes, modificación del 10 → 11 de enero y referencia `00320`. Horarios, recurso #3, registró «Repeat» en la observación #5 y mantuvo «Last relevant change» en «Unknown». Visitas, recurso #4, registró «New» en la observación #6 y «Published at Unknown». | HTTP y base aprobados. Pendiente abrir los historiales en navegador. |
+| A18 | **Bruma Nácar → Inventory → Monitoring schedule → Pause monitor → View inventory and monitor → Resume monitor.** El parcial debe conservar el cursor y el último completo. Tras reanudar, deben completarse las dos páginas en la misma búsqueda. | Ciclo #4, búsqueda y consulta de ejecución #4. La primera página confirmó Ficha-21, observación #7. Se leyó «Partial», cursor 1, «A metadata request is pending» y el último completo de las 11:25:40 UTC. Tras SIGKILL del worker desechable y su reinicio, mientras Bruma seguía pausada, se leyó «Waiting for retry», «The company monitor is paused» y el cursor 1. El job #111 original se recuperó con worker #2. Tras reanudar, la entrega de continuación #151 confirmó Ficha-22, observación #11. La búsqueda #4 terminó «Complete», dos páginas, dos referencias, cursor agotado y próximo vencimiento el 31 de marzo a las 09:00 UTC. | HTTP, base y reinicio aprobados. Pendiente cotejar las pantallas en navegador. |
+| A21 | **Bruma Nácar → Inventory → Public/Ficha-17.txt → View previous observation.** El recurso debe conservar su historial durante el parcial y mostrar una ausencia solo tras el cierre comparable. | Sin ausencia durante el parcial. Con «Absence comparison Comparable», la ausencia #1 de la consulta de ejecución #4 enlazó a la observación #2 del recurso #1 mediante `#observation-2`. El historial conservó «Last observation» del 16 de diciembre a las 11:25:40 UTC, «Published at Unknown», referencia `00017` y URL de procedencia ficticia. La ausencia se registró a las 11:26:26 UTC. | HTTP y base aprobados. Pendiente seguir el enlace y comprobar el historial en navegador. |
+
+### Evidencia reutilizada
+
+| Origen | Resultado que aporta |
+|---|---|
+| [4.14 · Reloj controlado](../../inventory/test_monitor_scenarios.py) y [fixture](../../inventory/fixtures/monitor_cycles.json) | Prueba focalizada aprobada en Compose con PostgreSQL 18.7. A03 verificó tres ciclos mensuales y 60 diarios. A06 distinguió repetición, cambio y novedad con publicación desconocida. A18 verificó que el cursor 1 continuaba en la misma ejecución. A21 obtuvo una ausencia de Ficha-17 tras el cierre comparable y ninguna ausencia nueva ante la respuesta vacía completa de marzo con filtro distinto. Se registraron 64 solicitudes simuladas y cero tráfico al proveedor. |
+| [4.15 · Reinicio del monitor](../../tools/check_monitor_restart.sh) | Ensayo aprobado en el proyecto `vampamax-stage415-2baabed7e990`. El SIGKILL devolvió 137. Bruma conservó ciclo #3, búsqueda #3 y job #10, con cursor 1 al cortar y agotado tras un reintento en el worker #2. Orla completó ciclo #4, búsqueda #4, job #15. El proyecto y sus volúmenes y secretos fueron retirados. |
+| Regresión de 4.16 | Las pruebas de [cuota, pausas y reintentos](../../inventory/test_monitor_quota.py) y [ausencias](../../inventory/test_absence.py) aportan la evidencia automatizada para las variantes de causa de espera, cambio de alcance y conservación de captura histórica. Las fechas de cambio de hora y el arranque tardío se cubren en las pruebas de [calendario](../../companies/test_calendar.py) y [despacho](../../inventory/test_dispatch.py). |
+
+**Limpieza.** `compose down --volumes --rmi local --timeout 5` retiró la instalación 4.16. Se verificó que el proyecto quedó sin contenedores ni volúmenes y se eliminaron sus controles, archivos auxiliares y secretos. Queda pendiente repetir los clics en un navegador disponible y adjuntar esa observación al acta.

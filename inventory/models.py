@@ -1,9 +1,10 @@
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import models, router, transaction
 from django.db.models.functions import SHA256
 
-from companies.models import CompanyQuery, CompanySource
+from companies.models import Company, CompanyQuery, CompanySource, Source
 
+from .changes import ChangeKind
 from .connectors.contracts import PageCoverage
 
 
@@ -33,12 +34,50 @@ class SearchCoverage(models.TextChoices):
     FAILED = PageCoverage.FAILED.value, "Failed"
 
 
+class SearchRunOrigin(models.TextChoices):
+    MANUAL = "manual", "Manual"
+    SCHEDULED = "scheduled", "Scheduled"
+
+
+class MetadataAccount(models.Model):
+    provider = models.CharField(max_length=14, choices=Source)
+    alias = models.CharField(max_length=64)
+    monthly_limit = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["provider", "alias"], name="unique_metadata_account"),
+            models.CheckConstraint(
+                condition=models.Q(monthly_limit__gt=0), name="positive_metadata_monthly_limit",
+            ),
+        ]
+
+
+class MetadataMonthlyUsage(models.Model):
+    account = models.ForeignKey(MetadataAccount, on_delete=models.PROTECT, related_name="usage")
+    period_start = models.DateField()
+    request_count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["account", "period_start"], name="unique_metadata_account_month",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(period_start__day=1), name="metadata_period_starts_on_first",
+            ),
+        ]
+
+
 class SearchRun(models.Model):
     company_source = models.ForeignKey(
         CompanySource, on_delete=models.PROTECT, related_name="search_runs"
     )
     status = models.CharField(
         max_length=13, choices=SearchRunStatus, default=SearchRunStatus.QUEUED
+    )
+    origin = models.CharField(
+        max_length=9, choices=SearchRunOrigin, default=SearchRunOrigin.MANUAL
     )
     coverage = models.CharField(max_length=10, choices=SearchCoverage, default=SearchCoverage.PENDING)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -52,6 +91,10 @@ class SearchRun(models.Model):
     class Meta:
         constraints = [
             models.CheckConstraint(
+                condition=models.Q(origin__in=SearchRunOrigin.values),
+                name="known_search_run_origin",
+            ),
+            models.CheckConstraint(
                 condition=models.Q(status__in=SearchRunStatus.values),
                 name="known_search_run_status",
             ),
@@ -61,6 +104,114 @@ class SearchRun(models.Model):
                 name="unique_active_search_run_per_source",
             ),
         ]
+
+
+class MonitorCycle(models.Model):
+    company = models.ForeignKey(Company, on_delete=models.PROTECT, related_name="monitor_cycles")
+    due_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["company", "due_at"], name="unique_company_monitor_due"),
+        ]
+
+
+class MonitorParticipationStatus(models.TextChoices):
+    PENDING = "pending", "Pending"
+    WAITING = "waiting", "Waiting"
+    SKIPPED = "skipped", "Skipped"
+    STARTED = "started", "Started"
+
+
+class MonitorParticipation(models.Model):
+    cycle = models.ForeignKey(MonitorCycle, on_delete=models.PROTECT, related_name="participations")
+    company_source = models.ForeignKey(
+        CompanySource, on_delete=models.PROTECT, related_name="monitor_participations"
+    )
+    search_run = models.OneToOneField(
+        SearchRun, on_delete=models.PROTECT, related_name="monitor_participation",
+        null=True, blank=True,
+    )
+    status = models.CharField(
+        max_length=7, choices=MonitorParticipationStatus, default=MonitorParticipationStatus.PENDING
+    )
+    reason_code = models.CharField(max_length=32, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["cycle", "company_source"], name="unique_source_per_monitor_cycle"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=MonitorParticipationStatus.values),
+                name="known_monitor_participation_status",
+            ),
+        ]
+
+    @staticmethod
+    def _validate_links(using, cycle_id, company_source_id, search_run_id):
+        cycle_company_id = (
+            MonitorCycle.objects.using(using).filter(pk=cycle_id)
+            .values_list("company_id", flat=True).first()
+        )
+        source_company_id = (
+            CompanySource.objects.using(using).filter(pk=company_source_id)
+            .values_list("company_id", flat=True).first()
+        )
+        if cycle_company_id and source_company_id and cycle_company_id != source_company_id:
+            raise ValidationError({"company_source": "The source must belong to the cycle's company."})
+        if search_run_id is not None:
+            run = (
+                SearchRun.objects.using(using).filter(pk=search_run_id)
+                .values_list("company_source_id", "origin").first()
+            )
+            if run is not None and run != (company_source_id, SearchRunOrigin.SCHEDULED):
+                raise ValidationError(
+                    {"search_run": "The run must be scheduled and belong to the participation's source."}
+                )
+
+    def clean(self):
+        super().clean()
+        using = router.db_for_write(type(self), instance=self)
+        self._validate_links(using, self.cycle_id, self.company_source_id, self.search_run_id)
+
+    def save(self, *, force_insert=False, force_update=False, using=None, update_fields=None):
+        using = using or router.db_for_write(type(self), instance=self)
+        link_fields = ("cycle_id", "company_source_id", "search_run_id")
+        if update_fields is None:
+            self._validate_links(using, self.cycle_id, self.company_source_id, self.search_run_id)
+        else:
+            update_fields = frozenset(update_fields)
+            changed_links = {
+                field for field in link_fields
+                if field in update_fields or field.removesuffix("_id") in update_fields
+            }
+            if changed_links and self.pk is not None:
+                # Hold the row until the partial write so omitted links cannot change in between.
+                with transaction.atomic(using=using):
+                    stored_links = (
+                        type(self).objects.using(using).select_for_update().filter(pk=self.pk)
+                        .values(*link_fields).first() or {}
+                    )
+                    stored_links.update({field: getattr(self, field) for field in changed_links})
+                    if len(stored_links) == len(link_fields):
+                        self._validate_links(using, **stored_links)
+                    return super().save(
+                        force_insert=force_insert, force_update=force_update, using=using,
+                        update_fields=update_fields,
+                    )
+        super().save(
+            force_insert=force_insert, force_update=force_update, using=using,
+            update_fields=update_fields,
+        )
+
+
+class AbsenceComparison(models.TextChoices):
+    PENDING = "pending", "Pending"
+    NO_BASELINE = "no_baseline", "No prior complete query"
+    COMPARABLE = "comparable", "Comparable"
+    INSUFFICIENT = "insufficient", "Insufficient comparable coverage"
 
 
 class SearchRunQuery(models.Model):
@@ -81,6 +232,13 @@ class SearchRunQuery(models.Model):
     next_retry_at = models.DateTimeField(null=True, blank=True)
     reason_code = models.CharField(max_length=32, blank=True)
     reason_detail = models.TextField(blank=True)
+    scope_fingerprint = models.CharField(max_length=64, blank=True, default="")
+    absence_comparison = models.CharField(
+        max_length=12, choices=AbsenceComparison, default=AbsenceComparison.PENDING
+    )
+    comparison_query = models.ForeignKey(
+        "self", on_delete=models.PROTECT, related_name="subsequent_comparisons", null=True, blank=True
+    )
 
     class Meta:
         constraints = [
@@ -99,6 +257,7 @@ class Resource(models.Model):
     path = models.TextField(db_collation="C")
     first_detected_at = models.DateTimeField()
     last_observed_at = models.DateTimeField()
+    last_relevant_change_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         constraints = [
@@ -172,3 +331,52 @@ class Provenance(models.Model):
     url = models.TextField(null=True, blank=True)
     provider_id = models.TextField(null=True, blank=True)
     provider_bucket_id = models.TextField(null=True, blank=True)
+
+
+class QueryAbsence(models.Model):
+    search_run_query = models.ForeignKey(
+        SearchRunQuery, on_delete=models.PROTECT, related_name="absences"
+    )
+    previous_observation = models.ForeignKey(
+        Observation, on_delete=models.PROTECT, related_name="subsequent_absences"
+    )
+    recorded_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["search_run_query", "previous_observation"],
+                name="unique_absence_evidence_per_run_query",
+            ),
+        ]
+
+
+class ResourceChange(models.Model):
+    resource = models.ForeignKey(Resource, on_delete=models.PROTECT, related_name="changes")
+    search_run = models.ForeignKey(
+        SearchRun, on_delete=models.PROTECT, related_name="resource_changes"
+    )
+    previous_observation = models.ForeignKey(
+        Observation, on_delete=models.PROTECT, related_name="subsequent_changes", null=True, blank=True
+    )
+    observation = models.OneToOneField(
+        Observation, on_delete=models.PROTECT, related_name="resource_change"
+    )
+    kind = models.CharField(
+        max_length=21,
+        choices=[(kind.value, kind.name.replace("_", " ").capitalize()) for kind in ChangeKind],
+    )
+    differing_fields = models.JSONField(default=list, blank=True)
+    evidence_key = models.CharField(max_length=64, editable=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["resource", "search_run", "kind", "evidence_key"],
+                name="unique_resource_change_evidence_per_run",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=[kind.value for kind in ChangeKind]),
+                name="known_resource_change_kind",
+            ),
+        ]

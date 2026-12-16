@@ -12,7 +12,7 @@ from procrastinate.tasks import configure_task
 from companies.models import CompanySource
 
 from .connectors.contracts import PagePosition, PageRequest, PageResult
-from .models import ACTIVE_SEARCH_RUN_STATUSES, SearchRun, SearchRunStatus
+from .models import ACTIVE_SEARCH_RUN_STATUSES, SearchRun, SearchRunOrigin, SearchRunStatus
 from .runner import (
     create_search_run,
     next_pending_query,
@@ -21,7 +21,10 @@ from .runner import (
 )
 
 
-def start_search(company_source_id: int, *, domain_id: int | None = None) -> SearchRun:
+def start_search(
+    company_source_id: int, *, domain_id: int | None = None,
+    origin: SearchRunOrigin = SearchRunOrigin.MANUAL,
+) -> SearchRun:
     """Snapshot the queries and enqueue the first page of a new search."""
     using = settings.PROCRASTINATE_DATABASE_ALIAS
     with transaction.atomic(using=using):
@@ -34,6 +37,9 @@ def start_search(company_source_id: int, *, domain_id: int | None = None) -> Sea
             )
 
         run = create_search_run(source.pk, domain_id=domain_id)
+        if origin != run.origin:
+            run.origin = origin
+            run.save(using=using, update_fields=["origin"])
         _enqueue_pending_page(run, using=using)
     return run
 

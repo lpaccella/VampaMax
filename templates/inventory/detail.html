@@ -21,10 +21,34 @@
             <dd>{{ resource.first_detected_at|utc|date:"Y-m-d H:i:s T" }}</dd>
             <dt>Last observation</dt>
             <dd>{{ resource.last_observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+            <dt>Last relevant change</dt>
+            <dd>{{ resource.last_relevant_change_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
         </dl>
-        <h2>Observations</h2>
-        {% for observation in observations %}
-            <article>
+        <h2>Evidence timeline</h2>
+        {% for entry in timeline %}
+            {% if entry.absence %}
+                {% with absence=entry.absence query=entry.absence.search_run_query %}
+                    <article>
+                        <h3>Absent from this query</h3>
+                        <dl>
+                            <dt>Absence recorded at</dt>
+                            <dd>{{ absence.recorded_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                            <dt>Search</dt>
+                            <dd>#{{ query.search_run_id }}</dd>
+                            <dt>Original query</dt>
+                            <dd><pre><code>{{ query.original_text }}</code></pre></dd>
+                            {% if query.effective_query != query.original_text %}
+                                <dt>Effective query</dt>
+                                <dd><pre><code>{{ query.effective_query }}</code></pre></dd>
+                            {% endif %}
+                            <dt>Previous result</dt>
+                            <dd><a href="#observation-{{ absence.previous_observation_id }}">View previous observation</a></dd>
+                        </dl>
+                    </article>
+                {% endwith %}
+            {% else %}
+            {% with observation=entry.observation change=entry.change %}
+            <article id="observation-{{ observation.pk }}">
                 <h3>{{ observation.name }}</h3>
                 <dl>
                     <dt>Original query</dt>
@@ -53,14 +77,42 @@
                     <dd>{{ observation.published_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
                     <dt>Modified at</dt>
                     <dd>{{ observation.modified_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
+                    <dt>Size (bytes)</dt>
+                    <dd>{{ observation.size_bytes|default_if_none:"Unknown" }}</dd>
                     <dt>Captured at</dt>
                     <dd>{{ observation.captured_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
                     <dt>Observed at</dt>
                     <dd>{{ observation.observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
                     <dt>Observed URL</dt>
                     <dd><code>{{ observation.provenance.url|default:"Unknown" }}</code></dd>
+                    {% if observation.provenance.provider_id %}
+                        <dt>Provider reference ID</dt>
+                        <dd><code>{{ observation.provenance.provider_id }}</code></dd>
+                    {% endif %}
+                    {% if observation.provenance.provider_bucket_id %}
+                        <dt>Provider bucket ID</dt>
+                        <dd><code>{{ observation.provenance.provider_bucket_id }}</code></dd>
+                    {% endif %}
+                    {% if change %}
+                        <dt>Classification</dt>
+                        <dd>{{ change.get_kind_display }}</dd>
+                        {% if change.kind == "relevant_change" %}
+                            <dt>Relevant change recorded at</dt>
+                            <dd>{{ observation.observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                        {% endif %}
+                        {% if change.differing_fields %}
+                            <dt>Fields that differ</dt>
+                            <dd>{{ change.differing_fields|join:", " }}</dd>
+                        {% endif %}
+                        {% if change.previous_observation_id %}
+                            <dt>Comparison evidence</dt>
+                            <dd><a href="#observation-{{ change.previous_observation_id }}">View previous observation</a></dd>
+                        {% endif %}
+                    {% endif %}
                 </dl>
             </article>
+            {% endwith %}
+            {% endif %}
         {% empty %}
             <p>No observations recorded.</p>
         {% endfor %}

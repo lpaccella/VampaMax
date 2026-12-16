@@ -15,7 +15,7 @@ from companies.models import CompanyQuery, CompanySourceCredential, Source
 
 from .connectors.contracts import PageReason, PageReasonCode, StorageLocation
 from .connectors.grayhatwarfare import valid_bearer_token
-from .models import SearchRun, SearchRunQuery
+from .models import SearchRun, SearchRunOrigin, SearchRunQuery
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -31,42 +31,57 @@ class ApprovedScope:
     page_limit: int
     max_offset: int
     max_requests: int
+    account_alias: str | None = None
 
     @classmethod
-    def from_settings(cls) -> "ApprovedScope | None":
+    def from_settings(cls) -> tuple["ApprovedScope", ...]:
         try:
-            scope = cls(**json.loads(settings.INVENTORY_APPROVED_SCOPE))
+            raw = json.loads(settings.INVENTORY_APPROVED_SCOPE)
+            entries = raw if isinstance(raw, list) else [raw]
+            scopes = tuple(cls(**entry) for entry in entries)
         except (ValueError, TypeError, RecursionError):
-            return None
+            return ()
 
+        keys = {(scope.company_id, scope.company_query_id) for scope in scopes if scope.is_valid()}
+        if len(keys) != len(scopes) or (
+            isinstance(raw, list) and any(scope.account_alias is None for scope in scopes)
+        ):
+            return ()
+        return scopes
+
+    def is_valid(self) -> bool:
         if not all(
             type(value) is int and value > 0
-            for value in (scope.company_id, scope.company_query_id, scope.max_requests)
+            for value in (self.company_id, self.company_query_id, self.max_requests)
         ):
-            return None
-        if type(scope.page_limit) is not int or not 1 <= scope.page_limit <= 1000:
-            return None
-        if type(scope.max_offset) is not int or not 0 <= scope.max_offset < 1_000_000:
-            return None
+            return False
+        if self.max_requests > 2_147_483_647:
+            return False
+        if self.account_alias is not None and (
+            not isinstance(self.account_alias, str)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", self.account_alias)
+        ):
+            return False
+        if type(self.page_limit) is not int or not 1 <= self.page_limit <= 1000:
+            return False
+        if type(self.max_offset) is not int or not 0 <= self.max_offset < 1_000_000:
+            return False
         if not all(
             isinstance(value, str) and value.strip() and "\x00" not in value
             for value in (
-                scope.effective_query, scope.bucket_filter, scope.credential_sha256,
-                scope.storage_type, scope.bucket, scope.path,
+                self.effective_query, self.bucket_filter, self.credential_sha256,
+                self.storage_type, self.bucket, self.path,
             )
         ):
-            return None
-        if not re.fullmatch(r"[0-9a-f]{64}", scope.credential_sha256):
-            return None
-        if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", scope.bucket_filter):
-            return None
+            return False
+        if not re.fullmatch(r"[0-9a-f]{64}", self.credential_sha256):
+            return False
+        if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", self.bucket_filter):
+            return False
         # A single filename and a single exact bucket filter keep the query bounded.
-        if (
-            scope.path.rsplit("/", 1)[-1] != scope.effective_query
-            or not re.fullmatch(r"\w[\w.-]*", scope.effective_query)
-        ):
-            return None
-        return scope
+        return self.path.rsplit("/", 1)[-1] == self.effective_query and bool(
+            re.fullmatch(r"\w[\w.-]*", self.effective_query)
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -90,25 +105,26 @@ def authorize_metadata_read(
             code=PageReasonCode.ACCESS_DENIED, detail="Inventory page reading is disabled."
         )
 
-    scope = ApprovedScope.from_settings()
-    if scope is None:
+    scopes = ApprovedScope.from_settings()
+    if not scopes:
         return PageReason(
             code=PageReasonCode.ACCESS_DENIED, detail="No valid metadata scope is configured."
         )
 
     source = run.company_source
-    if (
-        not source.enabled
-        or source.source != Source.GRAYHATWARFARE
-        or source.company_id != scope.company_id
-    ):
+    company_scopes = tuple(scope for scope in scopes if scope.company_id == source.company_id)
+    if not source.enabled or source.source != Source.GRAYHATWARFARE or not company_scopes:
         return PageReason(
             code=PageReasonCode.ACCESS_DENIED,
             detail="This company source is outside the approved scope.",
         )
 
+    scope = next(
+        (scope for scope in company_scopes if scope.company_query_id == query.company_query_id),
+        None,
+    )
     if (
-        query.company_query_id != scope.company_query_id
+        scope is None
         or query.effective_query != scope.effective_query
         or not CompanyQuery.objects.using(using).filter(
             pk=query.company_query_id, company_source=source, enabled=True,
@@ -117,6 +133,10 @@ def authorize_metadata_read(
     ):
         return PageReason(
             code=PageReasonCode.FILTER_RESTRICTION, detail="This query is outside the approved scope."
+        )
+    if scope.account_alias is None and run.origin == SearchRunOrigin.SCHEDULED:
+        return PageReason(
+            code=PageReasonCode.ACCESS_DENIED, detail="Scheduled reads require an approved account.",
         )
 
     if type(query.position) is not int or not 0 <= query.position <= scope.max_offset:

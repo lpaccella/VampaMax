@@ -9,6 +9,7 @@
     <main>
         <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
         <h1>Edit monitoring schedule</h1>
+        <p><a href="{% url 'companies:inventory' company.pk %}#monitor">View inventory and monitor</a></p>
         <p>Monitor {% if company.monitor_active %}active{% elif company.monitor_next_due_at %}paused{% else %}inactive{% endif %}</p>
         {% if next_due_local %}
             {% load tz %}

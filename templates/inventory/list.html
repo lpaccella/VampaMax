@@ -11,7 +11,20 @@
         <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
         <h1>Inventory</h1>
         {% if action_notice %}<p role="status">{{ action_notice }}</p>{% endif %}
-        <h2>Search coverage</h2>
+        <h2 id="monitor">Monitor and search coverage</h2>
+        <p><a href="{% url 'companies:schedule' company.pk %}">Monitoring schedule</a></p>
+        <dl>
+            <dt>Monitor</dt>
+            <dd>{% if company.monitor_active %}Active{% elif company.monitor_next_due_at %}Paused{% else %}Inactive{% endif %}</dd>
+            <dt>Next scheduled due</dt>
+            <dd>{{ company.monitor_next_due_at|utc|date:"Y-m-d H:i:s T"|default:"Not scheduled" }}</dd>
+            <dt>Latest claimed cycle</dt>
+            {% if latest_cycle %}
+                <dd>#{{ latest_cycle.pk }} · {{ latest_cycle.due_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+            {% else %}
+                <dd>None claimed</dd>
+            {% endif %}
+        </dl>
         {% for entry in source_coverage %}
             <section>
                 <h3>{{ entry.source.get_source_display }}{% if not entry.source.enabled %} (Disabled){% endif %}</h3>
@@ -39,21 +52,39 @@
                 <dl>
                     <dt>Last complete cycle</dt>
                     <dd>{{ entry.last_complete_at|utc|date:"Y-m-d H:i:s T"|default:"Never" }}</dd>
-                    {% if entry.run %}
-                        <dt>Status</dt>
-                        <dd>{{ entry.run.get_status_display }}</dd>
-                        <dt>Coverage</dt>
-                        <dd>{{ entry.run.get_coverage_display }}</dd>
-                        <dt>Requests</dt>
-                        <dd>{{ entry.run.request_count }}</dd>
-                        {% if entry.run.reason_detail or entry.run.reason_code %}
-                            <dt>Reason</dt>
-                            <dd>{{ entry.run.reason_detail|default:entry.run.reason_code }}</dd>
+                    {% if entry.participation %}
+                        <dt>Participation in latest claimed cycle</dt>
+                        <dd>{{ entry.participation.get_status_display }}</dd>
+                        {% if entry.participation_reason %}
+                            <dt>Dispatch reason</dt>
+                            <dd>{{ entry.participation_reason }}</dd>
                         {% endif %}
+                    {% elif latest_cycle %}
+                        <dt>Participation in latest claimed cycle</dt>
+                        <dd>Not scheduled for this cycle</dd>
                     {% endif %}
                 </dl>
-                {% if entry.run %}
-                    {% for query in entry.run.queries.all %}
+                {% for search in entry.searches %}
+                    <h4>Search #{{ search.run.pk }}</h4>
+                    <dl>
+                        <dt>Origin</dt>
+                        <dd>{{ search.run.get_origin_display }}</dd>
+                        {% if search.cycle %}
+                            <dt>Monitor cycle</dt>
+                            <dd>#{{ search.cycle.pk }} · {{ search.cycle.due_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                        {% endif %}
+                        <dt>Status</dt>
+                        <dd>{{ search.run.get_status_display }}</dd>
+                        <dt>Coverage</dt>
+                        <dd>{{ search.run.get_coverage_display }}</dd>
+                        <dt>Requests</dt>
+                        <dd>{{ search.run.request_count }}</dd>
+                        {% if search.reason %}
+                            <dt>Reason</dt>
+                            <dd>{{ search.reason }}</dd>
+                        {% endif %}
+                    </dl>
+                    {% for query in search.run.queries.all %}
                         <dl>
                             <dt>Original query</dt>
                             <dd><pre><code>{{ query.original_text }}</code></pre></dd>
@@ -75,11 +106,15 @@
                                 <dt>Next retry</dt>
                                 <dd>{{ query.next_retry_at|utc|date:"Y-m-d H:i:s T" }}</dd>
                             {% endif %}
+                            {% if query.absence_comparison != "pending" %}
+                                <dt>Absence comparison</dt>
+                                <dd>{{ query.get_absence_comparison_display }}</dd>
+                            {% endif %}
                         </dl>
                     {% endfor %}
-                {% else %}
+                {% empty %}
                     <p>No searches recorded.</p>
-                {% endif %}
+                {% endfor %}
             </section>
         {% empty %}
             <p>No sources configured.</p>

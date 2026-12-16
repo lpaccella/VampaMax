@@ -63,6 +63,10 @@ WORKER_STALLED_SECONDS = int(os.environ.get("VAMPAMAX_WORKER_STALLED_SECONDS", "
 JOB_RECOVERY_INTERVAL_SECONDS = int(
     os.environ.get("VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS", "60")
 )
+MONITOR_TICK_INTERVAL_SECONDS = int(
+    os.environ.get("VAMPAMAX_MONITOR_TICK_INTERVAL_SECONDS", JOB_RECOVERY_INTERVAL_SECONDS)
+)
+MONITOR_TICK_BATCH_SIZE = int(os.environ.get("VAMPAMAX_MONITOR_TICK_BATCH_SIZE", "50"))
 if not 0 < WORKER_HEARTBEAT_SECONDS < WORKER_STALLED_SECONDS:
     raise ImproperlyConfigured(
         "The worker heartbeat interval must be positive and below its timeout."
@@ -71,6 +75,12 @@ if JOB_RECOVERY_INTERVAL_SECONDS <= 0 or 60 % JOB_RECOVERY_INTERVAL_SECONDS:
     raise ImproperlyConfigured(
         "VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS must be a positive divisor of 60."
     )
+if MONITOR_TICK_INTERVAL_SECONDS <= 0 or 60 % MONITOR_TICK_INTERVAL_SECONDS:
+    raise ImproperlyConfigured(
+        "VAMPAMAX_MONITOR_TICK_INTERVAL_SECONDS must be a positive divisor of 60."
+    )
+if MONITOR_TICK_BATCH_SIZE <= 0:
+    raise ImproperlyConfigured("VAMPAMAX_MONITOR_TICK_BATCH_SIZE must be positive.")
 
 PROCRASTINATE_WORKER_DEFAULTS = {
     "update_heartbeat_interval": WORKER_HEARTBEAT_SECONDS,

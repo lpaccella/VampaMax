@@ -81,6 +81,18 @@ bash tools/check_stage2.sh
 
 [Stage 2 acceptance](docs/etapa-2/aceptacion.md) · [Worker operations and recovery](docs/etapa-2/operacion.md) · [Setup decisions](docs/etapa-2/decisiones.md)
 
+## Verify the monitor
+
+Run `bash tools/check_stage2.sh` for the regression suite and `bash tools/check_monitor_restart.sh` for the offline restart rehearsal. The restart rehearsal uses a disposable database and confirms that the worker resumes the saved page in the same scheduled search.
+
+For the walkthrough, use an isolated Compose installation with a fictional owner. Run `python manage.py prepare_monitor_smoke seed --web` in the web service to create two inactive fixture companies. Keep PostgreSQL on the private socket and run the fixture worker without a network. Keep the web service bound to loopback and open the address reported by `docker compose port web 8000`. The [Stage 4 acceptance record](docs/etapa-4/aceptacion.md#acta-416--16-de-diciembre-de-2026) describes the temporary Compose overrides and recorded results.
+
+1. Sign in, open **Bruma Nácar** and **Orla Junco**, and use **Edit schedule** to set a monthly schedule and an every-24-hours schedule. Select the time zone, enter a future first due time, and choose **Save and activate**.
+2. Pause Bruma from **Edit schedule**. In Orla's **Inventory**, check that its next due time advances and its scheduled search completes. Resume Bruma and check its next due time, current coverage, and any reason and retry time shown while a page is pending.
+3. Open an inventory resource and check its **Evidence timeline**. Use **View previous observation** to compare evidence for a metadata change or a query-specific absence.
+
+The December 16, 2026 run verified these responses over authenticated HTTP and checked the persisted records in PostgreSQL. The browser walkthrough remains pending.
+
 ## License and credentials
 
 VampaMax is distributed under the [MIT License](LICENSE). To use GrayHatWarfare, configure your own credential on the company detail page. The application encrypts it before storing it in PostgreSQL.

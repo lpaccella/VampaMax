@@ -1,0 +1,154 @@
+{
+  "bruma": {
+    "name": "Bruma Nácar",
+    "interval": "1mo",
+    "first_due_at": "2027-01-31T09:00:00Z",
+    "original_query": "fichas.txt",
+    "effective_query": "fichas.txt",
+    "account_alias": "bruma-scenario",
+    "bucket_filter": "bruma.storage.example",
+    "alternate_filter": "bruma-alternate.storage.example",
+    "bucket": "bruma-monitor-fixture",
+    "page_limit": 1,
+    "pages": {
+      "baseline": {
+        "meta": {
+          "results": 1
+        },
+        "files": [
+          {
+            "filename": "Ficha-17.txt",
+            "type": "aws",
+            "bucket": "bruma-monitor-fixture",
+            "fullPath": "Public/Ficha-17.txt",
+            "id": "00017",
+            "bucketId": "00070",
+            "url": "https://objects.example/bruma/17"
+          }
+        ]
+      },
+      "first": {
+        "query": {
+          "start": 0
+        },
+        "meta": {
+          "results": 2
+        },
+        "files": [
+          {
+            "filename": "Ficha-21.txt",
+            "type": "aws",
+            "bucket": "bruma-monitor-fixture",
+            "fullPath": "Public/Ficha-21.txt",
+            "id": "00021",
+            "bucketId": "00070",
+            "url": "https://objects.example/bruma/21"
+          }
+        ]
+      },
+      "last": {
+        "query": {
+          "start": 1
+        },
+        "meta": {
+          "results": 2
+        },
+        "files": [
+          {
+            "filename": "Ficha-22.txt",
+            "type": "aws",
+            "bucket": "bruma-monitor-fixture",
+            "fullPath": "Public/Ficha-22.txt",
+            "id": "00022",
+            "bucketId": "00070",
+            "url": "https://objects.example/bruma/22"
+          }
+        ]
+      },
+      "empty": {
+        "meta": {
+          "results": 0
+        },
+        "files": []
+      }
+    }
+  },
+  "orla": {
+    "name": "Orla Junco",
+    "interval": "24h",
+    "first_due_at": "2027-01-31T15:00:00Z",
+    "original_query": "guias.txt",
+    "effective_query": "guias.txt",
+    "account_alias": "orla-scenario",
+    "bucket_filter": "orla.storage.example",
+    "bucket": "orla-monitor-fixture",
+    "page_limit": 3,
+    "pages": {
+      "baseline": {
+        "meta": {
+          "results": 2
+        },
+        "files": [
+          {
+            "filename": "Horarios.txt",
+            "type": "aws",
+            "bucket": "orla-monitor-fixture",
+            "fullPath": "Public/Horarios.txt",
+            "id": "00310",
+            "bucketId": "00080",
+            "url": "https://objects.example/orla/horarios",
+            "size": 75
+          },
+          {
+            "filename": "Contacto.txt",
+            "type": "aws",
+            "bucket": "orla-monitor-fixture",
+            "fullPath": "Public/Contacto.txt",
+            "id": "00320",
+            "bucketId": "00080",
+            "url": "https://objects.example/orla/contacto",
+            "size": 100,
+            "lastModified": 1799539200
+          }
+        ]
+      },
+      "updated": {
+        "meta": {
+          "results": 3
+        },
+        "files": [
+          {
+            "filename": "Horarios.txt",
+            "type": "aws",
+            "bucket": "orla-monitor-fixture",
+            "fullPath": "Public/Horarios.txt",
+            "id": "00310",
+            "bucketId": "00080",
+            "url": "https://objects.example/orla/horarios",
+            "size": 75
+          },
+          {
+            "filename": "Contacto.txt",
+            "type": "aws",
+            "bucket": "orla-monitor-fixture",
+            "fullPath": "Public/Contacto.txt",
+            "id": "00320",
+            "bucketId": "00080",
+            "url": "https://objects.example/orla/contacto",
+            "size": 120,
+            "lastModified": 1799625600
+          },
+          {
+            "filename": "Visitas.txt",
+            "type": "aws",
+            "bucket": "orla-monitor-fixture",
+            "fullPath": "Public/Visitas.txt",
+            "id": "00330",
+            "bucketId": "00080",
+            "url": "https://objects.example/orla/visitas"
+          }
+        ]
+      }
+    }
+  }
+}
