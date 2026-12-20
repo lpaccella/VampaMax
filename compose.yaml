@@ -57,10 +57,54 @@ services:
       VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS: ${VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS:-60}
       VAMPAMAX_INVENTORY_REAL_ENABLED: ${VAMPAMAX_INVENTORY_REAL_ENABLED:-0}
       VAMPAMAX_INVENTORY_APPROVED_SCOPE: ${VAMPAMAX_INVENTORY_APPROVED_SCOPE:-}
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=536870912,mode=1777
+    volumes:
+      - handoff_a:/run/processor-a:ro
+      - handoff_b:/run/processor-b:ro
     secrets:
       - django_secret_key
       - credentials_master_key
       - postgres_password
+
+  processor:
+    profiles: ["processor"]
+    build:
+      context: ./processor
+    user: "10001:10001"
+    init: true
+    network_mode: none
+    ipc: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.0
+    mem_limit: 512m
+    memswap_limit: 512m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=536870912,uid=10001,gid=10001,mode=0700
+    logging:
+      driver: none
+
+  processor-a: &handoff_service
+    extends: processor
+    entrypoint: ["python", "-I", "/opt/processor/protocol.py"]
+    command: []
+    restart: unless-stopped
+    configs:
+      - source: processor_protocol
+        target: /opt/processor/protocol.py
+    volumes:
+      - handoff_a:/run/handoff
+
+  processor-b:
+    <<: *handoff_service
+    volumes:
+      - handoff_b:/run/handoff
+
+configs:
+  processor_protocol:
+    file: ./processor/protocol.py
 
 secrets:
   django_secret_key:
@@ -72,3 +116,10 @@ secrets:
 
 volumes:
   postgres_data:
+  handoff_a: &socket_volume
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=64k,uid=10001,gid=10001,mode=0700,noexec,nosuid,nodev
+  handoff_b: *socket_volume

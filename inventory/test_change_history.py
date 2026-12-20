@@ -8,6 +8,8 @@ import psycopg
 from django.db import connection, connections
 from django.test import TransactionTestCase
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 
 from .changes import ChangeKind
@@ -52,6 +54,7 @@ class ChangeHistoryTests(TransactionTestCase):
     published_at = datetime(2027, 1, 15, tzinfo=UTC)
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         self.company = Company.objects.create(name="Bruma Nácar")
         self.source = self.company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)
         self.configured_queries = [

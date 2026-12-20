@@ -1,17 +1,19 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>VampaMax</title>
-</head>
-<body>
-    <main>
-        <h1>VampaMax</h1>
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Sign out</button>
-        </form>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Workspace overview | VampaMax{% endblock %}
+{% block content %}
+<div class="hero">
+    {% include "ui/terrain.html" %}
+    <div class="hero-copy">
+        <p class="prompt"><b aria-hidden="true">&gt;_</b> workspace / overview</p>
+        <h1>Workspace overview<span class="cursor" aria-hidden="true"></span></h1>
+        <p>Trace public references back to their sources and review potential information exposures by company.</p>
+    </div>
+</div>
+<div class="section-head"><h2>Company workspaces</h2>
+    {% include "ui/help.html" with topic="Company workspaces" guidance="Start with a company and its first domain. Open its workspace to choose sources, save queries, and review inventory." only %}
+</div>
+<div class="launch-grid">
+    <a class="launch" href="{% url 'companies:list' %}"><span class="launch-symbol" aria-hidden="true">~/</span><strong>Browse companies</strong><span>Open an existing company and review its evidence.</span><b aria-hidden="true">↗</b></a>
+    <a class="launch" href="{% url 'companies:create' %}"><span class="launch-symbol" aria-hidden="true">[+]</span><strong>New company</strong><span>Create a workspace with a name and initial domain.</span><b aria-hidden="true">↗</b></a>
+</div>
+{% endblock %}

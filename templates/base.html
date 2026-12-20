@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101410">
+    <title>{% block title %}VampaMax{% endblock %}</title>
+    <style>{% include "ui/console.css" %}</style>
+</head>
+<body>
+    <a class="skip" href="#workspace">Skip to content</a>
+    <header class="masthead">
+        <div class="rail header-row">
+            <a class="brand" href="{% if user.is_authenticated %}{% url 'home' %}{% else %}{% url 'login' %}{% endif %}" aria-label="VampaMax home">
+                {% include "ui/mark.html" %}<span>VAMPA<span>MAX</span></span>
+            </a>
+            {% if user.is_authenticated %}
+                <nav aria-label="Workspace navigation">
+                    <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Overview</a>
+                    <a href="{% url 'companies:list' %}" {% if request.resolver_match.url_name == 'list' and request.resolver_match.namespace == 'companies' %}aria-current="page"{% endif %}>Companies</a>
+                </nav>
+                <form class="session" method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
+            {% else %}
+                <span class="private-label"><i></i> Private console</span>
+            {% endif %}
+        </div>
+    </header>
+    <main id="workspace" class="rail {% block layout %}workspace{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="rail footer"><span><b aria-hidden="true">&gt;_</b> VampaMax console</span><span>Private workspace</span></footer>
+</body>
+</html>

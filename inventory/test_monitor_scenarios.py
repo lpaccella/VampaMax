@@ -16,6 +16,8 @@ from procrastinate.contrib.django.models import ProcrastinateJob, ProcrastinateW
 from procrastinate.jobs import Status
 
 from companies.credentials import encrypt_credential
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, CompanySourceCredential, Source
 from jobs.recovery import recover_local_jobs
 
@@ -46,6 +48,7 @@ FIXTURE = Path(__file__).with_name("fixtures") / "monitor_cycles.json"
 )
 class MonitorScenarioTests(TransactionTestCase):
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         self.fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
         self.clock = self.enterContext(patch("inventory.tasks.timezone.now"))
         self.clock.return_value = datetime(2027, 1, 30, tzinfo=UTC)

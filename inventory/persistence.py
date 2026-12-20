@@ -9,6 +9,8 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 
+from companies.models import CompanySource
+
 from .absence import record_absences, record_page_scope
 from .changes import ChangeComparison, ChangeKind, ObservationSnapshot, compare_observations
 from .connectors.contracts import NormalizedReference, PageCoverage, PageResult
@@ -43,6 +45,9 @@ def persist_page(
     Confirmations supplied by the caller concern the relationship of the exact
     reference to this investigation. The publisher and evidence are stored as given.
     """
+    # Match analysis acceptance/reservation order: source before query/resource.
+    source_id = SearchRunQuery.objects.values_list("search_run__company_source_id", flat=True).get(pk=query_id)
+    CompanySource.objects.select_for_update().get(pk=source_id)
     query = (
         SearchRunQuery.objects.select_related("search_run__company_source")
         .select_for_update(of=("self",))
@@ -218,7 +223,7 @@ def _persist_change(
     comparison = compare_observations(
         previous_snapshot, current_snapshot, baseline_established=baseline_established
     )
-    _, created = ResourceChange.objects.get_or_create(
+    change, created = ResourceChange.objects.get_or_create(
         resource=resource,
         search_run_id=query.search_run_id,
         kind=comparison.kind.value,
@@ -234,6 +239,10 @@ def _persist_change(
     ):
         resource.last_relevant_change_at = observation.observed_at
         resource.save(update_fields=["last_relevant_change_at"])
+    if created:
+        from analysis.incremental import record_inventory_change
+
+        record_inventory_change(change)
 
 
 def _change_evidence_key(comparison: ChangeComparison) -> str:

@@ -47,12 +47,14 @@ INSTALLED_APPS = [
     "accounts.apps.AccountsConfig",
     "companies.apps.CompaniesConfig",
     "inventory.apps.InventoryConfig",
+    "content.apps.ContentConfig",
+    "analysis.apps.AnalysisConfig",
     "jobs.apps.JobsConfig",
     "procrastinate.contrib.django",
 ]
 
 PROCRASTINATE_DATABASE_ALIAS = DEFAULT_DB_ALIAS
-PROCRASTINATE_IMPORT_PATHS = ["jobs.recovery", "inventory.tasks"]
+PROCRASTINATE_IMPORT_PATHS = ["jobs.recovery", "inventory.tasks", "content.tasks", "content.recovery"]
 INVENTORY_REAL_ENABLED = os.environ.get("VAMPAMAX_INVENTORY_REAL_ENABLED") == "1"
 INVENTORY_APPROVED_SCOPE = os.environ.get("VAMPAMAX_INVENTORY_APPROVED_SCOPE", "")
 # Tests can inject a callable that takes a PageRequest and returns a PageResult.

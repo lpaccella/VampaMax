@@ -6,6 +6,8 @@ import psycopg
 from django.db import connection
 from django.test import TransactionTestCase
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 
 from .connectors.contracts import (
@@ -44,6 +46,7 @@ class PagePersistenceTests(TransactionTestCase):
     )
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         company = Company.objects.create(name="Bruma Nácar")
         company.domains.create(hostname="bruma-nacar.example")
         self.source = company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)

@@ -1,41 +1,35 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Queries for {{ company.name }} | VampaMax</title>
-</head>
-<body>
-    <main>
-        <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
-        <h1>Queries</h1>
-        {% if has_sources %}
-            {% if editing %}
-                <h2>Edit query</h2>
-                <form method="post" action="{% url 'companies:query_edit' company.pk editing.pk %}">
-            {% else %}
-                <h2>Add query</h2>
-                <form method="post" action="{% url 'companies:queries' company.pk %}">
-            {% endif %}
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit">Save query</button>
-                {% if editing %}<a href="{% url 'companies:queries' company.pk %}">Cancel</a>{% endif %}
-            </form>
-        {% else %}
-            <p><a href="{% url 'companies:sources' company.pk %}">Configure a source</a> before adding queries.</p>
-        {% endif %}
-        <h2>Saved queries</h2>
-        {% for query in queries %}
-            <article>
-                <h3>{{ query.company_source.get_source_display }} · {{ query.get_kind_display }}</h3>
-                <p>{% if query.enabled %}Enabled{% else %}Disabled{% endif %}</p>
-                <pre><code>{{ query.original_text }}</code></pre>
-                <a href="{% url 'companies:query_edit' company.pk query.pk %}">Edit query</a>
-            </article>
-        {% empty %}
-            <p>No queries configured.</p>
-        {% endfor %}
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Queries for {{ company.name }} | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a></div>
+<h1>Queries</h1>
+{% include "ui/help.html" with topic="Search queries" guidance="Choose a source and query type. A literal query uses the exact text you enter. A template can use a domain placeholder. Enable the query to include it in searches." only %}
+{% if has_sources %}
+    {% if editing %}
+        <h2>Edit query</h2>
+        <form method="post" action="{% url 'companies:query_edit' company.pk editing.pk %}">
+    {% else %}
+        <h2>Add query</h2>
+        <form method="post" action="{% url 'companies:queries' company.pk %}">
+    {% endif %}
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save query</button>
+        {% if editing %}<a href="{% url 'companies:queries' company.pk %}">Cancel</a>{% endif %}
+    </form>
+{% else %}
+    <p><a href="{% url 'companies:sources' company.pk %}">Configure a source</a> before adding queries.</p>
+{% endif %}
+<h2>Saved queries</h2>
+{% include "ui/help.html" with topic="Saved queries" guidance="Check the source, type, and enabled state next to the original text. Open Edit query to change those settings." only %}
+{% for query in queries %}
+    <article>
+        <h3>{{ query.company_source.get_source_display }} · {{ query.get_kind_display }}</h3>
+        <p>{% if query.enabled %}Enabled{% else %}Disabled{% endif %}</p>
+        <pre><code>{{ query.original_text }}</code></pre>
+        <a href="{% url 'companies:query_edit' company.pk query.pk %}">Edit query</a>
+    </article>
+{% empty %}
+    <p>No queries configured.</p>
+{% endfor %}
+{% endblock %}

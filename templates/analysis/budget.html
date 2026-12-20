@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block title %}Analysis budget | {{ company.name }}{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
+<a href="{% url 'analysis:batches' company.pk %}">Initial analysis batches</a></div>
+<h1>Analysis budget</h1>
+{% include "ui/help.html" with topic="Budget periods" guidance="Choose a month to inspect reserved and consumed amounts. The installation limit is shared across companies. The company breakdown and movement history show this company’s share." only %}
+<p>One installation-wide monthly budget for AI and billable OCR. All amounts are USD. Periods start at 00:00 UTC on the first day of each month.</p>
+<form method="get"><label for="period">Period</label><select name="period" id="period"><option value="">Current month</option>{% for item in periods %}<option value="{{ item.pk }}" {% if item.pk == period.pk %}selected{% endif %}>{{ item.month|date:"Y-m" }}</option>{% endfor %}</select><button>Show period</button></form>
+<h2>{% if period %}{{ period.month|date:"Y-m" }}{% else %}{{ month|date:"Y-m" }}{% endif %} (UTC)</h2>
+<h3>Installation totals</h3>
+<dl><dt>Limit (USD)</dt><dd>{{ limit|default_if_none:"Unlimited" }}</dd>
+<dt>Available balance (USD)</dt><dd>{{ balance|default_if_none:"Unlimited" }}</dd>
+<dt>Reserved (USD)</dt><dd>{{ totals.reserved_usd|default_if_none:"0.000000" }}</dd>
+<dt>Consumed (USD)</dt><dd>{{ totals.consumed_usd|default_if_none:"0.000000" }}</dd></dl>
+<h3>{{ company.name }} breakdown</h3>
+<p>The balance is shared across companies; this company has no separate limit.</p>
+<dl><dt>Reserved (USD)</dt><dd>{{ company_totals.reserved_usd|default_if_none:"0.000000" }}</dd><dt>Consumed (USD)</dt><dd>{{ company_totals.consumed_usd|default_if_none:"0.000000" }}</dd></dl>
+<h3>Pending budget reservations in this period</h3>
+<ul>{% for wait in pending %}<li>Work {{ wait.work_id }} · Attempt {{ wait.attempt_number }} · Waiting since {{ wait.created_at|utc|date:"c" }} (UTC)</li>{% empty %}<li>No pending budget reservations.</li>{% endfor %}</ul>
+<p>Pending work is revalidated against current permissions, versions and prices before execution. Monitoring continues. Uncertain sends retain their reservation until reconciliation.</p>
+{% if current %}<h2>Increase current period limit</h2>
+{% include "ui/help.html" with topic="Changing the current limit" guidance="Enter the new total monthly limit in USD, or explicitly select unlimited. An increase queues eligible waiting work for another budget check." only %}<p>Enter the new total, not an increment. Reductions are unavailable. Unlimited must be selected explicitly. Future monthly limits remain unchanged. Saving queues eligible pending work for revalidation.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Increase limit</button></form>{% else %}<p>Historical periods are read-only.</p>{% endif %}
+<h2>Company movement history</h2>
+<div class="table-wrap"><table><thead><tr><th>Recorded at (UTC)</th><th>Work / attempt</th><th>Concept</th><th>Movement</th><th>USD</th></tr></thead><tbody>{% for entry in movements %}<tr><td>{{ entry.recorded_at|utc|date:"c" }}</td><td>{{ entry.attempt.work_id }} / {{ entry.attempt.attempt_number }}</td><td>{{ entry.get_concept_display }}</td><td>{{ entry.get_kind_display }}</td><td>{{ entry.amount_usd }}</td></tr>{% empty %}<tr><td colspan="5">No movements in this period.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

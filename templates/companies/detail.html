@@ -1,45 +1,44 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ company.name }} | VampaMax</title>
-</head>
-<body>
-    <main>
-        <a href="{% url 'companies:list' %}">Companies</a>
-        <h1>{{ company.name }}</h1>
-        <a href="{% url 'companies:inventory' company.pk %}">Inventory</a>
-        <h2>Known domains</h2>
-        <ul>
-            {% for domain in domains %}
-                <li>{{ domain.hostname }}</li>
-            {% endfor %}
-        </ul>
-        <h2>Monitoring schedule</h2>
-        {% if company.monitoring_interval and company.time_zone %}
-            <dl>
-                <dt>Interval</dt>
-                <dd>{{ company.get_monitoring_interval_display }}</dd>
-                <dt>Time zone</dt>
-                <dd>{{ company.time_zone }}</dd>
-            </dl>
-        {% else %}
-            <p>No schedule configured.</p>
-        {% endif %}
-        <a href="{% url 'companies:schedule' company.pk %}">Edit schedule</a>
-        <h2>Enabled sources</h2>
-        {% if enabled_sources %}
-            <ul>
-                {% for company_source in enabled_sources %}
-                    <li>{{ company_source.get_source_display }}</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No sources enabled.</p>
-        {% endif %}
-        <a href="{% url 'companies:sources' company.pk %}">Edit sources</a>
-        <a href="{% url 'companies:queries' company.pk %}">Manage queries</a>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}{{ company.name }} | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:list' %}">Companies</a></div>
+<h1>{{ company.name }}</h1>
+{% include "ui/help.html" with topic="Company workspace" guidance="Start with sources and queries, then configure the schedule. Open Inventory to see search coverage and the references found for this company." only %}
+<div class="modules">
+    <div><a href="{% url 'companies:inventory' company.pk %}">Inventory</a><p>Search coverage, resources, and evidence history.</p></div>
+    <div><a href="{% url 'analysis:batches' company.pk %}">Initial analysis batches</a><p>Review estimates and decide which items to queue.</p></div>
+    <div><a href="{% url 'analysis:budget' company.pk %}">Analysis budget</a><p>Inspect monthly limits, reservations, and spending.</p></div>
+</div>
+<h2>Known domains</h2>
+<ul>
+    {% for domain in domains %}
+        <li>{{ domain.hostname }}</li>
+    {% endfor %}
+</ul>
+<h2>Monitoring schedule</h2>
+{% include "ui/help.html" with topic="Monitoring schedule" guidance="Edit the interval, local time zone, and first due date. The schedule editor also lets you activate or pause monitoring." only %}
+{% if company.monitoring_interval and company.time_zone %}
+    <dl>
+        <dt>Interval</dt>
+        <dd>{{ company.get_monitoring_interval_display }}</dd>
+        <dt>Time zone</dt>
+        <dd>{{ company.time_zone }}</dd>
+    </dl>
+{% else %}
+    <p>No schedule configured.</p>
+{% endif %}
+<a href="{% url 'companies:schedule' company.pk %}">Edit schedule</a>
+<h2>Enabled sources</h2>
+{% include "ui/help.html" with topic="Sources and queries" guidance="Edit sources to select providers and manage their credentials. Use Manage queries to choose what each provider should look for." only %}
+{% if enabled_sources %}
+    <ul>
+        {% for company_source in enabled_sources %}
+            <li>{{ company_source.get_source_display }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No sources enabled.</p>
+{% endif %}
+<a href="{% url 'companies:sources' company.pk %}">Edit sources</a>
+<a href="{% url 'companies:queries' company.pk %}">Manage queries</a>
+{% endblock %}

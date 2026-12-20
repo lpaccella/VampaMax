@@ -14,6 +14,8 @@ from django.test import TransactionTestCase, override_settings
 from procrastinate.contrib.django.models import ProcrastinateJob
 
 from companies.credentials import encrypt_credential
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, CompanySourceCredential, Source
 
 from . import tasks
@@ -48,6 +50,7 @@ class AbsenceTests(TransactionTestCase):
     )
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         company = Company.objects.create(name="Bruma Nácar")
         self.source = company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)
         self.configured_query = self.source.queries.create(

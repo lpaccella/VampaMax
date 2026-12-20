@@ -1,121 +1,188 @@
+{% extends "base.html" %}
 {% load tz %}
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ resource.path }} | VampaMax</title>
-</head>
-<body>
-    <main>
-        <a href="{% url 'companies:inventory' company.pk %}">Inventory for {{ company.name }}</a>
-        <h1>{{ resource.path }}</h1>
-        <dl>
-            <dt>Source</dt>
-            <dd>{{ resource.company_source.get_source_display }}</dd>
-            <dt>Storage type</dt>
-            <dd>{{ resource.storage_type }}</dd>
-            <dt>Bucket</dt>
-            <dd>{{ resource.bucket }}</dd>
-            <dt>First detection</dt>
-            <dd>{{ resource.first_detected_at|utc|date:"Y-m-d H:i:s T" }}</dd>
-            <dt>Last observation</dt>
-            <dd>{{ resource.last_observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
-            <dt>Last relevant change</dt>
-            <dd>{{ resource.last_relevant_change_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
-        </dl>
-        <h2>Evidence timeline</h2>
-        {% for entry in timeline %}
-            {% if entry.absence %}
-                {% with absence=entry.absence query=entry.absence.search_run_query %}
-                    <article>
-                        <h3>Absent from this query</h3>
-                        <dl>
-                            <dt>Absence recorded at</dt>
-                            <dd>{{ absence.recorded_at|utc|date:"Y-m-d H:i:s T" }}</dd>
-                            <dt>Search</dt>
-                            <dd>#{{ query.search_run_id }}</dd>
-                            <dt>Original query</dt>
-                            <dd><pre><code>{{ query.original_text }}</code></pre></dd>
-                            {% if query.effective_query != query.original_text %}
-                                <dt>Effective query</dt>
-                                <dd><pre><code>{{ query.effective_query }}</code></pre></dd>
-                            {% endif %}
-                            <dt>Previous result</dt>
-                            <dd><a href="#observation-{{ absence.previous_observation_id }}">View previous observation</a></dd>
-                        </dl>
-                    </article>
-                {% endwith %}
-            {% else %}
-            {% with observation=entry.observation change=entry.change %}
-            <article id="observation-{{ observation.pk }}">
-                <h3>{{ observation.name }}</h3>
+{% block title %}{{ resource.path }} | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:inventory' company.pk %}">Inventory for {{ company.name }}</a></div>
+<h1>{{ resource.path }}</h1>
+{% include "ui/help.html" with topic="Resource details" guidance="Use the source, bucket, and path to identify this reference. First detection and last observation are times recorded by this installation." only %}
+<dl>
+    <dt>Source</dt>
+    <dd>{{ resource.company_source.get_source_display }}</dd>
+    <dt>Storage type</dt>
+    <dd>{{ resource.storage_type }}</dd>
+    <dt>Bucket</dt>
+    <dd>{{ resource.bucket }}</dd>
+    <dt>First detection</dt>
+    <dd>{{ resource.first_detected_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+    <dt>Last observation</dt>
+    <dd>{{ resource.last_observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+    <dt>Last relevant change</dt>
+    <dd>{{ resource.last_relevant_change_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
+</dl>
+<h2>Evidence timeline</h2>
+{% include "ui/help.html" with topic="Reading the timeline" guidance="Follow the original query and recorded provenance for each observation. An absence applies to that query. Open an observation’s content requests to review permissions and decisions for that reference." only %}
+{% for entry in timeline %}
+    {% if entry.absence %}
+        {% with absence=entry.absence query=entry.absence.search_run_query %}
+            <article>
+                <h3>Absent from this query</h3>
                 <dl>
+                    <dt>Absence recorded at</dt>
+                    <dd>{{ absence.recorded_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    <dt>Search</dt>
+                    <dd>#{{ query.search_run_id }}</dd>
                     <dt>Original query</dt>
-                    <dd><pre><code>{{ observation.search_run_query.original_text }}</code></pre></dd>
-                    {% if observation.search_run_query.effective_query != observation.search_run_query.original_text %}
+                    <dd><pre><code>{{ query.original_text }}</code></pre></dd>
+                    {% if query.effective_query != query.original_text %}
                         <dt>Effective query</dt>
-                        <dd><pre><code>{{ observation.search_run_query.effective_query }}</code></pre></dd>
+                        <dd><pre><code>{{ query.effective_query }}</code></pre></dd>
                     {% endif %}
-                    <dt>Publisher</dt>
-                    <dd>{{ observation.publisher|default:"Unknown" }}</dd>
-                    <dt>Attribution confidence</dt>
-                    <dd>{{ observation.get_attribution_confidence_display }}</dd>
-                    <dt>Relationship evidence</dt>
-                    <dd>
-                        {% if observation.attribution_evidence %}
-                            <ul>
-                                {% for evidence in observation.attribution_evidence %}
-                                    <li>{{ evidence }}</li>
-                                {% endfor %}
-                            </ul>
-                        {% else %}
-                            None recorded
-                        {% endif %}
-                    </dd>
-                    <dt>Published at</dt>
-                    <dd>{{ observation.published_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
-                    <dt>Modified at</dt>
-                    <dd>{{ observation.modified_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
-                    <dt>Size (bytes)</dt>
-                    <dd>{{ observation.size_bytes|default_if_none:"Unknown" }}</dd>
-                    <dt>Captured at</dt>
-                    <dd>{{ observation.captured_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
-                    <dt>Observed at</dt>
-                    <dd>{{ observation.observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
-                    <dt>Observed URL</dt>
-                    <dd><code>{{ observation.provenance.url|default:"Unknown" }}</code></dd>
-                    {% if observation.provenance.provider_id %}
-                        <dt>Provider reference ID</dt>
-                        <dd><code>{{ observation.provenance.provider_id }}</code></dd>
-                    {% endif %}
-                    {% if observation.provenance.provider_bucket_id %}
-                        <dt>Provider bucket ID</dt>
-                        <dd><code>{{ observation.provenance.provider_bucket_id }}</code></dd>
-                    {% endif %}
-                    {% if change %}
-                        <dt>Classification</dt>
-                        <dd>{{ change.get_kind_display }}</dd>
-                        {% if change.kind == "relevant_change" %}
-                            <dt>Relevant change recorded at</dt>
-                            <dd>{{ observation.observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
-                        {% endif %}
-                        {% if change.differing_fields %}
-                            <dt>Fields that differ</dt>
-                            <dd>{{ change.differing_fields|join:", " }}</dd>
-                        {% endif %}
-                        {% if change.previous_observation_id %}
-                            <dt>Comparison evidence</dt>
-                            <dd><a href="#observation-{{ change.previous_observation_id }}">View previous observation</a></dd>
-                        {% endif %}
-                    {% endif %}
+                    <dt>Previous result</dt>
+                    <dd><a href="#observation-{{ absence.previous_observation_id }}">View previous observation</a></dd>
                 </dl>
             </article>
-            {% endwith %}
+        {% endwith %}
+    {% elif entry.content_attempt %}
+        {% with attempt=entry.content_attempt %}
+            <article id="content-attempt-{{ attempt.id }}">
+                <h3>Content attempt #{{ attempt.id }}</h3>
+                <dl>
+                    <dt>Request</dt>
+                    <dd>#{{ attempt.request_id }} · {{ attempt.requested_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    <dt>Provenance</dt>
+                    <dd><a href="#observation-{{ attempt.observation_id }}">Provenance #{{ attempt.provenance_id }} · Observation #{{ attempt.observation_id }}</a></dd>
+                    <dt>Attempt created</dt>
+                    <dd>{{ attempt.created_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    <dt>Status</dt>
+                    <dd>{{ attempt.state }}</dd>
+                    {% if attempt.reason %}
+                        <dt>Cause</dt>
+                        <dd>{{ attempt.reason }}</dd>
+                    {% endif %}
+                    {% if attempt.sha256 %}
+                        <dt>SHA-256</dt>
+                        <dd><code>{{ attempt.sha256 }}</code></dd>
+                    {% endif %}
+                    {% if attempt.format %}
+                        <dt>Format</dt>
+                        <dd>{{ attempt.format }}</dd>
+                    {% endif %}
+                    {% if attempt.counted_at %}
+                        <dt>Page count recorded</dt>
+                        <dd>{{ attempt.counted_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    {% endif %}
+                    {% if attempt.decided_at %}
+                        <dt>Page decision recorded</dt>
+                        <dd>{{ attempt.decided_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    {% endif %}
+                    {% if attempt.selection %}
+                        <dt>Selected pages</dt>
+                        <dd>{{ attempt.selection }}</dd>
+                    {% endif %}
+                    {% if attempt.ocr_if_needed != None %}
+                        <dt>Local OCR if needed</dt>
+                        <dd>{{ attempt.ocr_if_needed|yesno:"Yes,No" }}</dd>
+                    {% endif %}
+                    {% if attempt.pages_read != None or attempt.page_count != None %}
+                        <dt>Coverage</dt>
+                        <dd>{% if attempt.pages_read != None and attempt.page_count != None %}{{ attempt.pages_read }} of {{ attempt.page_count }} pages read{% elif attempt.pages_read != None %}{{ attempt.pages_read }} pages read · total unknown{% else %}{{ attempt.page_count }} pages counted · reading coverage unavailable{% endif %}</dd>
+                    {% endif %}
+                </dl>
+                {% if attempt.partial and attempt.state != "Partial coverage" %}
+                    <p>Partial coverage</p>
+                {% endif %}
+                {% if attempt.limits %}
+                    <ul>
+                        {% for limit in attempt.limits %}<li>{{ limit }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+                {% if attempt.pages %}
+                    <div class="table-wrap"><table>
+                        <caption>Page results</caption>
+                        <thead><tr><th scope="col">Page</th><th scope="col">Method</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            {% for page in attempt.pages %}
+                                <tr><th scope="row">{{ page.number }}</th><td>{{ page.method }}</td><td>{{ page.reason }}{% if page.quality %} · {{ page.quality }}{% endif %}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table></div>
+                {% endif %}
+                {% if attempt.details_truncated %}
+                    <p>Page details are limited. The coverage count includes all recorded reads.</p>
+                {% endif %}
+            </article>
+        {% endwith %}
+    {% else %}
+    {% with observation=entry.observation change=entry.change %}
+    <article id="observation-{{ observation.pk }}">
+        <h3>{{ observation.name }}</h3>
+        <dl>
+            <dt>Original query</dt>
+            <dd><pre><code>{{ observation.search_run_query.original_text }}</code></pre></dd>
+            {% if observation.search_run_query.effective_query != observation.search_run_query.original_text %}
+                <dt>Effective query</dt>
+                <dd><pre><code>{{ observation.search_run_query.effective_query }}</code></pre></dd>
             {% endif %}
-        {% empty %}
-            <p>No observations recorded.</p>
-        {% endfor %}
-    </main>
-</body>
-</html>
+            <dt>Publisher</dt>
+            <dd>{{ observation.publisher|default:"Unknown" }}</dd>
+            <dt>Attribution confidence</dt>
+            <dd>{{ observation.get_attribution_confidence_display }}</dd>
+            <dt>Relationship evidence</dt>
+            <dd>
+                {% if observation.attribution_evidence %}
+                    <ul>
+                        {% for evidence in observation.attribution_evidence %}
+                            <li>{{ evidence }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    None recorded
+                {% endif %}
+            </dd>
+            <dt>Published at</dt>
+            <dd>{{ observation.published_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
+            <dt>Modified at</dt>
+            <dd>{{ observation.modified_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
+            <dt>Size (bytes)</dt>
+            <dd>{{ observation.size_bytes|default_if_none:"Unknown" }}</dd>
+            <dt>Captured at</dt>
+            <dd>{{ observation.captured_at|utc|date:"Y-m-d H:i:s T"|default:"Unknown" }}</dd>
+            <dt>Observed at</dt>
+            <dd>{{ observation.observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+            <dt>Observed URL</dt>
+            <dd><code>{{ observation.provenance.url|default:"Unknown" }}</code></dd>
+            {% if observation.provenance.provider_id %}
+                <dt>Provider reference ID</dt>
+                <dd><code>{{ observation.provenance.provider_id }}</code></dd>
+            {% endif %}
+            {% if observation.provenance.provider_bucket_id %}
+                <dt>Provider bucket ID</dt>
+                <dd><code>{{ observation.provenance.provider_bucket_id }}</code></dd>
+            {% endif %}
+            {% if change %}
+                <dt>Classification</dt>
+                <dd>{{ change.get_kind_display }}</dd>
+                {% if change.kind == "relevant_change" %}
+                    <dt>Relevant change recorded at</dt>
+                    <dd>{{ observation.observed_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                {% endif %}
+                {% if change.differing_fields %}
+                    <dt>Fields that differ</dt>
+                    <dd>{{ change.differing_fields|join:", " }}</dd>
+                {% endif %}
+                {% if change.previous_observation_id %}
+                    <dt>Comparison evidence</dt>
+                    <dd><a href="#observation-{{ change.previous_observation_id }}">View previous observation</a></dd>
+                {% endif %}
+            {% endif %}
+        </dl>
+        {% if observation.provenance.url %}
+            <a href="{% url 'companies:provenance_requests' company.pk resource.pk observation.provenance.pk %}">Content requests for this observation</a>
+        {% endif %}
+    </article>
+    {% endwith %}
+    {% endif %}
+{% empty %}
+    <p>No observations recorded.</p>
+{% endfor %}
+{% endblock %}

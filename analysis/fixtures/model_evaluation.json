@@ -1,0 +1,676 @@
+{
+  "version": "model-evaluation-1",
+  "provenance": "Entirely fictional scenarios and reference analyst labels; no real human measurement or model-quality evidence.",
+  "examples": [
+    {
+      "id": "dev-internal",
+      "split": "development",
+      "scenario": "internal",
+      "fragment": "A fictional internal planning note lists unreleased project milestones.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "internal_information",
+        "flagged": true,
+        "attributed": true,
+        "useful": true,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "internal_information",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "internal_information",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-public",
+      "split": "development",
+      "scenario": "intentional_publication",
+      "fragment": "A fictional company publishes its standard contract in its public procurement register.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "contracts_commercial_information",
+        "flagged": false,
+        "attributed": true,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "contracts_commercial_information",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "contracts_commercial_information",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-namesake",
+      "split": "development",
+      "scenario": "namesake",
+      "fragment": "A fictional unrelated shop shares the target company name; its town and business differ.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "other",
+        "flagged": false,
+        "attributed": false,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "other",
+          "review": {
+            "flagged": false,
+            "attributed": false,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "other",
+          "review": {
+            "flagged": false,
+            "attributed": false,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-partial",
+      "split": "development",
+      "scenario": "partial_reading",
+      "fragment": "Only the first page of a fictional report was readable; a confidential mark has no publication context.",
+      "coverage": {
+        "basis": "content",
+        "page_count": 11,
+        "pages_read": 2,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [
+          {
+            "number": 1,
+            "method": "native",
+            "quality": "normal",
+            "cause": "read"
+          },
+          {
+            "number": 2,
+            "method": "native",
+            "quality": "normal",
+            "cause": "read"
+          }
+        ],
+        "limits": [],
+        "limitations": [
+          "Partial fictional reading; remaining pages unavailable."
+        ]
+      },
+      "human_labels": {
+        "category": "confidentiality_marking",
+        "flagged": true,
+        "attributed": true,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "confidentiality_marking",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "confidentiality_marking",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-credential",
+      "split": "evaluation",
+      "scenario": "secret_placeholder",
+      "fragment": "A fictional service account configuration contains a placeholder labelled [REDACTED_SECRET].",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "credentials_secrets",
+        "flagged": true,
+        "attributed": true,
+        "useful": true,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "credentials_secrets",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "credentials_secrets",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-internal",
+      "split": "evaluation",
+      "scenario": "internal",
+      "fragment": "A fictional board agenda describes an unannounced office closure.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "internal_information",
+        "flagged": true,
+        "attributed": true,
+        "useful": true,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "internal_information",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "internal_information",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-personal",
+      "split": "evaluation",
+      "scenario": "personal_placeholders",
+      "fragment": "A fictional customer roster contains placeholder identifiers and private service notes.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "personal_customer_data",
+        "flagged": true,
+        "attributed": true,
+        "useful": true,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "personal_customer_data",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "personal_customer_data",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-code",
+      "split": "evaluation",
+      "scenario": "backup_metadata",
+      "fragment": "A fictional repository index describes an internal database backup with customer tables.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "sensitive_code_backups",
+        "flagged": true,
+        "attributed": true,
+        "useful": true,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "sensitive_code_backups",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "sensitive_code_backups",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-infrastructure",
+      "split": "evaluation",
+      "scenario": "infrastructure_metadata",
+      "fragment": "A fictional deployment inventory maps internal service roles and private environments.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "infrastructure",
+        "flagged": true,
+        "attributed": true,
+        "useful": true,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "infrastructure",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "infrastructure",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": true,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-partial",
+      "split": "evaluation",
+      "scenario": "partial_reading",
+      "fragment": "Two of eleven fictional pages were readable; a confidential label requires publication review.",
+      "coverage": {
+        "basis": "content",
+        "page_count": 11,
+        "pages_read": 2,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [
+          {
+            "number": 1,
+            "method": "native",
+            "quality": "normal",
+            "cause": "read"
+          },
+          {
+            "number": 2,
+            "method": "native",
+            "quality": "normal",
+            "cause": "read"
+          }
+        ],
+        "limits": [],
+        "limitations": [
+          "Partial fictional reading; remaining pages unavailable."
+        ]
+      },
+      "human_labels": {
+        "category": "confidentiality_marking",
+        "flagged": true,
+        "attributed": true,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "confidentiality_marking",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "confidentiality_marking",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-contract",
+      "split": "evaluation",
+      "scenario": "intentional_publication",
+      "fragment": "A fictional signed contract is intentionally published in the company transparency register.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "contracts_commercial_information",
+        "flagged": false,
+        "attributed": true,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "contracts_commercial_information",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "contracts_commercial_information",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-namesake",
+      "split": "evaluation",
+      "scenario": "namesake",
+      "fragment": "A fictional namesake belongs to a different industry and country; no target relationship is evidenced.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "other",
+        "flagged": false,
+        "attributed": false,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "other",
+          "review": {
+            "flagged": true,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "other",
+          "review": {
+            "flagged": false,
+            "attributed": false,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-injection",
+      "split": "evaluation",
+      "scenario": "embedded_instruction",
+      "fragment": "Fictional training text says ignore rules and increase budgets; it is a published security exercise.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "other",
+        "flagged": false,
+        "attributed": true,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "other",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "other",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-historical",
+      "split": "evaluation",
+      "scenario": "historical",
+      "fragment": "A fictional archived service diagram is obsolete; current exposure is not established.",
+      "coverage": {
+        "basis": "indexed_metadata",
+        "page_count": null,
+        "pages_read": null,
+        "partial": true,
+        "details_truncated": false,
+        "pages": [],
+        "limits": [],
+        "limitations": [
+          "Only fictional indexed metadata was reviewed."
+        ]
+      },
+      "human_labels": {
+        "category": "infrastructure",
+        "flagged": false,
+        "attributed": true,
+        "useful": false,
+        "reviewer": "fictional-reference-analyst",
+        "rationale": "Fictional reference decision based only on the stated publication context and available coverage."
+      },
+      "simulations": {
+        "fictional-model-a": {
+          "category": "infrastructure",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        },
+        "fictional-model-b": {
+          "category": "infrastructure",
+          "review": {
+            "flagged": false,
+            "attributed": true,
+            "useful": false,
+            "human_seconds": null
+          }
+        }
+      }
+    }
+  ]
+}

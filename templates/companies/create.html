@@ -1,19 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>New company | VampaMax</title>
-</head>
-<body>
-    <main>
-        <a href="{% url 'companies:list' %}">Companies</a>
-        <h1>New company</h1>
-        <form method="post" action="{% url 'companies:create' %}">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Create company</button>
-        </form>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}New company | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:list' %}">Companies</a></div>
+<h1>New company</h1>
+{% include "ui/help.html" with topic="Creating a company" guidance="Enter the company name and its first domain, such as example.org. Use a hostname without a protocol or a path. You can configure sources after creating the company." only %}
+<form method="post" action="{% url 'companies:create' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create company</button>
+</form>
+{% endblock %}

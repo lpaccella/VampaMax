@@ -1,6 +1,6 @@
 # Etapa 4 · Matriz de aceptación del monitor
 
-**Plan de prueba de 4.1.** La matriz conserva los resultados esperados. El acta al final recoge la ejecución de 4.16 y las pruebas previas reutilizadas. Las fechas del plan son de 2027 en UTC salvo indicación expresa. Los ensayos usan empresas, consultas y referencias ficticias con transporte local. [Casos originales](../etapa-0/casos-inventario.md) · [Acuerdos de 4.1](decisiones.md)
+**Etapa cerrada el 16 de diciembre de 2026.** La matriz conserva los resultados esperados y el acta recoge las evidencias de regresión, reinicio y navegador. Las fechas del plan son de 2027 en UTC salvo indicación expresa. Los ensayos usan empresas, consultas y referencias ficticias con transporte local. [Cierre en Chrome local](#cierre-del-recorrido-en-chrome-local) · [Casos originales](../etapa-0/casos-inventario.md) · [Acuerdos de 4.1](decisiones.md)
 
 | Caso | Estado inicial | Reloj y acción | Resultado observable | Paso de prueba |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@
 
 ## Acta 4.16 · 16 de diciembre de 2026
 
-**Estado de cierre.** Regresión y reinicio aprobados. Comprobación HTTP autenticada y PostgreSQL aprobada para el recorrido descrito. El criterio visual queda pendiente en los cuatro casos.
+**Primera ejecución.** Regresión y reinicio aprobados. Comprobación HTTP autenticada y PostgreSQL aprobada para el recorrido descrito. El navegador quedó pendiente en esta ejecución y se completó durante el [cierre en Chrome local](#cierre-del-recorrido-en-chrome-local).
 
 **Último clic verificable.** Ninguno. Se intentó abrir `http://127.0.0.1:59502/companies/` en el navegador integrado y en Chrome. Ambos devolvieron «The browser access host is unavailable» antes de mostrar la página. Los resultados del acta proceden de las respuestas HTML de Gunicorn y de consultas a PostgreSQL.
 
@@ -67,4 +67,19 @@ El cliente HTTP local siguió la redirección de `GET /companies/` a `/accounts/
 | [4.15 · Reinicio del monitor](../../tools/check_monitor_restart.sh) | Ensayo aprobado en el proyecto `vampamax-stage415-2baabed7e990`. El SIGKILL devolvió 137. Bruma conservó ciclo #3, búsqueda #3 y job #10, con cursor 1 al cortar y agotado tras un reintento en el worker #2. Orla completó ciclo #4, búsqueda #4, job #15. El proyecto y sus volúmenes y secretos fueron retirados. |
 | Regresión de 4.16 | Las pruebas de [cuota, pausas y reintentos](../../inventory/test_monitor_quota.py) y [ausencias](../../inventory/test_absence.py) aportan la evidencia automatizada para las variantes de causa de espera, cambio de alcance y conservación de captura histórica. Las fechas de cambio de hora y el arranque tardío se cubren en las pruebas de [calendario](../../companies/test_calendar.py) y [despacho](../../inventory/test_dispatch.py). |
 
-**Limpieza.** `compose down --volumes --rmi local --timeout 5` retiró la instalación 4.16. Se verificó que el proyecto quedó sin contenedores ni volúmenes y se eliminaron sus controles, archivos auxiliares y secretos. Queda pendiente repetir los clics en un navegador disponible y adjuntar esa observación al acta.
+**Limpieza.** `compose down --volumes --rmi local --timeout 5` retiró la primera instalación 4.16. Se verificó que el proyecto quedó sin contenedores ni volúmenes y se eliminaron sus controles, archivos auxiliares y secretos.
+
+### Cierre del recorrido en Chrome local
+
+El 16 de diciembre de 2026 se completaron A03, A06, A18 y A21 en Chrome local 159.0.8154.59 en modo headless. Se usó un perfil nuevo, clics automatizados sobre la página renderizada y un cotejo final por el socket de PostgreSQL. La primera visita a `/companies/` redirigió al formulario privado y **Sign in** devolvió el catálogo con las dos empresas ficticias.
+
+La instalación desechable fue `vampamax-stage416-76027d72931e`, con PostgreSQL 18.7, clúster `7719865018491666474` y volúmenes propios de datos y socket. Bruma y Orla tuvieron IDs de empresa, fuente y consulta configurada 1 y 2, respectivamente. La web se publicó en loopback. PostgreSQL y el worker funcionaron sin red y el worker usó el transporte ficticio del ensayo. Hubo cero llamadas al proveedor. Los vencimientos de 2027 corresponden al reloj simulado y las observaciones y reintentos a la hora real en UTC.
+
+| Caso | Recorrido y resultado esperado | Observado en Chrome y cotejo final |
+|---|---|---|
+| A03 | **Companies → Edit schedule → Save and activate.** Configurar ambos calendarios, editar la zona de Bruma, pausar, recargar y comprobar que Orla sigue avanzando. | Ambas empresas empezaron inactivas. Bruma quedó mensual para el día 31 a las 09:00 y Orla cada 24 horas desde las 15:00. Al seleccionar Europe/Paris para Bruma, el horario mostró 09:00 local y el inventario 08:00 UTC. Se restauró UTC antes del primer ciclo. La pausa persistió al recargar. Orla completó los ciclos y búsquedas #3 y #5 durante las pausas de Bruma, con próximos vencimientos el 28 de febrero y el 1 de marzo a las 15:00 UTC, respectivamente. |
+| A06 | **Orla → Inventory → Contacto → View previous observation.** Abrir también Horarios y Visitas y cotejar las clasificaciones y la procedencia. | Contacto, recurso #2, mostró «Relevant change» en la observación #4. El enlace llevó a la #1. Se comprobó el cambio de 100 a 120 bytes, la fecha de modificación del 10 al 11 de enero y la referencia `00320`. Horarios, recurso #3, mostró «Repeat» en la observación #5 y último cambio relevante desconocido. Visitas, recurso #4, mostró «New» en la observación #6 y publicación desconocida. |
+| A18 | **Bruma → Inventory → Monitoring schedule → Pause monitor → View inventory and monitor → Resume monitor.** Ver el parcial, cotejar la causa y la hora del reintento y completar la misma búsqueda. | El ciclo, búsqueda y consulta de ejecución #4 mostraron cobertura parcial con una página, cursor 1 y último ciclo completo a las 11:39:16 UTC. Tras el reinicio del worker (SIGKILL, salida 137), Bruma siguió pausada y mostró «Waiting for retry», «The company monitor is paused» y reintento a las 11:39:34 UTC. Al reanudar, la misma búsqueda mostró cobertura completa, dos páginas y dos referencias, cursor agotado y último completo a las 11:39:36 UTC. PostgreSQL confirmó los IDs y la cobertura. El vencimiento siguió siendo el 31 de marzo a las 09:00 UTC. |
+| A21 | **Bruma → Inventory → Ficha-17 → View previous observation.** La ausencia solo debe aparecer tras completar una consulta comparable y debe conservar el historial previo. | Ficha-17, recurso #1, carecía de una entrada de ausencia durante el parcial. Tras el cierre comparable apareció «Absent from this query» y el enlace llevó a `#observation-2`. Se conservó la última observación de las 11:39:16 UTC, la publicación desconocida y la procedencia ficticia con referencia `00017`. PostgreSQL confirmó una sola ausencia, #1, asociada a la consulta de ejecución #4 y a la observación previa #2. |
+
+La regresión `bash tools/check_stage2.sh` y el ensayo `bash tools/check_monitor_restart.sh` volvieron a pasar durante el cierre. En el ensayo 4.15, el proyecto `vampamax-stage415-d084c97db8bc` conservó el ciclo y la búsqueda #3 y reintentó el job #10 desde el cursor 1 con el worker #2. Orla completó el ciclo y la búsqueda #4. Se verificó la retirada de los contenedores y volúmenes de los ensayos 4.15 y 4.16 y se eliminaron sus controles y secretos ficticios.

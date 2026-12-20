@@ -6,6 +6,8 @@ import psycopg
 from django.db import connection, connections, transaction
 from django.test import TransactionTestCase, override_settings
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 
 from .dispatch import start_pending_participations
@@ -23,6 +25,7 @@ class MonitorStartTests(TransactionTestCase):
     literal = '  "Bruma Nácar" {dominio}  '
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         self.participation = self.make_participation("Bruma Nácar")
         self.source = self.participation.company_source
         self.company = self.source.company

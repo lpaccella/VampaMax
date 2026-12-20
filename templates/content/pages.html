@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Page decision | {{ item.company.name }} | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:permission' item.company_id item.pk %}?origin=1">Download permission and history</a></div>
+<h1>Page decision for request #{{ item.pk }}</h1>
+<p>{{ item.company.name }} · {{ item.resource.path }}</p>
+<h2>Processing estimate</h2>
+{% include "ui/help.html" with topic="Page decisions" guidance="Review the page count, then choose how much of the document to process. If you select specific pages, enter the page numbers or ranges and choose whether local OCR may be used." only %}
+<p>{{ review.page_count }} pages counted. Processing the full document may require local OCR on 0 to {{ review.page_count }} pages.
+   This assumes native text is tried first. The number of scanned pages is unknown until extraction.
+   Selecting pages limits OCR to that selection.</p>
+<p>Text allowance per document is up to 100,000 characters and 25,000 estimated tokens,
+   using one token per four UTF-8 bytes rounded up.</p>
+{{ form.non_field_errors }}
+{% if item.status == "rejected" %}
+    <p>Request rejected.</p>
+{% elif review.action == "pending" %}
+    <p>The temporary file was removed. Continuing requires a fresh download permission check.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.action.as_field_group }}
+        {{ form.selection.as_field_group }}
+        {{ form.ocr_if_needed.as_field_group }}
+        <button>Save page decision</button>
+    </form>
+{% else %}
+    <p>{{ review.get_action_display }}</p>
+    {% if review.action == "select" %}
+        <p>Pages: {% for first,last in review.ranges %}{{ first }}{% if first != last %}–{{ last }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    {% endif %}
+    {% if review.refetch_id %}
+        <p>Local OCR if needed: {{ review.ocr_if_needed|yesno:"Yes,No" }}.</p>
+        <p>New download attempt #{{ review.refetch_id }} · {{ review.refetch.get_state_display }}</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

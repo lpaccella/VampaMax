@@ -10,4 +10,5 @@ urlpatterns = [
     path("accounts/login/", LoginView.as_view(), name="login"),
     path("accounts/logout/", require_POST(LogoutView.as_view()), name="logout"),
     path("companies/", include("companies.urls")),
+    path("companies/", include("analysis.urls")),
 ]

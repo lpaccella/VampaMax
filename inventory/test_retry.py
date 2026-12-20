@@ -3,6 +3,8 @@ from unittest.mock import Mock, patch
 
 from django.test import SimpleTestCase, TransactionTestCase
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 
 from .connectors.contracts import (
@@ -86,6 +88,7 @@ class SearchRetryTests(TransactionTestCase):
     )
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         company = Company.objects.create(name="Bruma Nácar")
         self.source = company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)
         self.source.queries.create(

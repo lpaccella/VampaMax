@@ -10,6 +10,8 @@ from procrastinate.contrib.django import app
 from procrastinate.contrib.django.models import ProcrastinateJob, ProcrastinateWorker
 from procrastinate.jobs import Status
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 from jobs.recovery import recover_local_jobs
 
@@ -34,6 +36,7 @@ class InventoryRecoveryTests(TransactionTestCase):
     )
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         self.addCleanup(self.delete_queue_jobs)
         company = Company.objects.create(name="Estela Nácar")
         source = company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)

@@ -1,0 +1,15 @@
+# Run from the repository root with this file after compose.yaml in COMPOSE_FILE.
+services:
+  processor-base:
+    profiles: ["processor"]
+    build:
+      context: ./processor
+    network_mode: none
+  processor:
+    build:
+      additional_contexts:
+        processor-base: service:processor-base
+      dockerfile_inline: |
+        FROM processor-base
+        COPY documents.py native.py ocr.py protocol.py processor/
+        COPY tests/ processor/tests/

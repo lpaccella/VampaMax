@@ -1,24 +1,27 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Companies | VampaMax</title>
-</head>
-<body>
-    <main>
-        <a href="{% url 'home' %}">Home</a>
-        <h1>Companies</h1>
-        <a href="{% url 'companies:create' %}">New company</a>
-        {% if companies %}
-            <ul>
-                {% for company in companies %}
-                    <li><a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a></li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No companies yet.</p>
-        {% endif %}
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Companies | VampaMax{% endblock %}
+{% block content %}
+<div class="hero">
+    {% include "ui/terrain.html" %}
+    <div class="hero-copy">
+        <p class="prompt"><b aria-hidden="true">&gt;_</b> workspace / companies</p>
+        <h1>Companies<span class="cursor" aria-hidden="true"></span></h1>
+        <p>Open a company workspace to manage its monitoring and inspect the evidence behind each reference.</p>
+        <a class="action" href="{% url 'companies:create' %}"><span aria-hidden="true">+</span> New company</a>
+    </div>
+</div>
+<div class="section-head"><h2>Company directory <small>{{ companies|length }}</small></h2>
+    {% include "ui/help.html" with topic="Company directory" guidance="Select a company name to see its domains, enabled sources, and schedule. Choose New company to add a separate workspace." only %}
+</div>
+{% if companies %}
+    <div class="table-wrap"><table class="directory">
+        <thead><tr><th scope="col">Company</th><th scope="col">Monitor</th></tr></thead>
+        <tbody>{% for company in companies %}
+            <tr><td><span class="folder" aria-hidden="true"></span><a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a></td>
+                <td><span class="state {% if company.monitor_active %}active{% endif %}">{% if company.monitor_active %}Active{% elif company.monitor_next_due_at %}Paused{% else %}Inactive{% endif %}</span></td></tr>
+        {% endfor %}</tbody>
+    </table></div>
+{% else %}
+    <div class="empty"><span class="folder" aria-hidden="true"></span><strong>No companies yet.</strong><p>Create your first company to start organizing public references.</p></div>
+{% endif %}
+{% endblock %}

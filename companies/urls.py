@@ -1,5 +1,6 @@
 from django.urls import path
 
+from content import views as content_views
 from inventory import views as inventory_views
 
 from . import views
@@ -28,5 +29,20 @@ urlpatterns = [
         "<int:pk>/inventory/<int:resource_pk>/",
         inventory_views.resource_detail,
         name="inventory_detail",
+    ),
+    path(
+        "<int:pk>/inventory/<int:resource_pk>/provenance/<int:provenance_pk>/requests/",
+        content_views.provenance_requests, name="provenance_requests",
+    ),
+    path("<int:pk>/requests/<int:request_pk>/", content_views.permission_detail, name="permission"),
+    path("<int:pk>/requests/<int:request_pk>/pages/<int:decision_pk>/", content_views.page_decision, name="pages"),
+    path("<int:pk>/requests/<int:request_pk>/decide/", content_views.permission_decide, name="permission_decide"),
+    path(
+        "<int:pk>/requests/<int:request_pk>/attempts/<int:attempt_pk>/cancel/",
+        content_views.attempt_cancel, name="attempt_cancel",
+    ),
+    path(
+        "<int:pk>/requests/<int:request_pk>/grants/<int:grant_pk>/revoke/",
+        content_views.permission_revoke, name="permission_revoke",
     ),
 ]

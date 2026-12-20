@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block title %}Content requests | {{ company.name }} | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:inventory_detail' company.pk resource.pk %}">{{ company.name }} · {{ resource.path }}</a></div>
+<h1>{% if item %}Content request #{{ item.pk }}{% else %}Content requests{% endif %}</h1>
+{% include "ui/help.html" with topic="Content requests" guidance="Check the observed URL and origin. Each request records a reason for accessing content associated with this observation. Open an existing request to review its decision." only %}
+<dl>
+    <dt>Observed URL</dt><dd><code>{{ provenance.url|default:"Unknown" }}</code></dd>
+    <dt>Origin</dt>
+    <dd>{% if origin %}
+        {{ origin.classification.label }} · {{ origin.identity.scheme }}://{{ origin.identity.hostname }}:{{ origin.identity.port }}
+        {% if origin.identity.unit_kind == "exact_url" %} · Exact URL only{% else %} · {{ origin.identity.unit_kind|capfirst }}: {{ origin.identity.unit }}{% endif %}
+    {% else %}Destination unavailable{% endif %}</dd>
+    <dt>Observed size (bytes)</dt><dd>{{ provenance.observation.size_bytes|default_if_none:"Unknown" }}</dd>
+    {% if item %}<dt>Reason</dt><dd>{{ item.reason }}</dd>{% endif %}
+</dl>
+{% if item %}
+    {% if cancellation == "requested" %}
+        <p>Cancellation requested for attempt #{{ attempt.pk }}.</p>
+    {% elif cancellation == "cancelled" %}
+        <p>Attempt #{{ attempt.pk }} was cancelled.</p>
+    {% elif cancellable %}
+        <form method="post" action="{% url 'companies:attempt_cancel' company.pk item.pk attempt.pk %}">
+            {% csrf_token %}<button>Cancel attempt #{{ attempt.pk }}</button>
+        </form>
+    {% endif %}
+    <h2>Permission</h2>
+{% include "ui/help.html" with topic="Origin permission" guidance="Allow once applies to this request. A standing permission can apply to future requests for the same company and origin. Review the origin shown above before choosing." only %}
+    {% if item.status == "rejected" %}
+        <p>Request rejected.</p>
+    {% elif own %}
+        <p>This confirmed company server needs no additional origin approval.</p>
+    {% elif standing %}
+        <p>Standing permission for this origin in {{ company.name }}.
+        {% if standing.request_id != item.pk %}<a href="{% url 'companies:permission' company.pk standing.request_id %}">Manage standing permission</a>{% endif %}</p>
+    {% elif once %}
+        <p>One-time permission available for this request.</p>
+    {% elif origin %}
+        <p>Awaiting an owner decision.</p>
+    {% endif %}
+    {{ decision_form.errors }}
+    {% if item.status != "rejected" and origin %}
+        <form method="post" action="{% url 'companies:permission_decide' company.pk item.pk %}">
+            {% csrf_token %}{{ decision_form.decision_id }}
+            {% if not own and not standing %}
+                {% if not once %}<button name="action" value="once">Allow once</button>{% endif %}
+                {% if origin.allows_standing_permission %}<button name="action" value="standing">Allow this origin permanently</button>{% endif %}
+            {% endif %}
+            <button name="action" value="reject">Reject request</button>
+        </form>
+    {% endif %}
+    <h2>Permission history</h2>
+{% include "ui/help.html" with topic="Permission history" guidance="Use the dated entries to trace earlier decisions. If a standing permission is active, you can revoke it here." only %}
+    <ul>
+    {% for event in events %}
+        <li>{{ event.recorded_at|utc|date:"Y-m-d H:i:s T" }} · {{ event.get_action_display }}
+            {% if event.action == "standing" and event.pk not in revoked_ids %}
+                <form method="post" action="{% url 'companies:permission_revoke' company.pk item.pk event.pk %}">
+                    {% csrf_token %}<button>Revoke standing permission</button>
+                </form>
+            {% endif %}
+        </li>
+    {% empty %}<li>No decisions recorded.</li>{% endfor %}
+    </ul>
+    <a href="{% url 'companies:provenance_requests' company.pk resource.pk provenance.pk %}">All requests for this observation</a>
+{% else %}
+    {% if origin %}
+        <form method="post">
+            {% csrf_token %}
+            {{ request_form.as_p }}
+            <button>Request content</button>
+        </form>
+    {% endif %}
+    <h2>Requests for this observation</h2>
+    <ul>
+    {% for entry in requests %}
+        <li><a href="{% url 'companies:permission' company.pk entry.pk %}">Request #{{ entry.pk }}</a> · {{ entry.reason }}</li>
+    {% empty %}<li>No requests recorded.</li>{% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

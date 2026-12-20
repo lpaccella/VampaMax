@@ -1,0 +1,218 @@
+{
+  "date_utc": "2026-12-20",
+  "project": "vampamax-browser6-a72d23568103",
+  "browser": "Chrome/159.0.8154.108",
+  "measurement_origin": "fictional_browser_and_postgresql",
+  "snapshots": [
+    {
+      "identity": [
+        "vampamax",
+        "vampamax",
+        7721182459516805163,
+        true,
+        "180007"
+      ],
+      "company": 1,
+      "batch": 1
+    },
+    {
+      "assessments": 0,
+      "attempts": [],
+      "available": "10.000000",
+      "batches": [
+        [
+          1,
+          "rejected"
+        ],
+        [
+          2,
+          "pending"
+        ]
+      ],
+      "consumed": "0",
+      "contacts": [],
+      "decisions": [
+        [
+          1,
+          "rejected"
+        ]
+      ],
+      "events": 0,
+      "future_limit": "10.000000",
+      "identity": [
+        "vampamax",
+        "vampamax",
+        7721182459516805163,
+        true,
+        "180007"
+      ],
+      "ledger_attempts": 0,
+      "limit": "10.000000",
+      "movements": 0,
+      "pending": 0,
+      "phase": "rejected",
+      "reserved": "0"
+    },
+    {
+      "assessments": 1,
+      "attempts": [
+        [
+          1,
+          "completed"
+        ],
+        [
+          2,
+          "pending"
+        ]
+      ],
+      "available": "4.000000",
+      "batches": [
+        [
+          1,
+          "rejected"
+        ],
+        [
+          2,
+          "accepted"
+        ]
+      ],
+      "consumed": "6.000000",
+      "contacts": [
+        "1"
+      ],
+      "decisions": [
+        [
+          1,
+          "rejected"
+        ],
+        [
+          2,
+          "accepted"
+        ]
+      ],
+      "events": 1,
+      "future_limit": "10.000000",
+      "identity": [
+        "vampamax",
+        "vampamax",
+        7721182459516805163,
+        true,
+        "180007"
+      ],
+      "ledger_attempts": 1,
+      "limit": "10.000000",
+      "movements": 6,
+      "pending": 1,
+      "phase": "waiting",
+      "reserved": "0"
+    },
+    {
+      "assessments": 2,
+      "attempts": [
+        [
+          1,
+          "completed"
+        ],
+        [
+          2,
+          "completed"
+        ]
+      ],
+      "available": "0.000000",
+      "batches": [
+        [
+          1,
+          "rejected"
+        ],
+        [
+          2,
+          "accepted"
+        ]
+      ],
+      "consumed": "13.000000",
+      "contacts": [
+        "1",
+        "2"
+      ],
+      "decisions": [
+        [
+          1,
+          "rejected"
+        ],
+        [
+          2,
+          "accepted"
+        ]
+      ],
+      "events": 1,
+      "future_limit": "10.000000",
+      "identity": [
+        "vampamax",
+        "vampamax",
+        7721182459516805163,
+        true,
+        "180007"
+      ],
+      "ledger_attempts": 2,
+      "limit": "13.000000",
+      "movements": 12,
+      "pending": 0,
+      "phase": "complete",
+      "reserved": "0"
+    },
+    {
+      "assessments": 2,
+      "attempts": [
+        [
+          1,
+          "completed"
+        ],
+        [
+          2,
+          "completed"
+        ]
+      ],
+      "available": "0.000000",
+      "batches": [
+        [
+          1,
+          "rejected"
+        ],
+        [
+          2,
+          "accepted"
+        ]
+      ],
+      "consumed": "13.000000",
+      "contacts": [
+        "1",
+        "2"
+      ],
+      "decisions": [
+        [
+          1,
+          "rejected"
+        ],
+        [
+          2,
+          "accepted"
+        ]
+      ],
+      "events": 1,
+      "future_limit": "10.000000",
+      "identity": [
+        "vampamax",
+        "vampamax",
+        7721182459516805163,
+        true,
+        "180007"
+      ],
+      "ledger_attempts": 2,
+      "limit": "13.000000",
+      "movements": 12,
+      "pending": 0,
+      "phase": "complete",
+      "reserved": "0"
+    }
+  ]
+}

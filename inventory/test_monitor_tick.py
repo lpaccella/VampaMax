@@ -8,6 +8,8 @@ from procrastinate.contrib.django import app
 from procrastinate.contrib.django.models import ProcrastinateJob
 from procrastinate.periodic import PeriodicDeferrer
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 
 from .models import MonitorCycle, MonitorParticipation, MonitorParticipationStatus, SearchRun
@@ -41,6 +43,7 @@ class MonitorTickTests(TransactionTestCase):
     following = datetime(2027, 2, 4, 15, tzinfo=UTC)
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         self.addCleanup(self.delete_queue_jobs)
         reader = patch("inventory.tasks.grayhatwarfare.read_page")
         self.read_page = reader.start()

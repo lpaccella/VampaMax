@@ -6,6 +6,8 @@ import psycopg
 from django.db import connection, connections, transaction
 from django.test import TransactionTestCase
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, Source
 
 from .dispatch import claim_due_cycles
@@ -19,6 +21,7 @@ class ClaimDueCyclesTests(TransactionTestCase):
     following = datetime(2027, 2, 4, 15, tzinfo=UTC)
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         self.company = self.make_company("Bruma Nácar")
         self.source = self.company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)
         self.observer = psycopg.connect(**connection.get_connection_params(), autocommit=True)

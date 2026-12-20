@@ -16,6 +16,8 @@ from django.utils import timezone
 from procrastinate.contrib.django.models import ProcrastinateJob
 
 from companies.credentials import encrypt_credential
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, CompanySourceCredential, Source
 
 from .models import Observation, Resource, SearchRunStatus
@@ -26,6 +28,7 @@ from .tasks import run_search_page
 
 class MetadataAccessTests(TransactionTestCase):
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         scratch = TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         key_file = Path(scratch.name) / "key"

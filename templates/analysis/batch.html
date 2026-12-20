@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block title %}Initial analysis batches | {{ company.name }} | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
+<a href="{% url 'companies:inventory' company.pk %}">Inventory</a></div>
+<h1>Initial analysis batches</h1>
+{% include "ui/help.html" with topic="Initial analysis batches" guidance="Open a source and version to review its estimated cost, eligible evidence, and pending items. Accepting a proposal queues the eligible items in that version. Rejecting records your decision." only %}
+<p>Decisions apply only to the frozen eligible items and observation versions in this source's proposal.
+   Pending items remain outside the estimate. Inventory remains available for manual review.</p>
+{% if batch %}
+    <a href="{% url 'analysis:batches' company.pk %}">All batches and history</a>
+    <h2>{{ batch.company_source.get_source_display }} · Version {{ batch.version }}</h2>
+    <p>Status: {{ batch.status|capfirst }}</p>
+    <p>Requested at: {{ batch.requested_at|utc|date:"c" }} (UTC)</p>
+    {% if batch.decision %}<p>{{ batch.decision.get_action_display }} at {{ batch.decision.decided_at|utc|date:"c" }} (UTC)</p>{% endif %}
+    {% if batch.invalidated_at %}<p>Invalidated at {{ batch.invalidated_at|utc|date:"c" }} (UTC): {{ batch.get_invalidation_reason_display }}.</p>{% endif %}
+    {% if not is_latest %}<p>This proposal has been superseded. <a href="{% url 'analysis:batch' company.pk latest.pk %}">Open latest version</a>.</p>{% endif %}
+    {% if batch.previous_id %}<p><a href="{% url 'analysis:batch' company.pk batch.previous_id %}">Previous proposal and decision</a></p>{% endif %}
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <h2>Frozen estimate</h2>
+{% include "ui/help.html" with topic="Frozen estimate" guidance="Compare the estimated cost range with the maximum reservable amount. The estimate uses the model, prices, and evidence recorded when this version was prepared." only %}
+    <dl>
+        <dt>Model</dt><dd>{{ batch.estimate.model }}</dd>
+        <dt>Priced at</dt><dd>{{ batch.estimate.priced_at }} (UTC)</dd>
+        <dt>Eligible items</dt><dd>{{ batch.estimate.eligible|length }}</dd>
+        <dt>Pending items</dt><dd>{{ pending|length }}</dd>
+        <dt>Estimated cost (USD)</dt>
+        <dd>{% if batch.estimate.pricing_complete %}{{ batch.estimate.estimated_cost.lower_usd }}–{{ batch.estimate.estimated_cost.upper_usd }}{% else %}Unknown: empty batch or missing prices. Acceptance is unavailable.{% endif %}</dd>
+        <dt>Maximum reservable (USD)</dt><dd>{{ batch.estimate.maximum_reservable_usd|default_if_none:"Unknown" }}</dd>
+        <dt>Prompt version</dt><dd>{{ batch.conditions.prompt_version }}</dd>
+        <dt>Schema version</dt><dd>{{ batch.conditions.schema_version }}</dd>
+        <dt>Input policy version</dt><dd>{{ batch.conditions.input_policy_version }}</dd>
+    </dl>
+    <h2>Assumptions and limits</h2>
+    <p>Costs assume one call per item. Maximum amounts cover the declared total call cap, including retries,
+       chunks and summaries, at token and OCR caps plus the stated margin fraction.
+       Token approximations are not guaranteed model bounds. Prices are frozen snapshots, not live quotes.
+       Subscriptions, searches, storage and infrastructure are excluded.</p>
+    <p>Accepting records this version's decision and queues its eligible items once.
+       The worker checks current evidence, permissions and budget before execution.
+       This page makes no AI calls, downloads, reservations or notifications.</p>
+    {% for entry in batch.estimate.eligible %}
+        <section>
+            <h3>Resource #{{ entry.item.resource_id }} · Observation #{{ entry.item.observation_id }}</h3>
+            {% with load=entry.item.workload %}
+            <dl>
+                <dt>Instruction input tokens</dt><dd>{{ load.instructions.quantity.lower }}–{{ load.instructions.quantity.upper }} ({{ load.instructions.method }})</dd>
+                <dt>Evidence input tokens</dt><dd>{{ load.evidence.quantity.lower }}–{{ load.evidence.quantity.upper }} ({{ load.evidence.method }})</dd>
+                <dt>Output tokens</dt><dd>{{ load.output.lower }}–{{ load.output.upper }}</dd>
+                <dt>Token caps per call</dt><dd>Input: {{ load.input_token_cap }}; output: {{ load.output_token_cap }}</dd>
+                <dt>Expected OCR</dt><dd>{{ load.ocr_mode }} · {{ load.ocr_pages.lower }}–{{ load.ocr_pages.upper }} pages; cap: {{ load.ocr_page_cap }}{% if load.ocr_model %}; model: {{ load.ocr_model }}{% endif %}</dd>
+                <dt>Total call cap per item</dt><dd>{{ load.max_calls }}</dd>
+                <dt>Margin fraction</dt><dd>{{ load.margin_fraction }}</dd>
+                <dt>Estimated item cost (USD)</dt><dd>{% if entry.estimated_cost %}{{ entry.estimated_cost.lower_usd }}–{{ entry.estimated_cost.upper_usd }}{% else %}Unknown{% endif %}</dd>
+                <dt>Maximum AI / OCR (USD)</dt><dd>{{ entry.maximum_ai_usd|default_if_none:"Unknown" }} / {{ entry.maximum_ocr_usd|default_if_none:"Unknown" }}</dd>
+            </dl>
+            {% endwith %}
+            {% if entry.missing_prices %}<p>Missing prices: {{ entry.missing_prices|join:", " }}</p>{% endif %}
+            <ul>{% for rate in entry.rates %}
+                <li>{{ rate.model }} · {{ rate.concept }}: USD {{ rate.usd }} per {% if rate.concept == "ocr_pages" %}page{% else %}million tokens{% endif %};
+                    {{ rate.effective_from }} inclusive to {{ rate.effective_until }} exclusive (UTC). Reference: {{ rate.reference }}</li>
+            {% endfor %}</ul>
+        </section>
+    {% empty %}<p>No eligible items.</p>{% endfor %}
+    <h2>Pending items</h2>
+    <ul>{% for item in pending %}
+        <li>Resource #{{ item.resource_id }} · Observation #{{ item.observation_id }}: {{ item.reason_label }}. Excluded from estimated cost.</li>
+    {% empty %}<li>No pending items.</li>{% endfor %}</ul>
+    {% if is_latest and batch.status == "pending" %}
+        <form method="post">
+            {% csrf_token %}
+            {% if batch.estimate.pricing_complete %}<button name="action" value="accepted">Accept this batch version</button>{% endif %}
+            <button name="action" value="rejected">Reject this batch version</button>
+        </form>
+    {% elif is_latest and batch.status == "rejected" %}
+        <p>Requesting again copies these frozen terms, including the original pricing date and evidence versions.
+           It does not refresh prices or evidence, and requires a separate acceptance.</p>
+        <form method="post">{% csrf_token %}<button name="action" value="request_again">Request decision again on the same estimate</button></form>
+    {% endif %}
+{% else %}
+    <ul>{% for item in batches %}
+        <li><a href="{% url 'analysis:batch' company.pk item.pk %}">{{ item.company_source.get_source_display }} · Version {{ item.version }}</a> · {{ item.status|capfirst }}</li>
+    {% empty %}<li>No initial analysis estimates have been prepared for this company.</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

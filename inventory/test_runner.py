@@ -6,6 +6,8 @@ from django.core.exceptions import ValidationError
 from django.db import connection
 from django.test import TransactionTestCase
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 
 from .connectors.contracts import (
@@ -41,6 +43,7 @@ class SearchRunnerTests(TransactionTestCase):
     )
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         self.company = Company.objects.create(name="Bruma Nácar")
         self.source = self.company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)
         self.query = self.source.queries.create(

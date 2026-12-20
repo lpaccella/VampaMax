@@ -231,6 +231,8 @@ A01–A22 refer to section 7. Each stage verifies its part and the pilot exercis
 
 Stages 4 and 5 may proceed in parallel after stage 3. Use local samples for extraction and permissions independently of scheduling. Stage 6 joins these workstreams. Add remaining sources after verifying stage 7.
 
+**Stage 6 closure exception E6-01, approved by the owner on December 20, 2026.** Stage 6 is closed for the verified local implementation with fictional data and transport. Real model comparison (6.23), real transport with persistent authorization and spending limits, selection thresholds and the production model decision are deferred. They must be implemented, authorized, executed and accepted before enabling live AI or starting the Stage 9 pilot, whichever comes first. Account retention verification and specific authorization for data and spending remain mandatory. Stage 7 may proceed using fictional samples; this exception permits no real AI calls, content disclosure, retention-policy change or model selection. [Closure decision](docs/etapa-6/cierre.md) · [Acceptance evidence](docs/etapa-6/aceptacion.md)
+
 ### Stage 1 sequence
 
 | Sessions of up to one hour | Work | Evidence |

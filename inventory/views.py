@@ -9,6 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
 from companies.models import Company, CompanySource, CompanySourceCredential, Source
+from content.results import resource_attempt_history
 
 from .access import authorize_metadata_read
 from .connectors.contracts import PageReason, PageReasonCode
@@ -164,6 +165,10 @@ def resource_detail(request, pk, resource_pk):
         for observation in observations
     ]
     timeline.extend({"at": absence.recorded_at, "absence": absence} for absence in absences)
+    timeline.extend(
+        {"at": attempt.created_at, "content_attempt": attempt}
+        for attempt in resource_attempt_history(resource, observation_ids)
+    )
     timeline.sort(key=lambda entry: entry["at"], reverse=True)
     return render(
         request, "inventory/detail.html",

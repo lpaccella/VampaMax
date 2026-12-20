@@ -91,7 +91,33 @@ For the walkthrough, use an isolated Compose installation with a fictional owner
 2. Pause Bruma from **Edit schedule**. In Orla's **Inventory**, check that its next due time advances and its scheduled search completes. Resume Bruma and check its next due time, current coverage, and any reason and retry time shown while a page is pending.
 3. Open an inventory resource and check its **Evidence timeline**. Use **View previous observation** to compare evidence for a metadata change or a query-specific absence.
 
-The December 16, 2026 run verified these responses over authenticated HTTP and checked the persisted records in PostgreSQL. The browser walkthrough remains pending.
+Stage 4 acceptance was completed on December 16, 2026. The regression suite, isolated worker restart, and authenticated walkthrough in local headless Chrome passed. PostgreSQL confirmed the browser results for the resumed search and its query-specific absence. [Stage 4 closure record](docs/etapa-4/aceptacion.md#cierre-del-recorrido-en-chrome-local)
+
+## Verify content review
+
+Run `bash tools/check_stage5.sh` for the A08–A12 and A19 acceptance checks with the isolated processor, then `bash tools/check_stage2.sh` for application regression. Both scripts use disposable Compose projects. [Stage 5 acceptance](docs/etapa-5/aceptacion.md#cierre-visual-en-chrome-local) closed on December 18, 2026 after a fictional ten-page walkthrough in a fresh local Chrome session, a PostgreSQL cross-check and cleanup.
+
+## Verify analysis and budget
+
+Run these checks from the project root. Each script builds the current checkout and uses its own disposable Compose project, PostgreSQL volume and fictional secrets. Test services have no network access or published ports; the checks use fictional Responses and OCR billing, with no live AI or Telegram delivery.
+
+```sh
+bash tools/check_stage6.sh analysis.test_acceptance
+bash tools/check_stage2.sh
+bash tools/check_stage5.sh analysis
+bash tools/check_analysis_restart.sh
+bash tools/check_analysis_browser.sh
+```
+
+The acceptance suite covers A04–A06, A13–A15 and A20 through authenticated Django requests with CSRF checks, page persistence, the PostgreSQL queue and ledger, and model-level human reviews. The analysis restart rehearsal interrupts a real fixture worker before reservation, after a possible send and after reconciliation. Application regression and worker restart results are recorded separately in the [Stage 6 acceptance record](docs/etapa-6/aceptacion.md).
+
+From a company, open **Initial analysis batches** to review a prepared batch, reject it, request another decision or accept its frozen terms. Open **Analysis budget** to inspect the shared balance, company usage and pending work, or increase the current period's total limit. These actions require a private session. Analysis execution also requires a trusted execution context; the default worker has no provider credentials, transport or automatic data authorization.
+
+The browser check additionally requires a local Chrome executable and Node.js with built-in `fetch` and `WebSocket`. On macOS it uses the standard Chrome application path; set `VAMPAMAX_CHROME` for another installation. It creates a fresh browser profile, clicks the private batch and budget forms, checks PostgreSQL, and removes its application resources and profile. Fictional screenshots remain in the evidence directory printed by the script. `check_stage5.sh analysis` runs content and analysis tests together with the real isolated processors, including checks omitted from the standard regression environment.
+
+On December 20, 2026, the batch-view expectation was repaired and inventory tests gained cleanup of their derived queue rows. Regression passed 44 stage 1 tests and 619 Django tests, with five processor-dependent skips. A separate processor-enabled run passed 345 content/analysis tests without skips and 23 processor tests. The authenticated Chrome walkthrough confirmed balance 4 after consumption of 6, then balance 0 after increasing the limit to 13 and completing the waiting work. [Browser and PostgreSQL evidence](docs/etapa-6/aceptacion.md#verificacion-adicional-del-20-de-diciembre-de-2026)
+
+**Stage 6 closed with owner-approved exception E6-01 on December 20, 2026.** The [closure decision](docs/etapa-6/cierre.md) defers real model comparison, real transport and persistent execution limits, selection thresholds and the production model decision until before enabling live AI or starting the Stage 9 pilot, whichever comes first. Account retention evidence and specific data/spending authorization remain required. `compare_assessments` currently supports offline fictional comparisons only; `--run-approved ID --manifest PATH` does not enable real execution. Stage 7 may proceed with fictional data; its review inbox, human review interface and Telegram verification remain separate work.
 
 ## License and credentials
 

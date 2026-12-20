@@ -1,21 +1,24 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in | VampaMax</title>
-</head>
-<body>
-    <main>
-        <h1>Sign in to VampaMax</h1>
-        <form method="post" action="{% url 'login' %}">
-            {% csrf_token %}
-            {{ form.as_p }}
-            {% if next %}
-                <input type="hidden" name="next" value="{{ next }}">
-            {% endif %}
-            <button type="submit">Sign in</button>
-        </form>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Sign in | VampaMax{% endblock %}
+{% block layout %}login-layout{% endblock %}
+{% block content %}
+<div class="login-art">
+    <div class="login-intro">
+        <p class="prompt"><b aria-hidden="true">&gt;_</b> workspace / access</p>
+        <p class="display">Exposure<br><em>console.</em></p>
+        <p class="intro-text">Inventory public references, trace their sources, and review potential exposures by company.</p>
+    </div>
+    {% include "ui/terrain.html" %}
+</div>
+<section class="login-panel">
+    <p class="panel-tab"><span aria-hidden="true">⌁</span> Owner access</p>
+    <h1>Sign in to VampaMax</h1>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button type="submit">Sign in</button>
+    </form>
+    {% include "ui/help.html" with topic="Owner sign-in" guidance="Enter the username and password created for the workspace owner. If you need access, contact the person who set up this installation." only %}
+</section>
+{% endblock %}

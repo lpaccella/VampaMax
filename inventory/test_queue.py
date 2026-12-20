@@ -13,6 +13,8 @@ from django.test import TransactionTestCase, override_settings
 from procrastinate.contrib.django.models import ProcrastinateJob
 from procrastinate.exceptions import ConnectorException
 
+from jobs.testing import clean_created_queue_rows_after_test
+
 from companies.models import Company, CompanyQuery, Source
 
 from .connectors.contracts import (
@@ -36,6 +38,7 @@ class SearchQueueTests(TransactionTestCase):
     )
 
     def setUp(self):
+        clean_created_queue_rows_after_test(self)
         company = Company.objects.create(name="Estela Nácar")
         self.source = company.sources.create(source=Source.GRAYHATWARFARE, enabled=True)
         self.source.queries.create(
