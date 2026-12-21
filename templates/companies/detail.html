@@ -6,6 +6,7 @@
 {% include "ui/help.html" with topic="Company workspace" guidance="Start with sources and queries, then configure the schedule. Open Inventory to see search coverage and the references found for this company." only %}
 <div class="modules">
     <div><a href="{% url 'companies:inventory' company.pk %}">Inventory</a><p>Search coverage, resources, and evidence history.</p></div>
+    <div><a href="{% url 'inbox:list' company.pk %}">Inbox</a><p>Check preliminary assessments, human reviews, and pending permissions.</p></div>
     <div><a href="{% url 'analysis:batches' company.pk %}">Initial analysis batches</a><p>Review estimates and decide which items to queue.</p></div>
     <div><a href="{% url 'analysis:budget' company.pk %}">Analysis budget</a><p>Inspect monthly limits, reservations, and spending.</p></div>
 </div>

@@ -18,6 +18,7 @@
                 <nav aria-label="Workspace navigation">
                     <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Overview</a>
                     <a href="{% url 'companies:list' %}" {% if request.resolver_match.url_name == 'list' and request.resolver_match.namespace == 'companies' %}aria-current="page"{% endif %}>Companies</a>
+                    <a href="{% url 'notifications:settings' %}" {% if request.resolver_match.namespace == 'notifications' %}aria-current="page"{% endif %}>Notifications</a>
                 </nav>
                 <form class="session" method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
             {% else %}

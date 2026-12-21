@@ -27,6 +27,7 @@ Abre `http://127.0.0.1:8000/companies/` o el puerto de `VAMPAMAX_WEB_PORT`.
 - Suite completa para cambios de aplicación, esquema o worker — `bash tools/check_stage2.sh`. Comprueba lock, migraciones, tests y recuperación en un entorno temporal.
 - Test puntual, con la base del entorno de prueba activa — `docker compose run --rm --no-deps -T web python manage.py test inventory.test_queries --noinput`. Sustituye el módulo según el cambio.
 - Cambios en fichas o cierre de etapa 1 — `python3 -B tools/check_stage1.py --source ID` o `python3 -B tools/check_stage1.py --close`. Lee el resultado además del código de salida.
+- Aceptación de bandeja y avisos — `bash tools/check_stage6.sh inbox notifications analysis.test_acceptance`. Procesador — `bash tools/check_stage5.sh`. Reinicio de avisos — `bash tools/check_notifications_restart.sh`. Chrome local — `bash tools/check_inbox_browser.sh`. Ensayo Telegram sin red — `python3 -B tools/check_telegram_delivery.py --dry-run` (requiere imágenes locales compatibles). Consulta la [guía de operación](docs/etapa-7/operacion.md).
 - Para cambios solo de documentación, revisa enlaces, rutas y comandos afectados.
 
 ## Estilo
@@ -45,6 +46,8 @@ Abre `http://127.0.0.1:8000/companies/` o el puerto de `VAMPAMAX_WEB_PORT`.
 
 - `accounts/` gestiona el acceso del propietario. `companies/` reúne configuración, dominios, horarios, fuentes, consultas y credenciales.
 - `inventory/` modela ejecuciones, recursos, observaciones y procedencia. Distingue cobertura, fechas de la fuente y fechas de observación local. El [contrato del conector](docs/etapa-3/contrato-conector.md) define una lectura de página.
+- `content/` controla permisos, descargas y extracción temporal con `processor/` aislado. `analysis/` conserva evaluaciones y revisiones por versión, reservas, consumos y agotamiento. E6-01 sigue vigente.
+- `inbox/` reúne evidencia por empresa y versión, permisos pendientes y revisión humana autenticada. `notifications/` conserva preferencias, novedades, cortes, eventos, intentos, recibos y resolución humana de entregas inciertas. Telegram real desactivado por defecto; token exclusivo del worker y destino privado confirmado.
 - `jobs/` usa PostgreSQL para guardar el trabajo y encolarlo en una transacción. Mantén las tareas idempotentes frente a reintentos y reinicios.
 
 ## Tests

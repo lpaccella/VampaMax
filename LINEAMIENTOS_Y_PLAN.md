@@ -111,11 +111,11 @@ Reserve funds atomically before each job. Bound output and retries, record actua
 
 The inbox covers inventory, assessments, versions, permissions and reviews. Telegram is the agreed external channel. Send a concise high-risk alert after detection and analysis, with an authenticated link. Exclude secrets and full documents. Daily summaries list changes and identify findings already alerted. Skip summaries on quiet days and avoid repeated alerts for unchanged findings. Budget exhaustion is an agreed exception.
 
-Alert latency starts at detection and analysis. Search frequency affects discovery time. The owner must decide the summary time, operational error and permission notifications, and handling of the first analyzed batch. The proposal is one initial summary without retrospective individual alerts.
+Alert latency starts at detection and analysis. Search frequency affects discovery time. Stage 7 adopts an installation-wide daily summary at 18:00 Europe/Paris, immediate alerts for new high or critical incremental assessments at any confidence, and a single initial-batch block in the summary with no retrospective individual alerts. Permission requests and operational errors remain private. Budget exhaustion generates one notice per episode. See the [stage 7 decisions](docs/etapa-7/decisiones.md).
 
 ## 3. End-to-end workflow
 
-1. Create a company with a name and domain. Configure sources, credentials, queries and interval.
+1. Create a company with a name and domain. Configure sources, credentials and interval. Enter queries directly or select compatible templates from the [stage 8 query library](#stage-8-query-management). Preview the effective queries and estimated usage before enabling them for that company.
 2. Run an initial search per source, checkpoint coverage and progress, and deduplicate references.
 3. Present the inventory and initial analysis estimate. Let the owner accept or defer AI.
 4. For each authorized analysis, check indexed evidence, download permission, limits and budget.
@@ -173,7 +173,7 @@ Stage 1 verifies source access, coverage and cost, especially Google, GitLab cod
 
 - Company, identifiers and aliases with relationship evidence and confidence.
 - Encrypted credential or secret-store reference and per-company source configuration.
-- Company query with original text, template and expansion.
+- Reusable query templates with configurable categories and source compatibility. Keep activation separate for each company and source. Preserve the original and effective text of each query in the run history.
 - Company/source run with state, cursor, quotas, coverage and timestamps.
 - Resource and versioned observations with provider IDs, URL, fingerprints and minimal metadata.
 - Company/resource and query/resource associations retaining multiple discovery paths.
@@ -181,7 +181,7 @@ Stage 1 verifies source access, coverage and cost, especially Google, GitLab cod
 - Analysis job with evidence version, model, prompt, OCR, status, costs and limitations.
 - Versioned risk assessments and human reviews.
 - Budget, reservations and consumption ledger.
-- Notification event, configured recipient, status and delivery receipt.
+- Installation notification preferences, confirmed encrypted recipient, version-specific notification items, immutable summary membership, events, attempts, receipts and separate human resolutions of uncertain delivery.
 
 A human review applies to the assessed version. Preserve each company's context when reassessing a shared resource and enforce its own permissions.
 
@@ -225,13 +225,15 @@ A01–A22 refer to section 7. Each stage verifies its part and the pilot exercis
 | 5. Downloads and extraction | 3 and origin/format decisions | Backend, security and QA deliver isolated processing with origin permissions, limits, native text, OCR and traceable cleanup. | Test revocation, redirects, 9/10/11 pages, 100 MB boundaries, unknown size, problematic PDFs and crash cleanup. A08–A12 and A19. |
 | 6. AI and budget | 4 and 5 | Backend and analyst approve data handling, compare models on the same samples and deliver versioned assessments, initial estimates, reservations, usage and resumption. | Declining initial analysis makes zero AI calls. Changes create a new assessment. Concurrent jobs respect the balance. Monitoring continues at exhaustion. A04–A06, A13–A15 and A20. Verify notifications in 7. |
 | 7. Inbox and Telegram | 6 | Frontend, backend and QA deliver review, history, pending permissions, alerts and summaries. Verify private mobile links. | Follow an authorized finding to human review through an authenticated link. Test alerts, summary, quiet day, uncertain delivery and budget notice. A14, A16 and A17. |
-| 8. Remaining connectors | 7 and stage 1 feasibility decisions | Integrations and QA add sources individually under the stage 3 contract, ordered by added coverage, verified access and accepted cost. Deliver eight configurable sources or approved exceptions. | Each source has real access and coverage evidence for its intended account. Verify independent selection, cross-source provenance and outstanding A01–A03, A07, A18 and A21. |
+| 8. Remaining connectors and query management | 7 and stage 1 feasibility decisions | Add sources individually under the stage 3 contract, ordered by added coverage, verified access and accepted cost. Deliver eight configurable sources or approved exceptions. Then complete [query management](#stage-8-query-management) within stage 8. | Each integrated source has real access and coverage evidence for its intended account. Verify independent selection, cross-source provenance, the query library checks below and outstanding A01–A03, A07, A18 and A21 before the pilot. |
 | 9. Reliability and pilot | 8 and private environment selected | QA, security, operations and analyst exercise the full matrix on authorized cycles, failures, recovery, AI quality and cost. Produce a pilot report and tested operations manual. Resolve critical defects. | Demonstrate a cycle with changes and a quiet cycle. Restore inventory, permissions, reviews, schedules and notification state. Apply A01–A22 to the approved scope. |
 | 10. Functional delivery | 9 | Team and owner prepare final installation, tag release, run acceptance in the chosen environment and decide maintenance ownership. Deliver installation and recovery guidance. | Owner installs or reinstalls, configures a company, obtains inventory, decides on AI, reviews a change and receives Telegram. Meet section 11. |
 
 Stages 4 and 5 may proceed in parallel after stage 3. Use local samples for extraction and permissions independently of scheduling. Stage 6 joins these workstreams. Add remaining sources after verifying stage 7.
 
 **Stage 6 closure exception E6-01, approved by the owner on December 20, 2026.** Stage 6 is closed for the verified local implementation with fictional data and transport. Real model comparison (6.23), real transport with persistent authorization and spending limits, selection thresholds and the production model decision are deferred. They must be implemented, authorized, executed and accepted before enabling live AI or starting the Stage 9 pilot, whichever comes first. Account retention verification and specific authorization for data and spending remain mandatory. Stage 7 may proceed using fictional samples; this exception permits no real AI calls, content disclosure, retention-policy change or model selection. [Closure decision](docs/etapa-6/cierre.md) · [Acceptance evidence](docs/etapa-6/aceptacion.md)
+
+**Stage 7 acceptance completed on December 21, 2026.** The current checkout passed the focused suite (292 tests), application regression (44 Stage 1 tests and 901 Django tests, five processor-dependent skips), and the isolated processor checks (83 content and 23 processor tests). The preceding restart and local Chrome checks passed. One authorized Telegram delivery of a fictional finding was accepted, and the owner confirmed the iPhone authentication and review flow with independent PostgreSQL verification. The physical history reload after saving was unverified. The temporary route was withdrawn and the single-use delivery authorization consumed. Permanent deployment, retention/deletion policy, A22 restore acceptance in Stage 9, and E6-01 remain pending. [Acceptance](docs/etapa-7/aceptacion.md) · [Closure](docs/etapa-7/cierre.md)
 
 ### Stage 1 sequence
 
@@ -241,6 +243,17 @@ Stages 4 and 5 may proceed in parallel after stage 3. Use local samples for extr
 | 2–9 | Review Google, GitHub, GitLab, Postman, Shodan, GrayHatWarfare, urlscan.io and Wayback Machine, one per session. | Eight records classifying coverage as verified, restricted, unavailable or pending. |
 | 10–12 | Consolidate rates, simulate quotas and calculate budgets. | Dated rates, scenarios for 1, 5 and 20 companies and explicit unknown costs. |
 | 13 | Consolidate matrix, select first connector and record exceptions. | Decision traceable to access, coverage and cost evidence. |
+
+### Stage 8 query management
+
+After integrating the remaining sources or documenting approved exceptions, use each connector's verified capabilities to determine which templates it supports. Complete this work before closing stage 8.
+
+1. Let the owner group reusable templates into configurable categories and select them for a company and source. Keep literal queries available. Flag incompatible templates with a reason and exclude them from activation.
+2. Preview the original text and the effective query side by side. Expand `{empresa}` and `{dominio}` only in templates. If a domain is required and several are available, let the owner choose one.
+3. Before activation, show estimated calls per cycle, monthly quota usage and cost by source using the company's schedule and stated pagination assumptions. Mark missing rates or quotas as unknown. Preview uses local data and makes no provider calls.
+4. Let the owner enable or disable individual queries for each company and source. Reusing a template must preserve other companies' selections and previous runs. Existing account, scope and spending limits still apply.
+
+**Acceptance (A02, A03, A07).** Use two fictional companies, a shared template, a literal query and sources with different capabilities. Verify the preview against the saved run, including unchanged literal text. Check the estimate against a known schedule and rate, then repeat with an unknown rate. Confirm zero calls during preview, no execution for incompatible or disabled selections, and independent activation for each company. When two queries return the same resource, retain both discovery paths in one inventory entry.
 
 <a id="decisiones-del-propietario-por-hito"></a>
 
@@ -252,6 +265,7 @@ Stages 4 and 5 may proceed in parallel after stage 3. Use local samples for extr
 | Building the foundation (2) | Stack, private access requirements and retention rules affecting the schema. |
 | Enabling processing (5–6) | Confirmed-origin criteria, formats, limits, AI data policy, budget scope and pending work. |
 | Enabling notifications (7) | Priority, summary time and zone, initial batch, pending requests, errors and private mobile access. |
+| Enabling queries from the library (8) | Review compatible templates, effective text, estimated usage and cost for each company and source. |
 | Starting the pilot (9) | Always-on environment, sources or approved exceptions, quality and cost thresholds. |
 
 Before each stage, break work into steps of up to one hour. Specify dependencies, files, tests, commands or manual walkthroughs, and outstanding decisions. Schedule milestones according to dependencies, available time and stage 1 feasibility results.
@@ -309,9 +323,9 @@ Model 1, 5 and 20 companies with different intervals, query counts, response pag
 4. Agree content allowed at the AI provider, redaction and provider retention.
 5. Define evidence for confirmed company origins and validation of new aliases.
 6. Select first-release formats, text and token limits, archive and encrypted-file handling, and absolute limits for larger approved files.
-7. Set summary time, time zone, high-priority criteria and initial inventory alert handling.
+7. Apply the adopted Stage 7 summary time, time zone, high-priority criteria and initial inventory alert handling. Review changes with the owner.
 8. Decide between installation-wide and per-company monthly budgets. The proposal is a global budget with a per-company breakdown.
-9. Choose channels for pending requests and operational errors. Only budget exhaustion has an agreed Telegram exception.
+9. Keep pending requests and operational errors in private views under D7-09 and D7-10. Budget exhaustion has an agreed Telegram exception.
 10. Define company and history deletion, metadata retention and backup policy.
 11. Decide how changes interact with a pending assessment. The proposal retains events, analyzes the latest available version and identifies uninspected versions.
 12. Decide whether enabling a new source for an existing company creates an initial batch requiring an estimate. The proposal is yes to prevent unexpected spending on historical records.

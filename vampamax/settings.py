@@ -49,12 +49,21 @@ INSTALLED_APPS = [
     "inventory.apps.InventoryConfig",
     "content.apps.ContentConfig",
     "analysis.apps.AnalysisConfig",
+    "inbox.apps.InboxConfig",
+    "notifications.apps.NotificationsConfig",
     "jobs.apps.JobsConfig",
     "procrastinate.contrib.django",
 ]
 
 PROCRASTINATE_DATABASE_ALIAS = DEFAULT_DB_ALIAS
-PROCRASTINATE_IMPORT_PATHS = ["jobs.recovery", "inventory.tasks", "content.tasks", "content.recovery"]
+PROCRASTINATE_IMPORT_PATHS = [
+    "jobs.recovery", "inventory.tasks", "content.tasks", "content.recovery", "notifications.tasks",
+]
+TELEGRAM_REAL_ENABLED = os.environ.get("VAMPAMAX_TELEGRAM_REAL_ENABLED") == "1"
+TELEGRAM_SENDER = os.environ.get("VAMPAMAX_TELEGRAM_SENDER") == "1"
+TELEGRAM_TOKEN_FILE = os.environ.get("TELEGRAM_TOKEN_FILE") if TELEGRAM_SENDER else None
+TELEGRAM_PRIVATE_ORIGIN = os.environ.get("VAMPAMAX_TELEGRAM_PRIVATE_ORIGIN", "")
+TELEGRAM_ALLOWED_HOST = os.environ.get("VAMPAMAX_TELEGRAM_ALLOWED_HOST", "")
 INVENTORY_REAL_ENABLED = os.environ.get("VAMPAMAX_INVENTORY_REAL_ENABLED") == "1"
 INVENTORY_APPROVED_SCOPE = os.environ.get("VAMPAMAX_INVENTORY_APPROVED_SCOPE", "")
 # Tests can inject a callable that takes a PageRequest and returns a PageResult.

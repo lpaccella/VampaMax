@@ -11,4 +11,6 @@ urlpatterns = [
     path("accounts/logout/", require_POST(LogoutView.as_view()), name="logout"),
     path("companies/", include("companies.urls")),
     path("companies/", include("analysis.urls")),
+    path("companies/", include("inbox.urls")),
+    path("notifications/", include("notifications.urls")),
 ]

@@ -19,6 +19,8 @@ from django.utils import timezone
 from django.views.decorators.debug import sensitive_variables
 import httpx
 
+from notifications.events import record_assessment
+
 from . import budget, evidence, provider
 from .batches import BatchConditions, _batch_and_source, _json_value, _snapshot
 from .dispatch import _accepted, hold_delivery, require_shared_database
@@ -308,7 +310,7 @@ def _finish(attempt_id, context, metadata, coverage, reservation, result=None, *
                 model, PROMPT_VERSION, ASSESSMENT_SCHEMA_VERSION,
             ):
                 raise ValueError("Provider identifiers do not match approved terms.")
-            Assessment.objects.create(
+            assessment = Assessment.objects.create(
                 resource_id=context.permit.resource_id, observation_id=context.permit.observation_id,
                 provenance_id=context.permit.provenance_id, evidence_version=context.evidence_version,
                 content_attempt_id=metadata.get("content_attempt_id"), content_sha256=metadata.get("content_sha256") or "",
@@ -316,6 +318,7 @@ def _finish(attempt_id, context, metadata, coverage, reservation, result=None, *
                 schema_version=ASSESSMENT_SCHEMA_VERSION, input_policy_version=evidence.EVIDENCE_POLICY_VERSION,
                 result=result.assessment, coverage=coverage,
             )
+            record_assessment(assessment=assessment, attempt=attempt)
             IncrementalVersion.objects.filter(
                 resource_id=context.permit.resource_id, observation_id=context.permit.observation_id,
             ).update(pending_reason="")

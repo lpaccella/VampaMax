@@ -57,6 +57,11 @@ services:
       VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS: ${VAMPAMAX_JOB_RECOVERY_INTERVAL_SECONDS:-60}
       VAMPAMAX_INVENTORY_REAL_ENABLED: ${VAMPAMAX_INVENTORY_REAL_ENABLED:-0}
       VAMPAMAX_INVENTORY_APPROVED_SCOPE: ${VAMPAMAX_INVENTORY_APPROVED_SCOPE:-}
+      VAMPAMAX_TELEGRAM_SENDER: "1"
+      VAMPAMAX_TELEGRAM_REAL_ENABLED: "${VAMPAMAX_TELEGRAM_REAL_ENABLED:-0}"
+      VAMPAMAX_TELEGRAM_PRIVATE_ORIGIN: "${VAMPAMAX_TELEGRAM_PRIVATE_ORIGIN:-}"
+      VAMPAMAX_TELEGRAM_ALLOWED_HOST: "${VAMPAMAX_TELEGRAM_ALLOWED_HOST:-}"
+      TELEGRAM_TOKEN_FILE: "${VAMPAMAX_TELEGRAM_TOKEN_FILE:+/run/secrets/telegram_token}"
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,size=536870912,mode=1777
     volumes:
@@ -66,6 +71,7 @@ services:
       - django_secret_key
       - credentials_master_key
       - postgres_password
+      - telegram_token
 
   processor:
     profiles: ["processor"]
@@ -113,6 +119,10 @@ secrets:
     file: "${VAMPAMAX_SECRETS_DIR:?Set VAMPAMAX_SECRETS_DIR}/credentials_master_key"
   postgres_password:
     file: "${VAMPAMAX_SECRETS_DIR:?Set VAMPAMAX_SECRETS_DIR}/postgres_password"
+  # Only the worker gets this mount. Without an external file the path setting
+  # is empty and the mount contains no credential. Never mount the secrets directory.
+  telegram_token:
+    file: "${VAMPAMAX_TELEGRAM_TOKEN_FILE:-/dev/null}"
 
 volumes:
   postgres_data:

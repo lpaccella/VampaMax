@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Notification preferences | VampaMax{% endblock %}
+{% block content %}
+<p class="prompt"><b aria-hidden="true">&gt;_</b> workspace / notifications</p>
+<h1>Notification preferences</h1>
+<p><a href="{% url 'notifications:history' %}">Delivery history</a></p>
+<p>One schedule covers all companies. Budget notices use the same private chat.</p>
+{% if errors %}
+    <div role="alert">
+        <strong>Preferences not saved.</strong> The form shows the previous settings.
+        <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    </div>
+{% endif %}
+<div class="modules">
+    <div>
+        <strong>Preferences</strong>
+        <p><span class="state{% if active %} active{% endif %}">{% if active %}Active{% elif complete %}Disabled{% else %}Incomplete{% endif %}</span></p>
+    </div>
+    <div>
+        <strong>Telegram recipient</strong>
+        <p>{{ recipient }}</p>
+    </div>
+    <div>
+        <strong>Telegram transport</strong>
+        <p>{{ transport_status }}</p>
+        <p>The web console cannot verify the worker’s delivery status.</p>
+    </div>
+</div>
+<form method="post" action="{% url 'notifications:settings' %}">
+    {% csrf_token %}
+    <label>{{ form.enabled }} {{ form.enabled.label }}</label>
+    {% if not complete %}
+        <p>To activate preferences, select every policy and confirm the owner’s private chat outside this form.</p>
+    {% endif %}
+    <div class="section-head">
+        <h2>Daily summary</h2>
+        {% include "ui/help.html" with topic="Summary schedule" guidance="Choose a local time for days with new results. If the clock skips that time, the summary moves to the next valid time. If the time occurs twice, the first occurrence counts." only %}
+    </div>
+    <div class="launch-grid">
+        <p>{{ form.summary_time.label_tag }} {{ form.summary_time }}</p>
+        <p>{{ form.time_zone.label_tag }} {{ form.time_zone }}</p>
+    </div>
+    <h2>Notification policies</h2>
+    <p>Leave a policy blank only when saving a disabled draft.</p>
+    <p>{{ form.alert_policy.label_tag }} {{ form.alert_policy }}</p>
+    <p>{{ form.initial_batch_policy.label_tag }} {{ form.initial_batch_policy }}</p>
+    <p>{{ form.permission_policy.label_tag }} {{ form.permission_policy }}</p>
+    <p>{{ form.error_policy.label_tag }} {{ form.error_policy }}</p>
+    <p>{{ form.budget_policy.label_tag }} {{ form.budget_policy }}</p>
+    <p>Saving does not authorize Telegram delivery or send a test message.</p>
+    <button type="submit">Save preferences</button>
+</form>
+{% endblock %}

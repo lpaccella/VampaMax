@@ -10,6 +10,7 @@ from analysis.models import (
     BudgetExhaustionEvent, PendingReservation,
     BudgetPeriod, CostConcept, LedgerAttempt, LedgerMovement, MonthlyBudget, MovementKind,
 )
+from notifications.events import record_budget_exhaustion
 
 
 class ReservationStatus(StrEnum):
@@ -111,7 +112,7 @@ def reserve(*, period_id, company_id, work_id, attempt_number, amounts_usd):
         if available is not None and required > available:
             if existing is not None and existing.event.period_id != period.pk:
                 _resolve_wait(work_id, attempt_number)
-            event, _ = BudgetExhaustionEvent.objects.get_or_create(
+            event, created = BudgetExhaustionEvent.objects.get_or_create(
                 period=period, resolved_at__isnull=True,
             )
             PendingReservation.objects.update_or_create(
@@ -120,6 +121,8 @@ def reserve(*, period_id, company_id, work_id, attempt_number, amounts_usd):
                           "amounts_usd": {key: str(value) for key, value in maxima.items()},
                           "resolved_at": None},
             )
+            if created:
+                record_budget_exhaustion(exhaustion=event)
             return ReservationResult(ReservationStatus.PENDING, None, available)
 
         _resolve_wait(work_id, attempt_number)

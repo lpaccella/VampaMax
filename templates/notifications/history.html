@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block title %}Delivery history | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb"><b aria-hidden="true">&gt;_</b> <a href="{% url 'notifications:settings' %}">Notification preferences</a></div>
+<h1>Delivery history</h1>
+<p>All companies · Newest events first. Both dates include the full UTC day.</p>
+{% url 'notifications:history' as history_url %}
+<form method="get" action="{{ history_url }}">
+    {% if filter_error %}
+        <p role="alert">Check the event type, status, date range and page number. No results are shown.</p>
+    {% endif %}
+    <div class="launch-grid">
+        {% for field in filters %}
+            <p>{{ field.label_tag }} {{ field }}</p>
+        {% endfor %}
+    </div>
+    <button type="submit">Apply filters</button>
+    <a href="{{ history_url }}">Clear filters</a>
+</form>
+{% if error %}<p role="alert"><strong>Review not saved.</strong> {{ error }}</p>{% endif %}
+{% if page != None %}
+    <h2>Events <small>{{ page.paginator.count }}</small></h2>
+    {% for event in page %}
+        <article id="event-{{ event.pk }}" aria-labelledby="title-{{ event.pk }}">
+            <h3 id="title-{{ event.pk }}">N-{{ event.pk }} · {{ event.get_kind_display }}
+                <span class="state{% if event.status == 'sent' %} active{% endif %}">{{ event.get_status_display }}</span>
+            </h3>
+            <p>Created {{ event.created_at|utc|date:"Y-m-d H:i:s T" }} · Private chat ••••
+                {% if event.item_id %}
+                    · <a href="{% url 'inbox:assessment_detail' event.item.company_id event.item.resource_id event.item.assessment_id %}">Assessment #{{ event.item.assessment_id }}</a>
+                {% elif event.local_date %}
+                    · Summary day {{ event.local_date|date:"Y-m-d" }}
+                {% elif event.exhaustion_id %}
+                    · Budget episode #{{ event.exhaustion_id }}
+                {% endif %}
+            </p>
+            {% if event.status == 'uncertain' %}
+                <p>Telegram may have received this notification. No receipt is available. VampaMax will not resend it.</p>
+            {% endif %}
+            {% for attempt in event.history %}
+                <h4>Attempt {{ attempt.number }} · {{ attempt.get_result_display }}</h4>
+                <dl>
+                    <dt>Started</dt><dd>{{ attempt.started_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    {% if attempt.possible_send_at %}
+                        <dt>Possible submission</dt><dd>{{ attempt.possible_send_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    {% endif %}
+                    {% if attempt.finished_at %}
+                        <dt>Finished</dt><dd>{{ attempt.finished_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    {% endif %}
+                    {% if attempt.error_code %}
+                        <dt>Error</dt><dd>{{ attempt.get_error_code_display }}</dd>
+                    {% endif %}
+                    {% if attempt.next_retry_at %}
+                        <dt>Retry scheduled for</dt><dd>{{ attempt.next_retry_at|utc|date:"Y-m-d H:i:s T" }}</dd>
+                    {% endif %}
+                    <dt>Telegram receipt</dt>
+                    <dd>{% if attempt.message_id %}Message ID {{ attempt.message_id }}{% else %}None{% endif %}</dd>
+                </dl>
+                {% if attempt.resolution %}
+                    {% with review=attempt.resolution %}
+                        <h4>Review closed without resending</h4>
+                        <p>{{ review.reviewer.get_username }} · {{ review.reviewed_at|utc|date:"Y-m-d H:i:s T" }}</p>
+                        <dl>
+                            <dt>Reason</dt><dd>{{ review.reason|linebreaksbr }}</dd>
+                            <dt>Verification</dt><dd>{{ review.verification|linebreaksbr }}</dd>
+                        </dl>
+                        <p>Closing the review does not confirm delivery.</p>
+                    {% endwith %}
+                {% endif %}
+            {% empty %}
+                <p>No delivery attempts yet.</p>
+            {% endfor %}
+            {% if event.review_form %}
+                <strong>Review pending</strong>
+                <details class="context-help">
+                    <summary>Review N-{{ event.pk }}</summary>
+                    <p>You can leave this pending. Closing the review records your checks without confirming delivery.</p>
+                    <p>Omit credentials, links and message contents.</p>
+                    <form method="post" action="{% url 'notifications:resolve' event.pk %}{{ query }}">
+                        {% csrf_token %}
+                        {{ event.review_form.attempt_id }}
+                        <div class="launch-grid">
+                            <p>{{ event.review_form.reason.label_tag }} {{ event.review_form.reason }}</p>
+                            <p>{{ event.review_form.verification.label_tag }} {{ event.review_form.verification }}</p>
+                        </div>
+                        <button type="submit">Close review without resending</button>
+                    </form>
+                </details>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p class="empty">{% if request.GET %}No events match these filters.{% else %}No notification events recorded yet.{% endif %}</p>
+    {% endfor %}
+    {% if page %}
+        <nav class="section-head" aria-label="Delivery history pages">
+            {% if previous_query %}<a rel="prev" href="{{ history_url }}{{ previous_query }}">Previous</a>{% endif %}
+            <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+            {% if next_query %}<a rel="next" href="{{ history_url }}{{ next_query }}">Next</a>{% endif %}
+        </nav>
+    {% endif %}
+{% endif %}
+{% endblock %}

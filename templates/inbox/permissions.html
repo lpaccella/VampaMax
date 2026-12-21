@@ -1,0 +1,40 @@
+{% load tz %}
+<section aria-labelledby="pending-requests">
+    <div class="section-head">
+        <h2 id="pending-requests">Pending requests <small>{{ permissions.pending|length }}</small></h2>
+        <a href="{{ inbox_url }}?pending_permission=yes">All references with pending requests</a>
+    </div>
+    {% if permissions.pending %}
+        <p>Requests for the references on this page. Open a request to review the permission or choose pages.</p>
+        <ul>
+            {% for item in permissions.pending %}
+                <li id="request-{{ item.pk }}">
+                    <strong>{{ item.path }}</strong> · Request #{{ item.pk }}
+                    <small>Requested {{ item.requested_at|utc|date:"Y-m-d H:i:s T" }}</small>
+                    <br>{% if item.wait %}{{ item.wait }} · {% endif %}
+                    <a href="{% url 'companies:permission' company.pk item.pk %}?origin=1">Download permission and history</a>
+                    {% for decision in item.pages %}
+                        <br>Awaiting page decision ·
+                        <a href="{% url 'companies:pages' company.pk item.pk decision.pk %}">Review {{ decision.page_count }} pages</a>
+                    {% endfor %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No pending requests on this page.</p>
+    {% endif %}
+    {% if permissions.history %}
+        <details class="context-help">
+            <summary>Rejections and revocations on this page</summary>
+            <ul>
+                {% for item in permissions.history %}
+                    <li>
+                        <a href="{% url 'companies:permission' company.pk item.pk %}?origin=1">{{ item.path }} · Request #{{ item.pk }}</a>
+                        {% if item.status == "rejected" %} · Request rejected{% endif %}
+                        {% if item.revoked_at %} · Standing permission revoked {{ item.revoked_at|utc|date:"Y-m-d H:i:s T" }}{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </details>
+    {% endif %}
+</section>

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block title %}Assessment #{{ assessment.pk }} | {{ company.name }} | VampaMax{% endblock %}
+{% block content %}
+<div class="crumb">
+    <b aria-hidden="true">&gt;_</b>
+    <a href="{% url 'companies:detail' company.pk %}">{{ company.name }}</a>
+    <a href="{% url 'inbox:list' company.pk %}">Inbox</a>
+    <a href="{% url 'companies:inventory_detail' company.pk resource.pk %}">Inventory history</a>
+</div>
+<p class="prompt">Assessment #{{ assessment.pk }} · {{ resource.company_source.get_source_display }}</p>
+<h1>{{ resource.path }}</h1>
+{% if errors %}
+    <div role="alert">
+        <strong>Decision not saved.</strong>
+        {% for error in errors %}{{ error }} {% endfor %}
+        {% if conflict %}<a href="{{ detail_url }}">Reload this assessment</a>{% else %}<a href="#review">Check the form</a>{% endif %}
+    </div>
+{% endif %}
+{% if resource.current_assessment_id != assessment.pk %}
+    <p><strong>Historical assessment.</strong> Your decision applies only to the assessment shown here.
+        {% if resource.current_assessment_id %}
+            <a href="{% url 'inbox:assessment_detail' company.pk resource.pk resource.current_assessment_id %}">Open current assessment</a>
+        {% else %}
+            The current version has no assessment.
+        {% endif %}
+    </p>
+{% endif %}
+<div class="section-head">
+    <span class="state">{% if latest %}{{ latest.get_state_display }}{% else %}Pending review{% endif %}</span>
+    {% if not conflict %}<a href="#review">Record a decision</a>{% endif %}
+    <a href="#history">Review history ({{ history|length }})</a>
+</div>
+<section aria-labelledby="preliminary">
+    <h2 id="preliminary">Preliminary assessment</h2>
+    <p><strong>{{ assessment.result.priority|capfirst }} priority</strong> · {{ assessment.result.confidence|capfirst }} confidence</p>
+    <p>{{ assessment.result.description }}</p>
+    <div class="launch-grid">
+        <div>
+            <h3>Company association</h3>
+            <ul>{% for item in assessment.result.relationship_evidence %}<li>{{ item }}</li>{% empty %}<li>No association recorded.</li>{% endfor %}</ul>
+            <h3>Risk indicators</h3>
+            <ul>{% for item in assessment.result.risk_evidence %}<li>{{ item }}</li>{% empty %}<li>No indicators recorded.</li>{% endfor %}</ul>
+        </div>
+        <div>
+            <h3>Uncertainties</h3>
+            <ul>{% for item in assessment.result.uncertainties %}<li>{{ item }}</li>{% empty %}<li>None recorded.</li>{% endfor %}</ul>
+            <h3>Suggested checks</h3>
+            <ul>{% for item in assessment.result.proposed_review %}<li>{{ item }}</li>{% empty %}<li>None recorded.</li>{% endfor %}</ul>
+        </div>
+    </div>
+    <dl>
+        <dt>Evidence version</dt><dd>{{ assessment.evidence_version }}</dd>
+        <dt>Observed</dt><dd>{{ assessment.observation.observed_at|utc|date:"Y-m-d H:i:s T" }} · Provenance #{{ assessment.provenance_id }}</dd>
+        <dt>Assessed</dt><dd>{{ assessment.assessed_at|utc|date:"Y-m-d H:i:s T" }} · {{ assessment.model }}</dd>
+        <dt>Coverage</dt><dd>{% if assessment.coverage.basis == "content" %}Content · {{ assessment.coverage.pages_read }} pages read{% else %}Indexed metadata only{% endif %}
+            {% for limitation in assessment.coverage.limitations %}<br>{{ limitation }}{% endfor %}
+        </dd>
+    </dl>
+</section>
+{% if not conflict %}
+    <h2 id="review">Record a decision</h2>
+    {% include "ui/help.html" with topic="Human review" guidance="A new decision preserves earlier reviews. A historical reference or a missing search result alone cannot establish current exposure, removal or resolution." only %}
+    <form method="post" action="{{ detail_url }}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save decision</button>
+    </form>
+{% endif %}
+{% include "inbox/history.html" with history=history only %}
+{% endblock %}

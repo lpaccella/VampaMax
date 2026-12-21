@@ -1,0 +1,11 @@
+{% load tz %}
+<h2 id="history">Review history <small>{{ history|length }}</small></h2>
+{% for review in history %}
+    <article>
+        <h3>{{ review.get_state_display }}{% if forloop.first %} <span class="state active">Latest decision</span>{% endif %}</h3>
+        <p>{{ review.reviewer.get_username }} · <time datetime="{{ review.reviewed_at|utc|date:'c' }}">{{ review.reviewed_at|utc|date:"Y-m-d H:i:s T" }}</time></p>
+        <p>{{ review.reason|linebreaksbr }}</p>
+    </article>
+{% empty %}
+    <p class="empty">No decisions recorded for this assessment.</p>
+{% endfor %}

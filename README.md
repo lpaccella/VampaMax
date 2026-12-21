@@ -2,13 +2,13 @@
 
 VampaMax is a self-hosted Django application for reviewing possible information exposures by company. It collects references from public indexes and records where each reference was found. A single owner manages companies, domains, monitoring schedules, sources, queries and credentials through a private web interface.
 
-The [product guidelines and development plan](LINEAMIENTOS_Y_PLAN.md) describe the intended workflow, including future analysis and notifications.
+The [product guidelines and development plan](LINEAMIENTOS_Y_PLAN.md) describe the intended workflow, including the implemented review inbox and notification workflow.
 
 ## Requirements
 
 Run the commands below from the project root. You need Docker Compose with the Linux container engine running, Bash and Python 3.
 
-The [Dockerfile](Dockerfile) and [Compose configuration](compose.yaml) pin image tags and digests. The application uses Python 3.14.10, uv 0.13.10 and PostgreSQL 18.7. The [dependency lock](uv.lock) pins Django 5.2.19 LTS, Psycopg 3.3.9, Procrastinate 3.12.0, Gunicorn 27.0.1 and cryptography 50.0.2.
+The [Dockerfile](Dockerfile) and [Compose configuration](compose.yaml) pin image tags and digests. The application uses Python 3.14.10, uv 0.13.10 and PostgreSQL 18.7. The [dependency lock](uv.lock) pins Django 5.2.19 LTS, Psycopg 3.3.9, Procrastinate 3.12.0, Gunicorn 27.0.1, HTTPX 0.29.0 and cryptography 50.0.2.
 
 ## Install and sign in
 
@@ -115,9 +115,28 @@ From a company, open **Initial analysis batches** to review a prepared batch, re
 
 The browser check additionally requires a local Chrome executable and Node.js with built-in `fetch` and `WebSocket`. On macOS it uses the standard Chrome application path; set `VAMPAMAX_CHROME` for another installation. It creates a fresh browser profile, clicks the private batch and budget forms, checks PostgreSQL, and removes its application resources and profile. Fictional screenshots remain in the evidence directory printed by the script. `check_stage5.sh analysis` runs content and analysis tests together with the real isolated processors, including checks omitted from the standard regression environment.
 
-On December 20, 2026, the batch-view expectation was repaired and inventory tests gained cleanup of their derived queue rows. Regression passed 44 stage 1 tests and 619 Django tests, with five processor-dependent skips. A separate processor-enabled run passed 345 content/analysis tests without skips and 23 processor tests. The authenticated Chrome walkthrough confirmed balance 4 after consumption of 6, then balance 0 after increasing the limit to 13 and completing the waiting work. [Browser and PostgreSQL evidence](docs/etapa-6/aceptacion.md#verificacion-adicional-del-20-de-diciembre-de-2026)
+On December 20, 2026, the batch-view expectation was repaired and inventory tests gained cleanup of their derived queue rows. Regression passed 44 stage 1 tests and 619 Django tests, with five processor-dependent skips. A separate processor-enabled run passed 345 content/analysis tests without skips and 23 processor tests. The authenticated Chrome walkthrough confirmed balance 4 after consumption of 6, then balance 0 after increasing the limit to 13 and completing the waiting work. [Browser and PostgreSQL evidence](docs/etapa-6/aceptacion.md#verificación-adicional-del-20-de-diciembre-de-2026)
 
-**Stage 6 closed with owner-approved exception E6-01 on December 20, 2026.** The [closure decision](docs/etapa-6/cierre.md) defers real model comparison, real transport and persistent execution limits, selection thresholds and the production model decision until before enabling live AI or starting the Stage 9 pilot, whichever comes first. Account retention evidence and specific data/spending authorization remain required. `compare_assessments` currently supports offline fictional comparisons only; `--run-approved ID --manifest PATH` does not enable real execution. Stage 7 may proceed with fictional data; its review inbox, human review interface and Telegram verification remain separate work.
+**Stage 6 closed with owner-approved exception E6-01 on December 20, 2026.** The [closure decision](docs/etapa-6/cierre.md) defers real model comparison, real transport and persistent execution limits, selection thresholds and the production model decision until before enabling live AI or starting the Stage 9 pilot, whichever comes first. Account retention evidence and specific data/spending authorization remain required. `compare_assessments` currently supports offline fictional comparisons only; `--run-approved ID --manifest PATH` does not enable real execution. Stage 7 verification uses fictional findings and has a separate, limited Telegram delivery authorization.
+
+## Verify inbox and notifications
+
+From a company, open **Inbox** to filter findings, inspect current and historical assessments, view permission requests and record a reasoned human review of the exact assessment. Open **Notifications** to configure installation-wide preferences and inspect **Delivery history**. The adopted schedule is 18:00 Europe/Paris. New high or critical incremental findings generate immediate alerts, all new incremental findings enter the summary, the initial batch is summary-only, and quiet days produce no summary. Budget exhaustion generates one notice per episode. Permission requests and operational errors remain in private views.
+
+```sh
+bash tools/check_stage6.sh inbox notifications analysis.test_acceptance
+bash tools/check_stage2.sh
+bash tools/check_stage5.sh
+bash tools/check_notifications_restart.sh
+bash tools/check_inbox_browser.sh
+python3 -B tools/check_telegram_delivery.py --dry-run
+```
+
+The restart check uses a real disposable PostgreSQL cluster and worker with simulated Telegram transport. The Chrome check uses a fresh profile and a temporary loopback web service. The Telegram dry run requires compatible local images, as described in the [delivery test record](docs/etapa-7/telegram.md#reproducción-sin-red).
+
+Telegram transport is disabled by default. Keep the token in an external protected file mounted only by the sender worker. Configure a confirmed owner private chat, matching authorized HTTPS origin and host, and complete preferences before any authorized enablement. The normal web settings allow loopback hosts; a permanent private HTTPS deployment requires separately verified Django host, cookie and CSRF settings. For setup, disabling transport, diagnosing events and closing uncertain delivery without resending, follow the [operations guide](docs/etapa-7/operacion.md).
+
+**Stage 7 acceptance completed on December 21, 2026.** The current checkout passed the focused suite (292 tests), application regression (44 Stage 1 tests and 901 Django tests, five processor-dependent skips), and the isolated processor checks (83 content and 23 processor tests). The preceding restart and local Chrome checks passed. One authorized Telegram delivery of a fictional finding was accepted, and the owner confirmed the iPhone authentication and review flow with independent PostgreSQL verification. The physical history reload after saving was unverified. The temporary route was withdrawn and the single-use delivery authorization consumed. Permanent deployment, retention/deletion policy, A22 restore acceptance in Stage 9, and E6-01 remain pending. [Acceptance](docs/etapa-7/aceptacion.md) · [Closure](docs/etapa-7/cierre.md)
 
 ## License and credentials
 
