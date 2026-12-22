@@ -1,0 +1,134 @@
+{
+  "source_id": "postman",
+  "reviewed_on": "2026-12-22",
+  "status": "pending",
+  "reason": "Revisión documental del 2026-12-22 UTC. La etapa 1 aplazó la aceptación de Postman. No constan lecturas de la cuenta prevista, resultados simulados, coincidencias reales ni consumo medido. Para 8.45 faltan confirmar cuenta, equipo, región y plan, aprobar las dos muestras y sus permisos, concretar la operación, modalidad y consultas, fijar un máximo de llamadas incluidos fallos y reintentos, duración en segundos y coste máximo con moneda, y aceptar el coste aplicable. Si solo se acredita el espacio propio, el propietario deberá resolver la limitación de cobertura externa. No consta una excepción de etapa 8.",
+  "account_alias": "Cuenta Postman del propietario",
+  "plan": "El alias de etapa 0 identifica la cuenta prevista, aún sin verificar. La tabla general incluye espacios públicos en Free, Solo, Team y Enterprise. La región del servicio importa. La referencia general distingue api.postman.com de api.eu.postman.com y advierte que algunas operaciones dependen del plan y la región. Enterprise con residencia de datos en la UE excluye Postman API Network. Falta confirmar la disponibilidad de la búsqueda pública en la región contratada. No trasladar resultados, permisos ni consultas entre regiones.",
+  "capabilities": [
+    "Búsqueda de catálogo. POST /search con elementType=collections busca fichas sin abrir las colecciones. El término q no distingue mayúsculas de minúsculas. La guía general exige autenticación y la referencia de búsqueda describe también acceso sin clave limitado a recursos públicos. La hipótesis usa el contexto autenticado del equipo previsto. El acceso anónimo queda sin verificar y no acredita la cobertura de esa cuenta.",
+    "Alcance. ownership=organization selecciona recursos del equipo de la cuenta y es el valor predeterminado. ownership=external selecciona recursos ajenos al equipo. Para cada muestra se propone un filtro filters.$and con dos condiciones separadas, visibility.$eq=public y workspaceId.$eq limitado al espacio autorizado. La primera acota la visibilidad del espacio y la segunda su identidad. GET /collections incluye colecciones propias y suscritas. Ese listado no prueba el descubrimiento de una ficha ajena por búsqueda.",
+    "Referencia sin abrir la colección. Para cada coincidencia, data[].id y name identifican el recurso y workspace.id y workspace.name sitúan su espacio. links.web y links.self pueden aportar enlaces a la ficha web y al recurso de API. Solo se cotejan como referencias, sin seguirlos. El esquema también contempla description, summary, tags e isGitConnected. Todos estos campos son opcionales. No se presupone una fecha de actualización ni una versión de la colección.",
+    "Procedencia. createdBy identifica al creador, team al equipo asociado y organization a la organización publicadora. Esta puede incluir id, name e isVerified. En publicaciones individuales team y organization pueden ser nulos. Distinguir publicador, empresa relacionada y permiso. La verificación de una organización o una coincidencia de nombre por sí solas no prueban esa relación."
+  ],
+  "conditions": "Los puntos 2 y 3 de la política de uso aceptable de Postman abarcan la API y la red pública. Para extraer contenido con destino a una aplicación se requiere autorización escrita de Postman o del titular del espacio, o de ambos según corresponda. Se prohíben las solicitudes excesivas. Documentar el permiso aplicable a cada espacio, incluido el del tercero, y la aprobación del propietario de VampaMax antes de cualquier ensayo. Limitar la evidencia a identificadores y metadatos de procedencia depurados. Sin abrir, descargar ni ejecutar colecciones y sin conservar respuestas completas. No se autoriza seguimiento recurrente, IA real, Telegram ni gasto. E6-01 sigue vigente.",
+  "pagination": "POST /search admite limit de 1 a 25, con 10 por defecto. meta.total es el total comunicado si está presente. Para cada espacio, solo si se autoriza y aparece meta.nextCursor, comprobar hasta la segunda página pasando ese valor como cursor y manteniendo región, cuenta, consulta, filtros y límite. Registrar las cantidades y si queda continuación. Un cursor pendiente, recorte o interrupción tras obtener resultados deja la lectura parcial. Sin cursor termina la continuación ofrecida, salvo indicios de resultados pendientes. Distinguir una lista válida vacía, una página con otras fichas, una restricción y un fallo. La ausencia de data o un HTTP 200 por sí solos no prueban que la muestra esté ausente. Ninguna página se ha observado.",
+  "quotas": "Postman publica un límite general de 300 peticiones por minuto por usuario. El cupo mensual de llamadas a la Postman API es de 10 000 en Free, 100 000 en Solo, 1 000 000 en Team y 10 000 000 en Enterprise. Falta verificar su aplicación a POST /search, qué usuarios comparten cuota, el saldo y la fecha de reinicio de la cuenta. Si se autoriza, cotejar RateLimit-Remaining, RateLimit-Reset en UTC y RateLimit-Remaining-Month o sus variantes X-RateLimit. Ante un 429, distinguir rateLimited y su espera Retry-After de serviceLimitExhausted por agotamiento del servicio. Contar cada página e intento de ambos espacios contra el máximo aprobado.",
+  "pricing": {
+    "rate": "Precios públicos del 2026-12-22 UTC. Free a 0 USD, Solo a 9 USD y Team a 19 USD. Enterprise requiere cotización. Las fuentes revisadas no fijan una tarifa específica por búsqueda. Queda por confirmar si el cupo cubre la operación y aceptar el coste del ensayo, incluso si es cero.",
+    "currency": "USD",
+    "taxes": "Las tarifas excluyen los impuestos aplicables según la sección 7.10 de los términos. Faltan la jurisdicción, las posibles exenciones y el importe final para la cuenta.",
+    "unit": "Suscripción mensual individual en Free y Solo, por usuario y mes en Team. Los importes de Solo y Team corresponden a facturación anual. Las llamadas mensuales miden cuota. Falta confirmar la unidad de cobro de Enterprise y cualquier cargo adicional según el pedido."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La fila postman enlaza la ficha de etapa 1. Las tarifas y cuotas eran documentales. No se observó ninguna de las dos colecciones ni la segunda página."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#postman-etapa-8",
+      "summary": "El propietario aplazó la validación de la cuenta, la región y la cobertura pública de terceros. La decisión no habilita lecturas."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "../etapa-0/pruebas-fuentes.md",
+      "summary": "Se requieren dos espacios públicos independientes con colecciones ficticias y permisos por confirmar. Sin gasto aprobado."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "decisiones.md",
+      "summary": "La resolución 8.45 requiere acceso y coincidencias reales en el alcance previsto con coste aceptado o una excepción específica de etapa 8."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/api-docs/api-reference/search/postman-resources",
+      "summary": "Búsqueda de recursos, acceso público descrito sin clave, ámbito de propiedad, consulta, límite por página y continuación."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/api-docs/api-reference/search/postman-resources.md",
+      "summary": "El esquema detalla los filtros de colección, visibilidad y espacio, los campos opcionales de referencia y procedencia, los valores nulos de publicadores individuales y meta.nextCursor."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/api-docs/api-reference/",
+      "summary": "Requisito general de autenticación, dominio regional, disponibilidad por plan y región, tasa por usuario y motivos del error 429."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/api-docs/api-reference/collections/get-collections",
+      "summary": "Alcance del listado propio y suscrito. Un espacio inválido puede producir una lista vacía con HTTP 200 en este listado."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/docs/collaborating-in-postman/using-workspaces/public-workspaces",
+      "summary": "Visibilidad de los elementos de un espacio público en Postman API Network y condiciones para publicarlo."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/docs/administration/enterprise/about-eu-data-residency/#feature-availability",
+      "summary": "Exclusión de Postman API Network en Enterprise con residencia de datos en la UE."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/docs/reference/postman-api/postman-api-rate-limits/",
+      "summary": "Cabeceras de saldo por ventana y por mes, reinicio UTC y espera tras superar la tasa."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://learning.postman.com/docs/billing/resource-usage#postman-api-usage",
+      "summary": "Cupo mensual de la API según el plan y agotamiento del servicio hasta el reinicio o cambio de plan."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://www.postman.com/pricing/",
+      "summary": "Suscripciones, periodicidad, unidad de cobro, disponibilidad general de espacios públicos y llamadas mensuales incluidas."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://www.postman.com/legal/postman-acceptable-use-policy/",
+      "summary": "Los puntos 2 y 3 regulan la autorización escrita para la extracción destinada a aplicaciones y el volumen de consultas."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://www.postman.com/legal/terms/",
+      "summary": "Las secciones 7.1 y 7.10 contemplan el pago en USD según el pedido y los impuestos aplicables aparte."
+    }
+  ],
+  "coverage": {
+    "scope": "Hipótesis ficticia de dos fichas ya públicas en espacios independientes. Bruma Nácar publica «Guía Bruma Nácar» en su espacio propio. Taller Brisa publica «Integración con Bruma Nácar» en su espacio externo, sujeto a autorización escrita independiente. Sustituir los alias por identificadores depurados y aprobar previamente los enlaces, publicadores y consultas de cada muestra. Cotejar en cada resultado el ID de colección y el de su espacio, el publicador esperado y el enlace si se ofrece. Registrar región, modalidad, ámbito, consulta original y efectiva y fecha UTC. Si faltan datos para identificar una muestra o su publicador, dejarla pendiente y documentar el motivo. Encontrar la primera ficha no acredita la segunda. Para A01, la mención de Bruma Nácar no demuestra que controle la publicación de Taller Brisa.",
+    "expected": {
+      "coleccion-propia": "espacio-bruma-nacar/coleccion-guia",
+      "coleccion-tercero-autorizado": "espacio-taller-brisa/coleccion-integracion"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}

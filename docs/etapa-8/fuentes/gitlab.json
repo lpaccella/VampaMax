@@ -1,0 +1,159 @@
+{
+  "source_id": "gitlab",
+  "reviewed_on": "2026-12-22",
+  "status": "pending",
+  "reason": "Revisión documental del 2026-12-22 UTC. En etapa 1 se aplazó la aceptación de GitLab. No constan páginas observadas, coincidencias, consumo medido ni una excepción de etapa 8. Para 8.40 el propietario debe confirmar instancia, cuenta, plan y permisos, aprobar el proyecto y la ficha, precisar operaciones y consultas, fijar un máximo de llamadas incluidos fallos y reintentos, duración en segundos y coste máximo con moneda, y aceptar el coste aplicable. Sigue pendiente decidir si basta la cobertura de código dentro del proyecto.",
+  "account_alias": "Cuenta GitLab del propietario",
+  "plan": "El alias de etapa 0 designa la cuenta prevista. Falta identificar la instancia, su oferta y versión, el plan del grupo o de la instancia, el rol y la modalidad de lectura. Free, Premium y Ultimate admiten búsqueda básica. En GitLab.com las suscripciones de pago tienen búsqueda avanzada y exacta habilitadas por defecto. En Self-Managed, Premium o Ultimate requieren configuración administrativa e indexación para esos motores. Dedicated es una instancia exclusiva Ultimate con búsqueda avanzada gestionada por GitLab. La guía de búsqueda exacta solo enumera GitLab.com y Self-Managed.",
+  "capabilities": [
+    "Descubrimiento público en una instancia. GET /api/v4/projects con search y visibility=public coteja nombre, ruta o descripción. Sin autenticación devuelve un subconjunto de los atributos públicos. Abrir una URL conocida solo comprueba acceso directo. El buscador de proyectos no acredita contenido.",
+    "Visibilidad. Comprobar por separado la visibilidad pública del proyecto y la del repositorio. repository_access_level puede ser disabled, private o enabled. Excluir repositorios restringidos aunque la cuenta tenga acceso y comprobar que la referencia autorizada esté disponible en el motor elegido.",
+    "Código dentro del proyecto. GET /api/v4/projects/:id/search con scope=blobs exige autenticación. Admite ref de rama o etiqueta y usa la rama predeterminada si se omite. Puede devolver coincidencias de nombre y de contenido. La búsqueda básica de código se limita al proyecto. GitLab usa la básica en la web para otras ramas. Falta comprobar la modalidad REST efectiva de la cuenta.",
+    "Límites del índice. La búsqueda avanzada y la exacta (Zoekt) cubren la rama predeterminada y documentan archivos menores de 1 MB. Self-Managed permite configurar el tamaño indexado en avanzada. Zoekt exige además menos de 20 000 trigramas. Una referencia existente puede quedar fuera del índice.",
+    "Otros ámbitos. Search API condiciona blobs por grupo o instancia a Premium o Ultimate y a la búsqueda avanzada o exacta habilitada. GitLab.com excluye el código global en ambos motores. En una instancia propia importan los ámbitos habilitados y el índice. La muestra propuesta se limita al proyecto, sin extender el permiso a su grupo, al resto de la instancia ni a otras instancias."
+  ],
+  "conditions": "Antes de automatizar, verificar los términos aplicables a la instancia, los derechos sobre la muestra y el permiso de lectura. GitLab exige proteger las credenciales, respetar los límites y los derechos de terceros y restringe la extracción y exportación masiva o sistemática salvo permiso legal aplicable. La licencia del contenido condiciona su extracción del sitio web. La hipótesis se limita a referencias públicas ya indexadas. Conservar solo identificadores depurados y la procedencia de cada coincidencia. Sin descarga, réplica, seguimiento recurrente, IA real, Telegram ni gasto autorizado. E6-01 sigue vigente.",
+  "pagination": "REST por desplazamiento empieza en page=1 con per_page=20 por defecto y 100 como máximo. Projects admite hasta 50 000 proyectos por desplazamiento y también paginación por clave. Search API usa desplazamiento. Solo en avanzada, si page × per_page supera 10 000, se recibe una página vacía sin enlace siguiente por el límite. Revisar Link con rel=next y x-next-page cuando esté presente. Si se autoriza y hay continuación, comprobar como máximo la segunda página de la misma consulta, instancia, operación y ámbito. Registrar cuántos resultados se leyeron y si queda continuación. Una interrupción o continuación pendiente deja la lectura parcial. Distinguir recorte, error, respuesta vacía válida y resultados sin la muestra. El fin de lo ofrecido por el índice no acredita cobertura exhaustiva.",
+  "quotas": "GitLab.com publica 2 000 peticiones cada 10 minutos para el listado de proyectos y 400 cada 10 minutos por IP sin autenticar. Para la API de búsqueda avanzada, por proyecto o por grupo publica 100 por minuto por usuario y 100 por minuto por IP. También rige el límite más bajo aplicable. A diferencia de la revisión de etapa 1, GitLab ya marca como activos los límites generales de Free (5 000 por hora por usuario autenticado y ráfaga de 100 por minuto para API) y de tráfico anónimo REST (60 por hora por IP). No da por vigentes los nuevos límites de Premium, Ultimate ni de grupo superior. Self-Managed documenta 30 búsquedas por minuto por usuario autenticado por defecto. Dedicated fija límites por usuario según arquitectura, separados para API y web. Faltan cuota efectiva, saldo y consumo compartido. Ante un 429, registrar la restricción y respetar Retry-After. Cada página e intento cuenta para el máximo que se autorice.",
+  "pricing": {
+    "rate": "Precios públicos revisados el 2026-12-22 UTC. Free a 0 USD y Premium a 29 USD. Ultimate requiere cotización. Las fuentes revisadas no fijan una tarifa por búsqueda. La guía de cuotas anuncia Advanced Capacity disponible y las preguntas frecuentes de precios lo presentan como próximo. Confirmar disponibilidad, condiciones de exceso y cargos de la cuenta antes de aprobar el ensayo, incluso si su coste previsto es cero.",
+    "currency": "USD",
+    "taxes": "Pueden aplicarse impuestos locales y retenciones. Faltan jurisdicción, tratamiento fiscal e importe final de la cuenta.",
+    "unit": "Suscripción por usuario y mes, con facturación anual en Premium. GitLab describe la capacidad adicional por grupo de nivel superior y año, y el exceso por día según tramo. Las solicitudes miden cuota. Se desconocen la moneda contractual, la unidad y el importe de cualquier cargo aplicable a la prueba."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La fila gitlab enlaza la ficha de etapa 1. Registró cuotas y tarifas documentales, con acceso y cobertura pendientes y sin resultados simulados ni en vivo."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#gitlab-etapa-8",
+      "summary": "El propietario aplazó la validación de la instancia, los proyectos y el código. Esa decisión no autoriza lecturas."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "../etapa-0/pruebas-fuentes.md",
+      "summary": "Cuenta prevista, proyecto público autorizado y archivo inocuo por confirmar. Queda abierta la utilidad del ámbito de proyecto. Sin gasto aprobado."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "decisiones.md",
+      "summary": "Para resolver GitLab en 8.40 se exige evidencia de acceso y coincidencia con coste aceptado o una excepción específica y trazable."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/api/projects/#list-all-projects",
+      "summary": "Filtros search y visibility, atributos públicos, acceso al repositorio y alternativas de paginación del listado."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/user/project/settings/",
+      "summary": "El repositorio puede desactivarse desde la configuración de funciones y permisos del proyecto."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/api/search/",
+      "summary": "Autenticación, ámbitos de blobs, referencia de proyecto, coincidencias por nombre o contenido, campos devueltos y tope de avanzada."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/user/search/",
+      "summary": "Selección de motor, ramas distintas de la predeterminada y alcance de la búsqueda básica de código."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/user/search/advanced_search/",
+      "summary": "Planes, activación por oferta, límites de indexación y exclusión del código global en GitLab.com."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/user/search/exact_code_search/",
+      "summary": "Disponibilidad de Zoekt, ámbitos, rama, tamaño y límite de trigramas."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/administration/dedicated/",
+      "summary": "Oferta Ultimate de instancia exclusiva y búsqueda avanzada gestionada."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/api/rest/#pagination",
+      "summary": "Páginas, tamaños, enlaces de continuación y cabeceras opcionales de REST."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/user/gitlab_com/rate_limits/",
+      "summary": "Cuotas generales activas y previstas, límites por operación, respuesta 429 y anuncio de disponibilidad de Advanced Capacity."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/administration/instance_limits/#search-rate-limit",
+      "summary": "Valores predeterminados del límite de búsqueda en Self-Managed."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.gitlab.com/administration/dedicated/user_rate_limits/",
+      "summary": "Cuotas de usuarios autenticados en Dedicated según tamaño de arquitectura y canal."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://handbook.gitlab.com/handbook/legal/api-terms/",
+      "summary": "La sección 1.3 regula acceso, protección de credenciales, límites, derechos de terceros y recopilación masiva."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://handbook.gitlab.com/handbook/legal/policies/website-terms-of-use/",
+      "summary": "La sección 3.2 limita la extracción y reproducción del contenido del sitio según su licencia."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://about.gitlab.com/pricing/",
+      "summary": "Precios y periodicidad de los planes, impuestos y retenciones posibles. Las preguntas frecuentes describen el complemento anual y el exceso diario y dejan su disponibilidad pendiente."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://about.gitlab.com/de-de/blog/gitlab-18-10-agentic-ai-now-open-to-even-more-teams-on-gitlab/",
+      "summary": "GitLab expresa en USD el precio mensual de referencia por usuario de Premium."
+    }
+  ],
+  "coverage": {
+    "scope": "Hipótesis ficticia para una sola instancia y un proyecto público propio o autorizado. Sustituir los alias por identificadores depurados aprobados antes de cualquier ensayo. En el catálogo público de esa instancia, buscar fichas-nacar y cotejar ID, ruta con espacio de nombres y URL del proyecto. Dentro de ese mismo proyecto, buscar el marcador inocuo BrumaNacar824 en el contenido de la ficha de la rama predeterminada main. Cotejar project_id, path y ref y verificar que el marcador aparece en el contenido, no solo en el nombre. Registrar por separado instancia, consulta original y efectiva, ámbito, motor y referencia. Un HTTP 200 o el hallazgo del proyecto dejan la ficha pendiente si falta esa coincidencia. Un resultado de otra instancia con la misma ruta no cuenta.",
+    "expected": {
+      "proyecto-publico": "gitlab.example/bruma/fichas-nacar",
+      "ficha-en-proyecto": "gitlab.example/bruma/fichas-nacar/-/blob/main/docs/ficha.md"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}

@@ -1,0 +1,120 @@
+{
+  "source_id": "shodan",
+  "reviewed_on": "2026-12-22",
+  "status": "pending",
+  "reason": "Revisión documental del 2026-12-22 UTC. La etapa 1 aplazó la aceptación de Shodan. No constan lecturas, coincidencias, saldos ni costes observados. Falta acreditar que la cuenta permite obtener exclusivamente los metadatos de un registro histórico autorizado. Para 8.60 el propietario debe confirmar cuenta y plan, identificar y autorizar la muestra propia, aprobar la operación exacta, el máximo de llamadas incluidos fallos y reintentos, los créditos permitidos, el coste máximo con moneda e impuestos y la duración en segundos. Quedan pendientes la aceptación del coste y la cobertura real. No consta una excepción de etapa 8.",
+  "account_alias": "Cuenta Shodan del propietario",
+  "plan": "El alias procede de etapa 0. La API principal requiere una cuenta con clave y la guía de consulta individual por IP exige como mínimo Membership. Disponer de una cuenta gratuita no acredita ese acceso. Confirmar el plan vigente, los derechos sobre el histórico, la modalidad de lectura y la tarifa de la cuenta. Shodan contempla precios anteriores para suscriptores que mantienen al día los pagos.",
+  "capabilities": [
+    "Alcance documental. La consulta ordinaria presenta la observación más reciente de cada combinación de IP y puerto dentro de los últimos 30 días. El histórico individual abarca hasta 90 días y como máximo las 1 000 observaciones más recientes. Una captura anterior puede quedar fuera por antigüedad o por volumen.",
+    "Límite de la operación. La consulta por IP puede abarcar varios servicios y capturas. La vista resumida ofrece información general del activo y una lista de puertos, sin la observación fechada del servicio. La referencia revisada no documenta una selección que garantice recibir solo los metadatos del registro histórico identificado. Mientras no se acredite esa posibilidad, la lectura queda pendiente. No se admite recuperar el historial completo para filtrarlo después.",
+    "Fecha y procedencia. timestamp indica el instante UTC de captura del servicio por Shodan. last_update corresponde al activo en conjunto. Registrar por separado la fecha UTC de consulta local. La evidencia solo acredita lo que Shodan observó en la fecha del registro. El estado actual del activo queda fuera del alcance."
+  ],
+  "conditions": "Limitar la hipótesis a una referencia ya indexada de un activo de demostración propio, previamente identificada y autorizada. Conservar únicamente metadatos depurados con atribución a Shodan. La página comercial contempla integraciones con atribución, mientras que los términos restringen el acceso automatizado, la reproducción y la reventa. Confirmar que el acuerdo aplicable permite la modalidad prevista. El acceso académico o de investigación se limita por defecto al uso no comercial. Quedan excluidos la enumeración, el contacto con el activo, el escaneo, las sondas, los banners en bruto y la valoración de vulnerabilidades. Sin seguimiento recurrente, IA real, Telegram ni gasto autorizado. E6-01 sigue vigente.",
+  "pagination": "Shodan no documenta paginación para la consulta individual por IP. No corresponde una segunda página para esta muestra. El límite histórico de 1 000 observaciones puede recortar la ventana de 90 días. La paginación de búsquedas generales es otra modalidad y queda excluida. Distinguir una respuesta sin la referencia esperada, un registro incompleto, un recorte, una restricción de acceso y un fallo de lectura. Ninguno demuestra la inexistencia del registro o del servicio.",
+  "quotas": "Shodan publica una tasa de 1 petición por segundo para los planes de API. Los créditos de consulta se renuevan al inicio de cada mes. Membership incluye 100, Freelancer 10 000 y Small Business 200 000. Corporate y Enterprise anuncian créditos de consulta ilimitados, sujetos a la tasa y a los límites de la operación. La guía exime de créditos de consulta la lectura individual por IP. No se ha verificado el cargo de la modalidad histórica acotada. Los créditos de escaneo son independientes y quedan fuera del ensayo. Cada intento cuenta para el tope de llamadas aunque no consuma créditos. Faltan el límite efectivo, el saldo disponible y el consumo de la cuenta. Solo atribuir una variación a la muestra con saldos comparables, sin renovación ni otros usos y con autorización para cualquier lectura de saldo. Sin esa evidencia el consumo sigue siendo desconocido.",
+  "pricing": {
+    "rate": "Precios públicos del 2026-12-22 UTC. Membership 49 $, Freelancer 69 $, Small Business 359 $ y Corporate 1 099 $. Enterprise requiere cotización. La tabla usa el símbolo $ sin especificar el código de moneda. Confirmar moneda y precio contractual antes de fijar el presupuesto. La exención documental de créditos por consulta individual no acredita un coste total de cero ni autoriza gasto.",
+    "currency": null,
+    "taxes": "Los términos atribuyen al cliente los impuestos sobre ventas, uso y similares que correspondan. Faltan jurisdicción, desglose fiscal e importe final de la cuenta.",
+    "unit": "Membership se paga una sola vez. Freelancer, Small Business y Corporate se cobran por mes de plan. La unidad de Enterprise depende de la oferta. Los créditos miden uso. Para búsquedas generales, la ayuda y la referencia REST expresan la unidad en bloques de 100 resultados, mientras que el libro menciona 100 páginas. Esa discrepancia afecta a otra operación y no permite calcular un coste por registro histórico. No se ha identificado una tarifa monetaria por esa lectura aislada."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La fila shodan enlaza la ficha de etapa 1. Se estudió la lectura ordinaria por IP. No constan observaciones de la muestra, fecha de captura comprobada ni medición del consumo."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#shodan-etapa-8",
+      "summary": "El propietario aplazó la validación del registro indexado, el plan, la cuota y el gasto. Esa decisión no autoriza el ensayo."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "../etapa-0/pruebas-fuentes.md",
+      "summary": "Cuenta prevista, registro existente, permiso y créditos pendientes. Sin gasto autorizado."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "decisiones.md",
+      "summary": "La resolución 8.60 exige acceso y coincidencia real de la muestra con coste aceptado o una excepción específica y trazable de etapa 8."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developer.shodan.io/api/requirements",
+      "summary": "Requisito general de cuenta y clave para el uso de la API."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.shodan.io/developer-fundamentals/looking-up-ip-info",
+      "summary": "Membership como mínimo para la lectura individual en la API principal y distinción entre información general e histórica."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developer.shodan.io/api",
+      "summary": "Alcance por activo, límites del resumen y del histórico, información de cuenta y diferencia entre lectura individual y búsqueda paginada."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.shodan.io/mastery/data_timeline",
+      "summary": "Ventanas de 30 y 90 días y recorte a las 1 000 observaciones más recientes del histórico por IP."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://datapedia.shodan.io/",
+      "summary": "El esquema de Shodan define timestamp como fecha y hora UTC de captura del servicio."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://book.shodan.io/developer-apis/shodan-api/#usage-limits",
+      "summary": "Exención de créditos de consulta para la lectura individual por IP, saldos separados y renovación mensual. La unidad indicada para búsquedas difiere de la ayuda."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.shodan.io/the-basics/credit-types-explained",
+      "summary": "Diferencia entre clases de crédito, renovación y equivalencia de un crédito de consulta con 100 resultados de búsqueda sujetos a cargo."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://account.shodan.io/billing",
+      "summary": "Tabla pública de precios, periodicidad, cuotas, tasa, conservación de precios anteriores y requisitos de atribución para integraciones."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://static.shodan.io/legal/terms.html",
+      "summary": "Condiciones de acceso y automatización, atribución, reproducción, uso académico e impuestos aplicables."
+    }
+  ],
+  "coverage": {
+    "scope": "Hipótesis ficticia para una única observación de Shodan del activo propio demo-bruma, servicio de demostración catalogo, referencia registro-01 y captura del 2026-11-01T10:00:00Z. A fecha de revisión queda fuera de los 30 días ordinarios y dentro de los 90 días del histórico, sin garantía de disponibilidad. Sustituir los alias y la fecha ilustrativa por la referencia depurada previamente identificada y autorizada. Para acreditar la coincidencia deben concordar origen, activo, servicio, identificador y fecha de captura UTC. En la variante incompleta del mismo registro falta timestamp. Conservar la fecha de captura como desconocida, sin sustituirla por last_update ni por la consulta local. Dejar la cobertura pendiente y no contabilizar esa variante como coincidencia ni como segunda muestra. No se ha ensayado ninguna variante.",
+    "expected": {
+      "registro-historico-propio": "shodan/demo-bruma/catalogo/registro-01/2026-11-01T10:00:00Z"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}

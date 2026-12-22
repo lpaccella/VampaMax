@@ -1,0 +1,159 @@
+{
+  "source_id": "github",
+  "reviewed_on": "2026-12-21",
+  "status": "pending",
+  "reason": "Revisión documental del 2026-12-21 UTC. La etapa 1 aplazó la validación en vivo. No constan lecturas autorizadas de GitHub, coincidencias observadas ni una excepción de etapa 8. Para 8.35 faltan confirmar la cuenta y su cuota, aprobar las dos muestras y el permiso del tercero, precisar las operaciones y consultas, y fijar el máximo de llamadas incluidos fallos y reintentos, el coste aceptado con su moneda y la duración.",
+  "account_alias": "Cuenta GitHub del propietario",
+  "plan": "El propietario identificó una cuenta GitHub Free en el cierre de etapa 1. Se conserva el alias de etapa 0. Siguen sin comprobar el plan efectivo, el método de autenticación de lectura y el acceso de la cuenta a cada modalidad.",
+  "capabilities": [
+    "Repositorios públicos por REST. GET /search/repositories admite consultas públicas con o sin autenticación. Por defecto busca en nombre, descripción y temas. Se puede incluir el README. El resultado identifica el repositorio y su titular en GitHub. Encontrarlo deja pendiente comprobar el archivo.",
+    "Contenido público por REST. GET /search/code busca en el índice de archivos con la sintaxis anterior de GitHub. Solo considera la rama predeterminada y archivos menores de 384 KB. Excluye repositorios archivados o con 500.000 archivos o más. Exige actividad o aparición en resultados durante el último año. Las bifurcaciones tienen requisitos adicionales de popularidad, cambios e inclusión en la consulta.",
+    "GitHub Code Search en la web. Exige sesión incluso para código público y tiene sintaxis e índice propios. Solo busca en la rama predeterminada. Excluye binarios, código generado y archivos de más de 350 KiB, entre otros. Ofrece hasta 100 resultados en cinco páginas. Una coincidencia web solo acredita esa modalidad."
+  ],
+  "conditions": "Para código por REST se propone lectura autenticada. La descripción de Search code y el anuncio oficial exigen autenticación, aunque la sección de tokens del mismo endpoint menciona acceso anónimo para recursos públicos. Esa posibilidad queda sin confirmar. GitHub prohíbe compartir tokens para superar cuotas y usar los datos para enviar spam. Puede suspender el acceso por exceso de solicitudes y exige respetar la privacidad. El ensayo propuesto se limita a referencias públicas ya indexadas, sin descargar archivos, consultar repositorios privados ni activar seguimiento recurrente. E6-01 sigue vigente.",
+  "pagination": "En ambas búsquedas REST, 30 resultados por página de forma predeterminada y hasta 100 con per_page. GitHub limita cada búsqueda a 1.000 resultados y considera hasta 4.000 repositorios que cumplan los filtros. Link con rel=next indica continuación. Si se autoriza, comprobar solo hasta la segunda página de la misma consulta y registrar cualquier continuación pendiente. Una interrupción o incomplete_results=true deja cobertura parcial. Un tope que recorta el alcance debe constar como restricción. Sin continuación solo se agota lo ofrecido por el índice para esa consulta. Un resultado vacío válido, un fallo y una muestra ausente entre otros resultados son situaciones distintas. No se observó ninguna página.",
+  "quotas": "GitHub publica hasta 30 solicitudes por minuto para la búsqueda REST autenticada compartida salvo código (search), 10 por minuto para búsqueda sin autenticar de repositorios públicos y 10 por minuto para código autenticado (code_search, cuota independiente). También hay límites secundarios. En una lectura autorizada, cotejar el recurso, el saldo y el reinicio UTC de las cabeceras x-ratelimit-* y respetar Retry-After si aparece. La cuota efectiva y el saldo de la cuenta son desconocidos. Cada página e intento consume parte del tope de llamadas que se apruebe.",
+  "pricing": {
+    "rate": "GitHub publica Free a 0 USD para particulares y organizaciones. Las fuentes consultadas no indican una tarifa por petición de estas búsquedas. Los términos contemplan suscripciones para acceso de alto volumen. Falta confirmar si existe algún cargo aplicable y aceptar expresamente el coste del ensayo, incluso si es cero.",
+    "currency": "USD",
+    "taxes": "Los términos atribuyen al usuario los impuestos aplicables al servicio. Se desconocen el tratamiento fiscal y el importe para la cuenta prevista.",
+    "unit": "El precio publicado corresponde al plan Free. Las peticiones por minuto miden cuota. Se desconoce la unidad de cobro y la moneda de cualquier cargo adicional por el uso previsto."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La matriz de etapa 1 registró precios y cuotas documentales de GitHub con acceso y cobertura pendientes. La prueba de NOAA correspondió a GrayHatWarfare."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#github-etapa-8",
+      "summary": "El propietario identificó la cuenta Free y aprobó aplazar la validación de GitHub. El aplazamiento no autoriza el ensayo ni resuelve la aceptación."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "../etapa-0/pruebas-fuentes.md#decisiones-pendientes-por-fuente",
+      "summary": "La muestra propia y la de tercero requieren confirmar repositorios, archivos y permisos. Se conserva la separación entre publicador y empresa vinculada de A01."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "decisiones.md",
+      "summary": "El paso 8.35 requiere evidencia para el alcance aprobado o una excepción específica de etapa 8."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/rest/search/search#search-repositories",
+      "summary": "Acceso público, identificación del repositorio y parámetros de página de la búsqueda REST de repositorios."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories",
+      "summary": "Campos de búsqueda por defecto, inclusión del README y diferencia con la búsqueda de archivos."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/rest/search/search#search-code",
+      "summary": "Límites de rama, tamaño y página. Persiste la discrepancia sobre autenticación entre la descripción de la operación y la sección de tokens."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://github.blog/changelog/2023-03-10-changes-to-the-code-search-api/",
+      "summary": "El anuncio oficial de 2023 establece autenticación obligatoria y cuota separada para código."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/search-github/searching-on-github/searching-code",
+      "summary": "Sintaxis del buscador REST de código y exclusiones del índice por tamaño, archivo, actividad y bifurcación."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/search-github/github-code-search/about-github-code-search",
+      "summary": "Requisitos de sesión, exclusiones y máximo de resultados del buscador web de código. Su cobertura no es exhaustiva."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/rest/search/search#about-search",
+      "summary": "Cuotas de búsqueda, máximo de resultados, repositorios considerados y señales de tiempo agotado o acceso limitado."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api#using-link-headers",
+      "summary": "Interpretación de las relaciones de la cabecera Link para reconocer la página siguiente."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/rest/rate-limit/rate-limit",
+      "summary": "Las familias de cuota search y code_search se contabilizan por separado. Las cabeceras de la respuesta tienen prioridad para esa petición."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "summary": "Límites secundarios, cabeceras de cuota, esperas y reinicio de la ventana."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#h-api-terms",
+      "summary": "La sección H limita el uso excesivo, la elusión de cuotas y el uso de información para spam. Contempla acceso de alto volumen por suscripción."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies#7-information-usage-restrictions",
+      "summary": "Restricciones sobre automatización excesiva, tratamiento de datos personales y usos de la información."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://github.com/pricing",
+      "summary": "Precio de referencia del plan GitHub Free y destinatarios."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/billing/get-started/how-billing-works",
+      "summary": "Diferencia entre plan, suscripción y consumo medido de productos facturables."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-21",
+      "target": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#l-payment",
+      "summary": "La sección L recoge las responsabilidades fiscales y de pago."
+    }
+  ],
+  "coverage": {
+    "scope": "Hipótesis ficticia para dos fichas inocuas de Bruma Nácar en repositorios públicos. Los identificadores son alias de ejemplo y deben sustituirse por referencias depuradas aprobadas antes del ensayo. Por cada muestra, cotejar por separado el nombre completo y la URL del repositorio en la búsqueda de repositorios, y el repositorio, la ruta, el enlace y la revisión si se conoce en la búsqueda de código. Conservar la modalidad y la consulta de cada hallazgo. En la segunda ficha, el tercero autorizado publica una guía que identifica a Bruma Nácar y enlaza bruma-nacar.example. Registrar por separado publicador, empresa relacionada, indicios y confianza. Una mención aislada no demuestra propiedad ni concede permiso de descarga. Un HTTP 200 sin la coincidencia esperada deja la muestra pendiente.",
+    "expected": {
+      "repositorio-propio": "propietario-ejemplo/fichas",
+      "archivo-propio": "propietario-ejemplo/fichas/docs/guia-bruma.md",
+      "repositorio-tercero": "taller-brisa/guias",
+      "archivo-tercero": "taller-brisa/guias/fichas/bruma-nacar.md"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}

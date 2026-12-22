@@ -1,0 +1,73 @@
+<section id="vm-f" lang="es" aria-label="Cómo funcionará VampaMax">
+<style>
+#vm-f{--edge:color-mix(in srgb,var(--foreground) 62%,var(--background));--rule:color-mix(in srgb,var(--foreground) 26%,var(--background));--side:color-mix(in srgb,var(--foreground) 8%,var(--background));--sea:color-mix(in srgb,var(--viz-series-1) 83%,var(--foreground));--sun:color-mix(in srgb,var(--viz-series-2) 85%,var(--foreground));--wash:color-mix(in srgb,var(--viz-series-1) 14%,var(--background));container-type:inline-size}
+#vm-f .flow{display:grid;grid-template-columns:1fr 10% 1fr 10% 1fr;align-items:center;row-gap:10px;padding-block:10px}
+#vm-f svg{width:100%;display:block;stroke:var(--edge);fill:var(--background);stroke-linejoin:round;stroke-linecap:round}
+#vm-f svg *{vector-effect:non-scaling-stroke}
+#vm-f .side{fill:var(--side)}
+#vm-f .key{stroke:var(--sea);stroke-width:2;fill:var(--wash)}
+#vm-f .rule{stroke:var(--rule);stroke-width:1.6;fill:none}
+#vm-f .link{height:16px;stroke-width:1.5;fill:none}
+#vm-f .down{display:none}
+#vm-f .caption{grid-column:var(--c);grid-row:2;align-self:start;text-align:center;line-height:1.45;text-wrap:pretty}
+#vm-f h3{font-size:1.06em;margin:0 0 5px}
+@container (max-width:570px){
+#vm-f .flow{grid-template-columns:40% 1fr;column-gap:16px;row-gap:2px}
+#vm-f .caption{grid-column:2;grid-row:auto;align-self:center;text-align:left}
+#vm-f .link{height:36px;grid-column:1/-1;width:40%}
+#vm-f .down{display:inline}
+#vm-f .across{display:none}
+}
+</style>
+<div class="flow">
+<svg viewBox="0 0 180 134" aria-hidden="true">
+<g transform="matrix(1 .25 -.55 .68 54 16)">
+<path class="side" d="M0 94h116V0l3 4v94H3Z"/>
+<rect width="116" height="94" rx="3"/>
+<path class="rule" d="M0 15h116M9 8h2m6 0h2m6 0h2"/>
+<path class="key" d="M12 69V28h29v41m0-26h16v26M7 69h55"/>
+<path class="key" d="M20 37h3m8 0h3m-14 9h3m8 0h3m-14 9h3m8 0h3m-10 14V60h7v9M48 51h2m-2 8h2"/>
+<path class="rule" d="M69 30h35M69 39h26M69 53h35M69 62h21"/>
+<rect x="69" y="73" width="35" height="11" rx="3" fill="var(--sea)" stroke="none"/>
+</g>
+</svg>
+<div class="caption" style="--c:1"><h3>Eliges una empresa</h3>Indicas su nombre, su dominio y cada cuánto buscar en fuentes públicas.</div>
+<svg class="link" aria-hidden="true">
+<defs><marker id="vm-tip" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" stroke="var(--edge)" stroke-width="1.5" fill="none"/></marker></defs>
+<line class="across" x1="1" x2="98%" y1="50%" y2="50%" marker-end="url(#vm-tip)"/>
+<line class="down" x1="50%" x2="50%" y1="1" y2="98%" marker-end="url(#vm-tip)"/>
+</svg>
+<svg viewBox="0 0 180 134" aria-hidden="true">
+<g transform="matrix(1 .25 -.55 .68 78 12)">
+<path class="side" d="M-9 12h83v110H-9z"/>
+<path d="M-5 6h83v110H-5z"/>
+<path d="M0 0h62l22 21v89H0zM62 0v21h22"/>
+<path class="key" d="M12 18h32"/>
+<path class="rule" d="M12 35h60M12 44h46M12 54h54M12 75h56M12 85h48M12 95h51"/>
+</g>
+<path d="M129 82l28 28" stroke-width="8"/>
+<circle cx="109" cy="62" r="28" class="key"/>
+<path d="M94 55h29m-29 15h20" class="rule"/>
+<path stroke="var(--sun)" stroke-width="3" d="M94 62h29"/>
+</svg>
+<div class="caption" style="--c:3"><h3>VampaMax compara</h3>Guarda las referencias y detecta cambios. Con tu permiso, la IA señala posibles riesgos.</div>
+<svg class="link" aria-hidden="true">
+<line class="across" x1="1" x2="98%" y1="50%" y2="50%" marker-end="url(#vm-tip)"/>
+<line class="down" x1="50%" x2="50%" y1="1" y2="98%" marker-end="url(#vm-tip)"/>
+</svg>
+<svg viewBox="0 0 180 134" aria-hidden="true">
+<g transform="matrix(1 .25 -.55 .68 93 7)">
+<rect class="side" x="3" y="4" width="72" height="140" rx="11"/>
+<rect width="72" height="140" rx="11"/>
+<path class="rule" d="M26 8h20M25 132h22"/>
+<rect x="6" y="16" width="60" height="108" rx="5" fill="var(--side)" stroke="none"/>
+<rect x="-17" y="29" width="101" height="40" rx="6"/>
+<path d="M-8 47l25-10-6 22-9-8-4 4 1-7zM-1 48l18-11" class="key"/>
+<path class="rule" d="M26 42h46M26 50h34M26 58h41"/>
+<circle class="key" cx="36" cy="97" r="16"/>
+<path class="key" d="M28 97l6 6 11-13"/>
+</g>
+</svg>
+<div class="caption" style="--c:5"><h3>Tú decides</h3>Si hay una novedad de alto riesgo, Telegram te avisa. Abres el enlace privado y confirmas o descartas el caso.</div>
+</div>
+</section>

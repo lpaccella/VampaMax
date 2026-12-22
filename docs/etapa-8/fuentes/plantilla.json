@@ -1,0 +1,35 @@
+{
+  "source_id": "ID",
+  "reviewed_on": "YYYY-MM-DD",
+  "status": "pending",
+  "reason": "Account, sample coverage and cost have not been verified.",
+  "account_alias": null,
+  "plan": "Account or access mode not confirmed.",
+  "capabilities": [],
+  "conditions": "Automation terms not reviewed.",
+  "pagination": "Continuation and end conditions not verified.",
+  "quotas": "Effective quota, unit and window unknown.",
+  "pricing": {
+    "rate": "Account rate unknown.",
+    "currency": null,
+    "taxes": "Unknown.",
+    "unit": "Unknown."
+  },
+  "references": [],
+  "coverage": {
+    "scope": "Intended coverage not confirmed.",
+    "expected": {},
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}
