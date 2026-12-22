@@ -6,7 +6,8 @@ secrets/
 __pycache__/
 *.py[cod]
 .aws/
-.agents/
+.agents/*
+!.agents/environment.json
 .codex/
 django_secret_key
 postgres_password
