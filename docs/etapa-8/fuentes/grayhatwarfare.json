@@ -1,0 +1,120 @@
+{
+  "source_id": "grayhatwarfare",
+  "reviewed_on": "2026-12-22",
+  "status": "pending",
+  "reason": "Revisión de consolidación del 2026-12-22 UTC. GrayHatWarfare Premium cuenta con evidencia histórica puntual sobre una única muestra pública de NOAA en AWS (etapa 1 el 2026-11-29 y paso 3.17 el 2026-12-05, una sola página, 0 EUR adicionales). Los permisos anteriores se agotaron con esos ensayos. Una prueba puntual no acredita paginación real entre páginas, cobertura general multiempresa, cuota operativa recurrente, saldo de créditos ni facturación real, ni habilita monitorización recurrente. Para resolver el cotejo de etapa 8 (8.72) el propietario debe confirmar el uso pretendido de GrayHatWarfare (manual o recurrente), el plan y renovación vigentes, la compatibilidad contractual del uso automatizado periódico, la cuota mensual real compartida entre empresas, la aceptación del coste y, si aplica, autorizar una verificación multipágina o aprobar una excepción acotada.",
+  "account_alias": "Cuenta GrayHatWarfare Premium del propietario",
+  "plan": "Premium en la cuenta de pruebas usada en etapa 1 (2026-11-29) y etapa 3 (3.17, 2026-12-05), autenticada mediante Authorization: Bearer. Según la documentación consultada el 2026-11-29, Registered (gratuito) limita cobertura y resultados (2 900 millones de archivos, tope de 2 000 resultados listables), Premium amplía cobertura (~19 500 millones de archivos) y filtros, y Enterprise añade paginación por cursor (scrolling-api). Falta confirmar para etapa 8 el estado y renovación actual de la cuenta, si Premium cubre el uso operativo previsto o si se requiere Enterprise, y qué cuota real aplica.",
+  "capabilities": [
+    "Alcance histórico puntual probado en etapas 1 y 3 (NOAA). En etapa 1 (2026-11-29) GET /api/v2/stats devolvió HTTP 200 y GET /api/v2/files con buckets=noaa-ghcn-pds.s3.amazonaws.com, keywords=ghcnd-inventory.txt, start=0 y limit=1 devolvió HTTP 200, meta.results=1 y una coincidencia exacta (aws, size=36400398, lastModified=1793250326) sin descargar el objeto. En etapa 3 (3.17, 2026-12-05) dos ejecuciones autorizadas desde Inventario completaron cobertura complete sobre el mismo recurso único con dos observaciones locales (12:12:59 y 12:18:12 UTC) conservando lastModified=2026-10-29T05:05:26Z y confirmando que el índice devuelve el host completo noaa-ghcn-pds.s3.amazonaws.com en bucket.",
+    "Límites de la evidencia histórica. La prueba puntual se limitó a una sola página y a una única referencia pública de AWS bajo CC0. No acredita paginación real entre páginas (3.16 solo verificó reanudación entre dos páginas con transporte HTTPX simulado), cobertura general sobre otros buckets o nubes en vivo (la fila de Azure en etapa 1 fue solo transcripción documental), ni comportamiento ante múltiples consultas o empresas.",
+    "Fechas e identidad en el índice. El esquema v2 aporta id, bucket, bucketId, filename, fullPath, url, size, type y lastModified (Unix). El proveedor advierte que id y bucketId pueden cambiar al actualizar el índice. Publicación y captura permanecen desconocidas y deben conservarse separadas de lastModified del proveedor y de la fecha UTC de observación local."
+  ],
+  "conditions": "Los permisos puntuales de etapa 1 y paso 3.17 se agotaron con aquellos ensayos y no autorizan lecturas adicionales ni monitorización recurrente. Aunque en 3.17 el propietario confirmó que su cuenta Premium admitía las dos consultas automatizadas puntuales de aquel recorrido, la cláusula 5.3 de los términos generales consultados el 2026-11-29 limita el acceso a las interfaces provistas y restringe el acceso automatizado salvo acuerdo separado, y exige atribución. Para uso recurrente multiempresa falta confirmar el alcance contractual del plan vigente, definir la cuota compartida por cuenta y mes calendario UTC (acuerdo 4.1 de etapa 4, probado solo con transporte simulado) y obtener autorización expresa. Conservar solo metadatos indexados sin abrir ni descargar objetos, sin IA real, Telegram ni gasto adicional. E6-01 sigue vigente.",
+  "pagination": "GET /api/v2/files usa paginación por desplazamiento (start=0, limit máximo 1 000 y valor por defecto 100, tope técnico de 1 000 000 de resultados sujeto al plan). Comparar start más len(files) con meta.results y comprobar meta.notice para detectar fin o recorte del plan. Enterprise ofrece además paging-mode=scrolling con meta.nextScrollId (cursor con caducidad). En los ensayos reales de NOAA la primera página devolvió el único resultado y agotó el conjunto; la continuación real entre dos páginas no se ha comprobado en vivo (solo simulada en 3.16 con dos páginas ficticias).",
+  "quotas": "La documentación consultada el 2026-11-29 fija límites de resultados por búsqueda/página (Registered: 2 000 resultados listables; limit<=1 000 por página; tope offset 1 000 000), pero no publica una cuota numérica de peticiones ni una ventana de tasa para GET /api/v2/files. En etapa 1 y en 3.17 (donde se ejecutaron 4 llamadas reales: 3 intentos de inventario y 1 lectura diagnóstica) quedaron sin medir el saldo de créditos, la tasa efectiva y el consumo facturable. El límite mensual compartido de etapa 4 (2 intentos/mes en ensayos) corresponde exclusivamente a transporte simulado. Cuota operativa, tasa y saldo real para uso recurrente siguen siendo desconocidos.",
+  "pricing": {
+    "rate": "Tarifas documentales registradas en etapa 1 (2026-11-29, sin nueva consulta ni contratación en etapa 8): Registered 0 EUR/mes, Premium 25 EUR/mes, Enterprise 80 EUR/mes (con precio promocional publicado de 55 EUR/mes). Los ensayos puntuales de etapa 1 y 3.17 autorizaron 0 EUR adicionales sobre la suscripción Premium existente sin medir facturación ni precio de renovación. Faltan confirmar la tarifa vigente, el coste de renovación o créditos para uso recurrente y la aceptación expresa del coste en etapa 8.",
+    "currency": "EUR",
+    "taxes": "La tabla pública consultada el 2026-11-29 no especificó el tratamiento del IVA ni otros impuestos aplicables para la cuenta prevista. Faltan jurisdicción, desglose fiscal e importe final.",
+    "unit": "Suscripción mensual por plan (EUR/mes). No consta una tarifa monetaria pública por petición aislada y el consumo de créditos por llamada de API en Premium quedó sin medir."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La matriz de etapa 1 aprobó GrayHatWarfare Premium como primer conector con acceso y cobertura puntuales sobre NOAA y dejó pendiente la cuota efectiva para el monitor y la medición de facturación."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#grayhatwarfare-noaa-20261129",
+      "summary": "Lectura real puntual de GET /api/v2/files (start=0, limit=1) sobre noaa-ghcn-pds/ghcnd-inventory.txt con HTTP 200 y una única coincidencia sin descarga."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#grayhatwarfare-costo",
+      "summary": "Autorización puntual de 0 EUR adicionales hasta dos páginas sobre la cuenta Premium existente; saldo de créditos, facturación y renovación quedaron sin medir."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#grayhatwarfare-primer-conector",
+      "summary": "Elección de GrayHatWarfare Premium API como primer conector del inventario inicial."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-12-05",
+      "target": "../etapa-3/aceptacion.md#resultado-final-del-inventario",
+      "summary": "Aceptación 3.17 sobre NOAA: dos ejecuciones completadas, un recurso y dos observaciones (12:12:59 y 12:18:12 UTC) con cuatro llamadas reales totales, 0 EUR adicionales y sin medir facturación."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-12-05",
+      "target": "../etapa-3/aceptacion.md#autorización-de-317",
+      "summary": "Autorización puntual de 3.17 limitada a la muestra NOAA con max_requests=1, max_offset=0, page_limit=1 y 0 EUR adicionales; permiso agotado tras el ensayo."
+    },
+    {
+      "kind": "simulated",
+      "date": "2026-12-05",
+      "target": "../etapa-3/aceptacion.md#evidencias-cotejadas",
+      "summary": "El ensayo 3.16 verificó recuperación y paginación entre dos páginas únicamente con transporte HTTPX simulado y red desactivada."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-05",
+      "target": "../etapa-4/decisiones.md",
+      "summary": "Confirma que la autorización de etapa 3 fue puntual y que la cuota recurrente mensual por cuenta de etapa 4 se ejercitó solo sobre transporte simulado."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "decisiones.md",
+      "summary": "El paso 8.10 plantea qué uso de GrayHatWarfare se pretende cubrir y el paso 8.72 exige cotejar las ocho fuentes incluida GrayHatWarfare antes de la biblioteca."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-11-29",
+      "target": "https://buckets.grayhatwarfare.com/docs/api/v2",
+      "summary": "Referencia de Buckets API v2 consultada en etapa 1: autenticación Bearer, GET /api/v2/files, esquema de campos, limit y paginación por offset."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-11-29",
+      "target": "https://buckets.grayhatwarfare.com/docs/api/v2/scrolling-api",
+      "summary": "Documentación consultada en etapa 1 sobre paginación por cursor (nextScrollId) exclusiva de Enterprise."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-11-29",
+      "target": "https://buckets.grayhatwarfare.com/packages",
+      "summary": "Tabla de planes y precios mensuales en EUR consultada en etapa 1 (Registered, Premium, Enterprise)."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-11-29",
+      "target": "https://grayhatwarfare.com/terms",
+      "summary": "Condiciones generales consultadas en etapa 1: secciones 4 y 5 sobre interfaces permitidas, restricciones al acceso automatizado y atribución."
+    }
+  ],
+  "coverage": {
+    "scope": "Alcance histórico puntual ya observado en etapa 1 (2026-11-29) y etapa 3 (3.17, 2026-12-05): una única página de GET /api/v2/files para el objeto público de NOAA (noaa-ghcn-pds.s3.amazonaws.com / ghcnd-inventory.txt, tipo aws) sin descarga y con permisos ya agotados. Esa evidencia histórica no sustituye la verificación de etapa 8 ni autoriza monitorización recurrente: quedan pendientes confirmar el uso pretendido (manual o recurrente), comprobar paginación real entre páginas si aplica, medir cuota/saldo/facturación y validar cobertura sobre muestras reales adicionales o aprobar una excepción acotada antes de 8.72. No se ha ejecutado ninguna lectura nueva en etapa 8.",
+    "expected": {
+      "noaa-ghcn-inventory-puntual": "grayhatwarfare/aws/noaa-ghcn-pds.s3.amazonaws.com/ghcnd-inventory.txt"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}

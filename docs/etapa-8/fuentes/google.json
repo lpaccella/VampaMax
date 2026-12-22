@@ -1,0 +1,176 @@
+{
+  "source_id": "google",
+  "reviewed_on": "2026-12-22",
+  "status": "pending",
+  "reason": "Revisión documental del 2026-12-22 UTC. La etapa 1 aplazó la aceptación de Google Dorks y no constan lecturas reales, coincidencias observadas ni una excepción de etapa 8. A diez días del 2027-01-01, Google mantiene cerrada Custom Search JSON API a nuevos clientes y confirma su discontinuación definitiva y el fin de la opción Search the entire web para motores existentes el 2027-01-01 sin prórroga. La alternativa recomendada por Google (Agent Search, antes Vertex AI Search) cubre como máximo 50 dominios designados y no toda la web, y la solución comercial de toda la web carece de especificación técnica, cuota y tarifa públicas. Para 8.65 el propietario debe decidir si dispone de un mecanismo autorizado compatible, si aprueba una excepción o recorte de alcance, y en su caso confirmar cuenta, muestra propia inocua A02, operación exacta, máximo de llamadas incluidos fallos y reintentos, coste aceptado con moneda e impuestos y duración en segundos.",
+  "account_alias": "Cuenta de búsqueda automatizada del propietario",
+  "plan": "El alias procede de etapa 0. No existe ningún plan público abierto de Google que ofrezca acceso automatizado por API a toda la web para clientes nuevos. Custom Search JSON API está cerrada a altas nuevas y se discontinúa el 2027-01-01 para clientes existentes; Programmable Search Engine eliminó Search the entire web para motores nuevos el 2026-01-20 y la retira en motores existentes el 2027-01-01 (dejando el Search Element gratuito solo para hasta 50 dominios como widget web, no como API automatizada). Agent Search (antes Vertex AI Search) opera en Google Cloud sobre hasta 50 dominios designados con pago por consumo (General Pricing) o suscripción (Configurable Pricing). La solución de toda la web de Google remite a un formulario comercial sin plan público confirmado (cerrado en la comprobación documental de etapa 1 y sin oferta pública a 2026-12-22). Falta confirmar si la cuenta prevista tiene algún acceso habilitado o si el propietario decide una excepción de alcance.",
+  "capabilities": [
+    "Retirada de Custom Search JSON API y Search the entire web (fechas revalidadas el 2026-12-22 UTC). Desde el 2026-01-20 todo motor nuevo de Programmable Search Engine debe configurarse por sitios designados (hasta 50 dominios distintos y 5 000 patrones URL, sin sufijos públicos como *.com; solo ONG, instituciones educativas acreditadas y agencias gubernamentales pueden quedar exentas del límite de 50 dominios). Los motores previos con Search the entire web conservan esa opción solo hasta el 2027-01-01 (si se desactiva no puede reactivarse) y la API JSON cierra para clientes existentes el 2027-01-01 sin opción de prórroga documentada.",
+    "Conservación del literal en Custom Search JSON API (vía temporal en retirada). GET /customsearch/v1 recibe q, cx y key sin obligar a añadir site:. La respuesta devuelve queries.request[0].searchTerms para cotejar el texto registrado, spelling para advertir correcciones e items[].link para los enlaces. No obstante, el motor aplica filtrado automático de duplicados y agrupamiento por host por defecto y Programmable Search Engine devuelve resultados que pueden diferir de Google Search (subconjunto priorizado).",
+    "Alcance y literalidad en Agent Search (antes Vertex AI Search, alternativa de Google para hasta 50 dominios). No ofrece búsqueda abierta de toda la web: requiere crear un almacén de datos Website Content con patrones de URL declarados y Enterprise edition features habilitado (desactivando Generative Responses para parecerse a la antigua Custom Search Site Restricted JSON API). Admite clave de API en servingConfigs.searchLite (solo sitios web públicos) u OAuth 2.0 en servingConfigs.search. En literalidad: queryExpansionSpec.condition viene en DISABLED por defecto, pero spellCorrectionSpec.mode viene en AUTO por defecto (puede ejecutar una consulta corregida salvo que se fuerce SUGGESTION_ONLY). Usar comillas dobles desactiva la búsqueda semántica, soporta AND y OR pero no NOT, y no acredita la semántica completa de operadores Google Dorks.",
+    "Solución de búsqueda de toda la web de Google. Los anuncios oficiales de octubre y noviembre de 2026 siguen derivando a un formulario de interés para casos que superen 50 dominios o requieran todo el índice web, sin documentación pública de endpoints, soporte del literal, paginación, cuotas ni precios."
+  ],
+  "conditions": "No sustituir el mecanismo ni realizar scraping: las Spam Policies de Google Web Search prohíben expresamente el tráfico automatizado (machine-generated traffic) y el acceso automatizado a Google Search sin permiso expreso. Custom Search JSON API exige aceptar Google APIs Terms of Service, Programmable Search Engine Terms of Service y Custom Search JSON API Additional Terms. La sección 5.e de Google APIs Terms prohíbe raspar, construir bases de datos o crear copias permanentes del contenido devuelto y limitar la caché a lo permitido por sus cabeceras salvo permiso expreso del titular o ley aplicable (con obligación de borrar caché al terminar). Las secciones 1.1 y 1.3 de Programmable Search Engine Terms presuponen consultas originadas por usuarios finales desde un sitio web y prohíben enmarcar, cachear o modificar resultados salvo acuerdo con Google; además, el servicio no garantiza cobertura completa de los dominios configurados. Dudas críticas abiertas: (1) indisponibilidad práctica de Custom Search JSON API y de toda la web a partir del 2027-01-01, (2) compatibilidad legal de persistir referencias e inventario en VampaMax frente a las restricciones de almacenamiento y caché de Google APIs/PSE, (3) imposibilidad de abrir directamente en esta sesión el formulario comercial de toda la web y el texto de answer/4513751 desde el lector web automatizado (bloqueo de navegación directa a dominios de Google; contrastado mediante resultados oficiales indexados y la evidencia de etapa 1), y (4) falta de decisión del propietario sobre alcance, mecanismo alternativo o excepción. Prohibido generar consultas de búsqueda de secretos o añadir restricciones implícitas (como site:) al literal. E6-01 sigue vigente, sin IA real, Telegram ni gasto autorizado.",
+  "pagination": "En Custom Search JSON API (hasta el 2027-01-01): máximo 10 resultados por página (num<=10), índice inicial start (base 1) y tope absoluto de 100 resultados por consulta (start + num > 100 devuelve error). queries.nextPage[0].startIndex indica la siguiente página y nextPage se omite al alcanzar la última página disponible; totalResults es solo un estimado. Si se autorizara un ensayo temporal, se limitaría a comprobar como máximo la segunda página cuando exista nextPage. En Agent Search (hasta 50 dominios): pageSize por defecto 10 y máximo 25 en indexación web básica (25 por defecto y 50 máximo en indexación web avanzada), con paginación por offset / pageToken. Para la solución de toda la web de Google, el mecanismo y los límites de paginación son desconocidos. No se ha observado ninguna página.",
+  "quotas": "En Custom Search JSON API (solo clientes existentes hasta el 2027-01-01): 100 consultas incluidas por día y tope máximo de 10 000 consultas por día con facturación habilitada en Google Cloud Console. En Agent Search (solo hasta 50 dominios): sin franquicia gratuita diaria equivalente; el modelo General Pricing factura por consumo sin tope diario fijo publicado aquí y Configurable Pricing parte de suscripciones mínimas de 1 000 consultas por minuto (QPM) por proyecto y 50 GiB/mes de almacenamiento. Para la solución de toda la web de Google, la cuota, la unidad de medida y la ventana temporal son desconocidas. En cualquier ensayo autorizado, cada intento HTTP —incluidos fallos y reintentos— consume del tope max_calls aprobado. Saldos, elegibilidad y cuotas efectivas de la cuenta prevista siguen siendo desconocidos.",
+  "pricing": {
+    "rate": "Precios públicos consultados el 2026-12-22 UTC: (1) Custom Search JSON API (solo clientes existentes hasta la discontinuación del 2027-01-01): 100 consultas/día incluidas y 5 USD por 1 000 consultas adicionales hasta 10 000/día. (2) Agent Search (solo hasta 50 dominios, no toda la web): Search Standard Edition 1,50 USD por 1 000 consultas; Search Enterprise Edition (requerida para búsqueda de sitios web) 4,00 USD por 1 000 consultas; Advanced Generative Answers +4,00 USD por 1 000 consultas; indexación avanzada de sitios web desde 5,00 USD por GB/mes (~2 000 páginas). (3) Solución de toda la web de Google: tarifa, moneda, impuestos y unidad de cobro desconocidos al requerir contacto comercial cerrado/sin precios públicos. Falta elegir mecanismo y aceptar expresamente el coste antes de cualquier prueba.",
+    "currency": "USD",
+    "taxes": "Según Custom Search JSON API Additional Terms, el cliente asume todos los cargos, impuestos aplicables e intereses de demora; los importes publicados en Google Cloud / Agent Search excluyen impuestos. Para la solución de toda la web el tratamiento fiscal y la jurisdicción contractual son desconocidos.",
+    "unit": "Bloques de 1 000 consultas (Custom Search JSON API hasta 2027-01-01 y Agent Search en General Pricing), más GB/mes para indexación web avanzada o suscripción QPM y GiB/mes en Configurable Pricing. Para la solución de toda la web la unidad de cobro es desconocida."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La fila google de etapa 1 registró Custom Search JSON API cerrada a nuevos clientes, cierre el 2027-01-01, 100 consultas/día incluidas y 5 USD por 1 000 adicionales, con vía de toda la web y acceso pendientes."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#google-etapa-8",
+      "summary": "El propietario aplazó hasta etapa 8 la validación del mecanismo autorizado y su cobertura efectiva. Ese aplazamiento no autoriza pruebas ni gasto."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "../etapa-0/pruebas-fuentes.md#decisiones-pendientes-por-fuente",
+      "summary": "Exige confirmar mecanismo automatizado admisible, cobertura, página pública inocua, consulta literal y plantilla con {empresa} y {dominio}, y tope de gasto (A02)."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "decisiones.md",
+      "summary": "La resolución 8.65 exige evidencia depurada de acceso y coincidencia real para la cuenta y modalidad previstas con coste aceptado o una excepción específica y trazable de etapa 8."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "aceptacion.md#consultas-y-consumo",
+      "summary": "Define los textos exactos del caso ficticio A02: dominio bruma-nacar.example, literal \"Bruma Nácar\" \"guía pública\", plantilla \"{empresa}\" \"{dominio}\" \"guía pública\" y expansión sin añadir site:."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developers.google.com/custom-search/v1/overview",
+      "summary": "Confirma que Custom Search JSON API sigue cerrada a nuevos clientes, mantiene el cierre el 2027-01-01, fija 100 consultas gratis/día y 5 USD por 1 000 hasta 10 000/día para existentes, y deriva a Vertex AI Search (hasta 50 dominios) o contacto para toda la web."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://support.google.com/programmable-search/answer/12397162?hl=en",
+      "summary": "Documenta la transición iniciada el 2026-01-20: motores nuevos limitados a Sites to search (máximo 50 dominios y 5 000 patrones URL), motores existentes con Search the entire web hasta el 2027-01-01 sin reactivación tras apagarlo."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://support.google.com/programmable-search/thread/473199482/updates-to-our-web-search-products-programmable-search-engine-capabilities?hl=en",
+      "summary": "Anuncio oficial de transición (octubre 2026): ratifica el 2027-01-01 para completar la migración de Search the entire web y Custom Search JSON API hacia Search Element (<=50 dominios), Vertex AI Search (<=50 dominios) o formulario de interés de toda la web."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://support.google.com/programmable-search/thread/478085615/existing-json-api-customer-path-to-full-web-search-after-jan-1-2027?hl=en",
+      "summary": "Confirmación en soporte oficial (noviembre 2026) de que no existe opción de prórroga para mantener Search the entire web más allá del 2027-01-01 y que el único canal de interés es el formulario comercial."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developers.google.com/custom-search/v1/using_rest",
+      "summary": "Parámetros obligatorios (key, cx, q), metadatos queries.request y queries.nextPage (ausente en la última página) y tope de 100 resultados."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developers.google.com/custom-search/v1/reference/rest/v1/cse/list",
+      "summary": "Referencia REST de cse.list: máximo 10 resultados por página (num), índice start, error si start+num>100, filtros opcionales y filtrado automático de duplicados/host crowding por defecto."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developers.google.com/custom-search/v1/reference/rest/v1/Search",
+      "summary": "Esquema de respuesta de Custom Search JSON API: queries.request[].searchTerms, totalResults estimado, spelling e items[].link."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developers.google.com/custom-search/terms",
+      "summary": "Términos adicionales de Custom Search JSON API: exige aceptar API ToS y PSE ToS, imputa cargos e impuestos al cliente, prohíbe eludir tarifas y regula avisos de discontinuación."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developers.google.com/terms",
+      "summary": "Sección 5.e de Google APIs Terms: prohíbe raspar, construir bases de datos o crear copias permanentes del contenido devuelto y exige borrar caché al terminar."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://support.google.com/programmable-search/answer/1714300?hl=en",
+      "summary": "Términos de Programmable Search Engine: consultas de usuarios finales desde un Sitio, prohibición de enmarcar, cachear o modificar resultados salvo acuerdo y exclusión de garantía de cobertura."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "summary": "La política contra tráfico generado por máquinas prohíbe enviar consultas automatizadas o hacer scraping de Google Search sin permiso expreso."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse",
+      "summary": "Guía de migración a Agent Search (actualizada 2026-12-10): búsqueda sobre patrones de URL designados con Enterprise edition features, desactivación de Generative Responses y uso de API key en searchLite u OAuth 2.0 en search."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results",
+      "summary": "Referencia de consulta de Agent Search: pageSize (máx. 25 web básico / 50 avanzado), offset, búsqueda exacta entre comillas (apaga búsqueda semántica), soporte AND/OR sin NOT."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/SpellCorrectionSpec",
+      "summary": "SpellCorrectionSpec en Agent Search: por defecto (MODE_UNSPECIFIED) aplica Mode.AUTO y puede ejecutar la consulta corregida; SUGGESTION_ONLY devuelve corrected_query sin alterar la consulta."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/QueryExpansionSpec",
+      "summary": "QueryExpansionSpec en Agent Search: la expansión de consulta está en DISABLED por defecto."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://cloud.google.com/generative-ai-app-builder/pricing",
+      "summary": "Precios vigentes de Agent Search en USD: Standard 1,50 USD/1 000 consultas, Enterprise 4,00 USD/1 000 consultas, respuestas generativas avanzadas +4,00 USD/1 000."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://cloud.google.com/use-cases/site-search",
+      "summary": "Desglose de precios de Site Search en Vertex AI / Agent Search: 4,00 USD por 1 000 consultas e indexación avanzada desde 5,00 USD por GB/mes."
+    }
+  ],
+  "coverage": {
+    "scope": "Hipótesis ficticia basada en el caso A02 (aceptacion.md#consultas-y-consumo) sobre una página pública inocua propia ya indexada en bruma-nacar.example (sustituir el alias de la página, los textos y el dominio por la muestra propia autorizada antes de 8.65; prohibido generar consultas de búsqueda de secretos, hacer scraping o añadir restricciones implícitas). 1) literal-a02-pagina-propia: consulta literal intacta \"Bruma Nácar\" \"guía pública\". 2) plantilla-a02-pagina-propia: plantilla \"{empresa}\" \"{dominio}\" \"guía pública\" expandida únicamente con {empresa}=Bruma Nácar y {dominio}=bruma-nacar.example a \"Bruma Nácar\" \"bruma-nacar.example\" \"guía pública\", sin convertir el dominio en site: ni inyectar filtros implícitos. Para acreditar cada muestra deben comprobarse por separado: (a) conservación exacta del texto enviado frente al texto registrado/ejecutado por el mecanismo (en Custom Search JSON API: q frente a queries.request[0].searchTerms y revisión de spelling; en Agent Search: spellCorrectionSpec=SUGGESTION_ONLY, queryExpansionSpec=DISABLED y ausencia de alteración silenciosa), (b) recuperación de la URL exacta de la página propia inocua y conservación de ambas procedencias en el inventario, y (c) separación de la fecha UTC de consulta local. Una alteración implícita del literal o un HTTP 200 sin la URL esperada dejan la muestra pendiente; distinguir vacío válido, recorte de paginación (parcial), indisponibilidad o restricción de alcance/cierre (restringido) y fallo de servicio. No se ha ensayado ninguna consulta.",
+    "expected": {
+      "literal-a02-pagina-propia": "google/bruma-nacar.example/guia-publica/literal",
+      "plantilla-a02-pagina-propia": "google/bruma-nacar.example/guia-publica/plantilla"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}

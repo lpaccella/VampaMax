@@ -1,0 +1,171 @@
+{
+  "source_id": "urlscan",
+  "reviewed_on": "2026-12-22",
+  "status": "pending",
+  "reason": "Revisión documental del 2026-12-22 UTC. La etapa 1 aplazó la aceptación de urlscan.io. No constan lecturas autorizadas, coincidencias observadas, ventana histórica comprobada, saldos ni costes reales. Para 8.55 el propietario debe confirmar cuenta y plan vigentes (y si opera con equipo activo o clave de equipo), autorizar las muestras preexistentes y sus identificadores depurados, aprobar la operación exacta (Search API y, si procede, Result API), el máximo de llamadas incluidos fallos y reintentos, la duración en segundos y el coste máximo aceptado con moneda e impuestos. Quedan pendientes la aceptación del coste y la cobertura real. No consta una excepción de etapa 8.",
+  "account_alias": "Cuenta urlscan.io del propietario",
+  "plan": "El alias procede de etapa 0. La portada documental describe urlscan.io como servicio gratuito comunitario y la página de precios invita a empezar con la API gratuita, pero a fecha 2026-12-22 UTC la tabla pública de precios ya solo enumera los planes comerciales Automate, Professional, Enterprise, Ultimate y OEM, sin publicar las cuotas numéricas del nivel Free. Quedan sin confirmar el plan efectivo de la cuenta prevista, si existe un equipo activo que absorba las cuotas, el acceso a Search API y Result API, la ventana histórica aplicable y la tarifa contractual.",
+  "capabilities": [
+    "Búsqueda de escaneos preexistentes (GET /api/v1/search). Consulta el índice histórico de escaneos web (datasource=scans por defecto) mediante sintaxis Elasticsearch Query String. Devuelve referencias con task.uuid, task.time (alias date en búsqueda), task.visibility, task.url y page.url. Otros orígenes (hostnames, incidents, notifications, certificates) y campos avanzados (texto visible, DOM, veredictos, marcas, identificadores, portapapeles, WebSockets) requieren urlscan Pro.",
+    "Ventana histórica y retención documentadas. Desde el 2026-10-01 las búsquedas anónimas y de usuarios Free pueden quedar limitadas al historial reciente; cuando aplica el recorte, la respuesta devuelve search_date_limit_days con los días máximos hacia atrás, sin una cifra fija publicada en la documentación general. GET /api/v1/quotas expone además limits.maxSearchRangeMonths (ejemplo 6) y limits.maxRetentionPeriodDays. urlscan Pro anuncia búsqueda de escaneos public y unlisted hasta 2016, sujeta al alcance del plan. El proveedor no garantiza la retención de escaneos públicos y borra los privados tras su periodo de retención.",
+    "Visibilidad de registros preexistentes. La plataforma distingue public (visible en portada y búsqueda pública), unlisted (excluido de portada y búsqueda pública; visible para su titular/equipos y para suscriptores de urlscan Pro) y private (visible solo para su titular/equipos en búsqueda personalizada o conociendo el UUID exacto). En Search API una cuenta autenticada ve escaneos public ajenos y sus propios unlisted y private (incluidos los de sus equipos). Para escaneos de terceros, Free y Automate ven solo public; Professional, Enterprise, Ultimate y OEM amplían a public y unlisted.",
+    "Lectura por UUID y artefactos preexistentes. GET /api/v1/result/{scanId}/ devuelve el JSON completo de un escaneo existente (task, page, lists, data, stats, meta, verdicts y data.redirects desde 2026-04-02). Desde el 2026-05-04 exigen autenticación con cabecera API-Key o sesión iniciada tanto GET /api/v1/result/{scanId}/ como GET /dom/{scanId}/ y GET /responses/{fileHash}/. GET /screenshots/{scanId}.png también figura con apikeyAuth en OpenAPI. En Result API, HTTP 404 deja la disponibilidad por confirmar (o escaneo sin terminar) y HTTP 410 indica borrado por el proveedor. En VampaMax el ensayo se limita a metadatos depurados, excluyendo descarga de DOM, capturas o cuerpos en bruto.",
+    "Fecha y procedencia. task.time registra el instante ISO 8601 UTC de creación del escaneo histórico, task.url la URL solicitada originalmente y page.url la URL final tras redirecciones. Conservar separadas la fecha histórica del registro y la fecha UTC de consulta local. Cada escaneo es una instantánea puntual y no acredita el estado actual de la página (A21)."
+  ],
+  "conditions": "Limitar la hipótesis estrictamente a lecturas de registros preexistentes de páginas de demostración autorizadas, conservando solo metadatos depurados. Quedan excluidos el envío de URL (POST /api/v1/scan), Live Scanning, cualquier escaneo nuevo, el contacto con el sitio registrado, el seguimiento recurrente y la descarga de DOM, capturas o respuestas en bruto. La cabecera prevista es API-Key (api-key) de la cuenta autorizada, ya obligatoria en Result API, DOM y Responses desde el 2026-05-04 y recomendada para toda llamada. Los términos comunitarios restringen el servicio gratuito al uso personal salvo aprobación, prohíben revender o redistribuir material y exigen respetar documentación, cuotas y backoff. La FAQ contempla uso comercial interno habitual y remite al proveedor para grandes volúmenes o integración comercial. La tabla de precios del 2026-12-21 califica el uso comercial de Automate, Professional, Enterprise y Ultimate como limitado (prohibido compartir datos con terceros de forma masiva o alertar automáticamente a terceros) y exige plan OEM para incrustar datos o resultados API en productos o servicios ofrecidos a terceros. Dudas abiertas: confirmar el texto vigente completo de Terms of Service y API Best Practices (no accesibles directamente al lector documental en esta revisión, contrastados mediante referencias previas y fragmentos públicos) y verificar que el plan de la cuenta ampara el uso privado de VampaMax. Sin IA real, Telegram ni gasto autorizado; E6-01 sigue vigente.",
+  "pagination": "GET /api/v1/search ordena del escaneo más reciente al más antiguo en modo filtro (sin puntuación). Parámetros: q, size (tope OpenAPI <= 10 000; un aviso histórico de 2021 fijó límites de resultados por modalidad en 100 anónimos, 1 000 Free y 10 000 pagos, y GET /api/v1/quotas expone limits.maxSearchResults), search_after (valores de sort del último resultado —el más antiguo— separados por comas), datasource y collapse (solo actúa sobre la página actual). La condición oficial de parada es recibir menos resultados que size. No usar has_more para decidir otra página: total solo es exacto hasta 10 000 y has_more es false por debajo de 10 000 incluso cuando quedan páginas. Si se autoriza comprobar paginación, repetir la misma consulta y size una sola vez con search_after y registrar cobertura parcial si quedan resultados sin recorrer o falla la continuación. Registrar search_date_limit_days cuando aparezca para no confundir un recorte de ventana con ausencia total. Una búsqueda por task.uuid exacto apunta a un registro único y GET /api/v1/result/{scanId}/ no tiene paginación. No se observó ninguna página.",
+  "quotas": "Ventanas fijas e independientes por acción —minuto, hora y día (reinicio al minuto, hora y medianoche UTC)— compartidas entre interfaz web y API. Solo cuentan las respuestas HTTP 200 (y en Search, las búsquedas sintácticamente válidas). Las cabeceras X-Rate-Limit-Scope, Action, Window, Limit, Remaining, Reset y Reset-After informan la ventana más próxima a agotarse en valor absoluto; exceder una cuota devuelve HTTP 429. Unidades diferenciadas por lectura preexistente: search (peticiones de búsqueda en GET /api/v1/search o UI; cada página HTTP 200 con search_after consume 1 unidad) y retrieve (peticiones de resultado en GET /api/v1/result/{scanId}/, cuota separada). La tabla pública del 2026-12-21 publica cuotas diarias para planes comerciales: Automate 12 500 search y 25 000 retrieve; Professional 150 000 search y 150 000 retrieve; Enterprise 500 000 search y 500 000 retrieve; Ultimate 500 000 search y 1 000 000 retrieve; OEM a medida. Ya no publica cifras diarias para Free (etapa 1 registró 1 000 search y 10 000 retrieve en 2026-11-29). Dudas abiertas: la documentación pública no precisa la cuota efectiva del plan Free, ni el recuento exacto de cuotas para artefactos auxiliares (DOM, screenshots, responses) ni para GET /api/v1/quotas, ni si la cuenta prevista imputa consumo a cuotas personales o a un Active Team. Cada intento HTTP —incluidos fallos, reintentos y cualquier lectura de saldo autorizada— cuenta contra el tope de llamadas del ensayo. Saldos y ventanas efectivas de la cuenta desconocidos.",
+  "pricing": {
+    "rate": "Precios públicos consultados el 2026-12-22 UTC (página generada el 2026-12-21): Automate 5 000 USD/año (sin opción mensual); Professional 1 250 USD/mes o 12 500 USD/año; Enterprise 2 500 USD/mes o 25 000 USD/año; Ultimate 5 000 USD/mes o 50 000 USD/año; OEM por cotización. El encabezado menciona API gratuita y pruebas de 30 días en planes comerciales, pero la tabla ya no muestra una fila Free con importe ni cuotas. El aviso indica carácter meramente informativo (no constituye oferta formal). Falta confirmar la tarifa vigente de la cuenta y aceptar expresamente el coste del ensayo, incluso si es 0.",
+    "currency": "USD",
+    "taxes": "La página de precios indica explícitamente que los importes publicados en USD excluyen todos los impuestos aplicables. Faltan jurisdicción fiscal, tipo impositivo y desglose final para la cuenta prevista.",
+    "unit": "Suscripción por año (Automate), por mes o año (Professional, Enterprise, Ultimate) o contrato a medida (OEM). No se publica tarifa monetaria por petición individual; el uso se mide por cuotas de peticiones HTTP 200 independientes por acción (search y retrieve) en ventanas de minuto, hora y día."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La fila urlscan de etapa 1 registró acceso y cobertura pendientes, Free a 0 USD con 1 000 búsquedas/día y 10 000 resultados/día y ninguna lectura en vivo."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#urlscan-etapa-8",
+      "summary": "El propietario aplazó hasta etapa 8 la validación de búsqueda y lectura de escaneos existentes y su ventana histórica. Esa decisión no autoriza el ensayo."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "../etapa-0/pruebas-fuentes.md",
+      "summary": "La fila urlscan.io deja pendientes cuenta, URL autorizada, identificador del escaneo previo, permiso de consulta y cuota, sin gasto autorizado (A21)."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "decisiones.md",
+      "summary": "La resolución 8.55 exige evidencia depurada de acceso y coincidencia real para la cuenta prevista con coste aceptado o una excepción trazable de etapa 8."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/apis/urlscan-openapi/search",
+      "summary": "Referencia vigente de GET /api/v1/search: paginación con search_after, parada por tamaño menor a size, tope de total en 10 000, alcance de visibilidad y search_date_limit_days."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/pages/search-general",
+      "summary": "Reglas generales de consulta (actualizadas en diciembre de 2026): cuota compartida UI/API, orden descendente por fecha, sintaxis Elasticsearch, filtro date y límites de regex/comodines."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/pages/search-api-reference",
+      "summary": "Campos consultables en escaneos web (task.uuid, task.visibility, task.url, page.url, date) y separación de campos exclusivos de Professional, Enterprise y Ultimate."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/apis/urlscan-openapi/scanning/getresult",
+      "summary": "Especificación OpenAPI de GET /api/v1/result/{scanId}/ con apikeyAuth y estructura JSON de task, page, lists, data, stats, meta y verdicts."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/pages/result-api-reference",
+      "summary": "Definición de campos de Result API: task.time (ISO 8601), task.url, page.url (documento principal tras redirecciones), task.visibility y data.redirects."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/apis/urlscan-openapi/scanning/getdom",
+      "summary": "Documentación OpenAPI del grupo Scanning: distingue Result, Screenshot (/screenshots/{scanId}.png), DOM (/dom/{scanId}/) y Response (/responses/{fileHash}/), todos con apikeyAuth."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/guides/quickstart",
+      "summary": "Uso de la cabecera API-Key y semántica de respuestas HTTP 404 (inexistente, en curso o artefacto no guardado) y HTTP 410 (resultado eliminado)."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://urlscan.io/blog/2026/03/18/api-auth-required/",
+      "summary": "Anuncio oficial de autenticación obligatoria desde el 2026-05-04 para GET /api/v1/result/{scanId}/, GET /dom/{scanId}/ y GET /responses/{fileHash}/."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/changelog",
+      "summary": "Registro de cambios API hasta noviembre de 2026: entrada del 2026-10-01 sobre límite de historial de búsqueda y campo search_date_limit_days para anónimos y Free, y data.redirects del 2026-04-02."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/pages/visibility",
+      "summary": "Definición de niveles public, unlisted y private y retención limitada de escaneos privados."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/pages/faq",
+      "summary": "Instantáneas puntuales sin re-escaneo automático, ausencia de garantía de retención para escaneos públicos y criterio de uso comercial ordinario frente a grandes volúmenes o integración comercial."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/pages/api-rate-limits",
+      "summary": "Ventanas fijas por minuto, hora y día (reinicio a medianoche UTC), cómputo sobre HTTP 200, cabeceras X-Rate-Limit-* y respuesta HTTP 429."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/apis/urlscan-openapi/generic/getquotas",
+      "summary": "Esquema de GET /api/v1/quotas: muestra cuotas separadas para search y retrieve, scope, maxSearchRangeMonths, maxSearchResults, maxRetentionPeriodDays, queryableFields y queryVisibility."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://docs.urlscan.io/pages/user-accounts",
+      "summary": "Contabilización de cuotas entre cuenta personal, Active Team y Team API Key, y combinación de visibilidad de escaneos privados y campos consultables."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://urlscan.io/blog/2021/12/02/search-api-limitations-for-free-users/",
+      "summary": "Referencia histórica de límites en Search API (máximo de resultados 100 anónimos, 1 000 Free y 10 000 pagos; restricciones de regex y comodín inicial)."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://urlscan.io/pricing",
+      "summary": "Precios vigentes sin impuestos en USD (página del 2026-12-21), cuotas diarias comerciales de Search y Result Requests, visibilidad de terceros, restricciones de uso comercial limitado frente a OEM y ausencia de fila Free."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://urlscan.io/terms/",
+      "summary": "Condiciones de servicio (verificadas mediante fragmentos públicos indexados por restricción de lectura directa): uso personal salvo aprobación, respeto a documentación/cuotas/backoff y restricción de reventa o distribución."
+    }
+  ],
+  "coverage": {
+    "scope": "Hipótesis ficticia con dos registros públicos preexistentes de páginas de demostración autorizadas (sustituir alias, URLs, UUIDs y fechas ilustrativas por referencias depuradas aprobadas antes de 8.55; nunca enviar escaneos ni contactar el sitio). 1) registro-publico-en-ventana: escaneo public preexistente dentro de la ventana de búsqueda de la cuenta (ejemplo 2026-12-15T10:00:00Z). Debe comprobarse en GET /api/v1/search (y, si se aprueba, en GET /api/v1/result/{scanId}/) la concordancia exacta de task.uuid, task.visibility=public, task.url depurada, page.url si hubo redirección y task.time en UTC, registrando aparte la fecha UTC local de consulta (A21). 2) registro-fuera-de-ventana: escaneo public preexistente anterior a la ventana histórica esperada para Free/anónimo (ejemplo 2025-06-01T10:00:00Z). Permite verificar si GET /api/v1/search informa search_date_limit_days y excluye el registro por antigüedad —en cuyo caso debe registrarse restricción de ventana y no inexistencia ni cobertura completa— y, si se aprueba la consulta directa por UUID en Result API, distinguir disponibilidad (200), borrado (410) o indisponibilidad (404). Si la cuenta finalmente autorizada tiene una ventana amplia que cubre ambas fechas, documentar la ventana efectiva observada antes de resolver 8.55. No se ha ensayado ninguna muestra.",
+    "expected": {
+      "registro-publico-en-ventana": "urlscan/demo-bruma/pagina-publica/uuid-demo-01/2026-12-15T10:00:00Z",
+      "registro-fuera-de-ventana": "urlscan/demo-bruma/pagina-historica/uuid-demo-02/2025-06-01T10:00:00Z"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}

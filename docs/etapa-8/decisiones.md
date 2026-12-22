@@ -2,6 +2,8 @@
 
 **8.1 · 2026-12-21 UTC.** Prerrequisitos documentales cumplidos. Las [pruebas de etapa 8](aceptacion.md) quedan pendientes. Este registro no habilita lecturas, descargas, escaneos, capturas, IA, Telegram ni gasto.
 
+**8.10 · 2026-12-22 UTC.** Completadas las ocho fichas documentales de etapa 8 (todas `pending`, incluida [GrayHatWarfare](fuentes/grayhatwarfare.json) con su alcance histórico puntual de NOAA y límites para uso recurrente) y la [matriz comparativa](matriz.md). El orden propuesto para las siete series de C (`8.35`, `8.40`, `8.55`, `8.50`, `8.45`, `8.60`, `8.65`, con cotejo de las ocho en `8.72`) queda **pendiente de aprobación del propietario**. Esta consolidación no concede acceso, no aprueba excepciones ni autoriza gasto.
+
 ## Evidencia de partida
 
 - **Etapa 7 cerrada** el 2026-12-21 UTC para A14, A16 y A17 en el [alcance acordado](../etapa-7/cierre.md). El ensayo de un mensaje ficticio consumió la autorización de Telegram y se retiró la ruta temporal. Quedó sin comprobar la recarga visual del historial en el móvil tras guardar.
@@ -20,7 +22,7 @@ El [contrato de una página](../etapa-3/contrato-conector.md) separa referencias
 
 | Primer paso afectado | Pregunta pendiente | Quién decide | Límite mientras esté pendiente |
 |---|---|---|---|
-| 8.10 · Prioridad | ¿En qué orden incorporar las siete fuentes según cobertura adicional, acceso comprobado, restricciones y coste aceptable? ¿Qué uso de GrayHatWarfare se pretende cubrir? | Propietario con integraciones | Las revisiones documentales 8.3–8.10 pueden proponer un orden. Ninguna concede acceso. |
+| 8.10 · Prioridad | ¿En qué orden incorporar las siete fuentes según cobertura adicional, acceso comprobado, restricciones y coste aceptable? ¿Qué uso de GrayHatWarfare se pretende cubrir? ([Propuesta en matriz](matriz.md#orden-propuesto-para-el-bloque-c)) | Propietario con integraciones | El orden propuesto en [matriz.md](matriz.md) queda pendiente de aprobación explícita del propietario. Ninguna revisión documental concede acceso. |
 | 8.14 · Equivalencia | ¿Qué indicios permiten vincular dos orígenes al mismo recurso dentro de una empresa y cuándo acreditan también la misma revisión? | Propietario con backend y analista | Usar A07 como ejemplo positivo. Conservar separadas las coincidencias dudosas y las rutas exactas. No suprimir avisos por mera semejanza. |
 | 8.20 · Atribución | Si aparece un alias u origen nuevo, ¿qué evidencia adicional justifica ampliar las reglas de asociación o propiedad? | Propietario con analista | Mantener los [criterios de origen](../etapa-5/decisiones.md). Separar publicador, relación y permiso. Un homónimo no acredita control. |
 | 8.21 · Alcance por cuenta | ¿Qué empresa, fuente, consulta congelada, cuenta o modalidad, operación, posiciones y límites admite cada autorización? ¿Qué usos manuales o recurrentes cubre? | Propietario con integraciones | Denegar combinaciones sin autorización vigente. Una prueba puntual no permite activar el monitor. |

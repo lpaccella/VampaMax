@@ -1,0 +1,122 @@
+{
+  "source_id": "wayback",
+  "reviewed_on": "2026-12-22",
+  "status": "pending",
+  "reason": "Revisión documental del 2026-12-22 UTC. La etapa 1 aplazó la aceptación de Wayback Machine. No constan lecturas autorizadas, coincidencias observadas, verificación de continuación ni medición de tasa o bloqueos reales. Para 8.50 el propietario debe confirmar la modalidad de acceso (consulta pública sin autenticar al índice CDX u otra vía), autorizar la página de demostración y las dos capturas preexistentes con sus fechas exactas, aprobar la operación exacta sobre el índice CDX (sin capturas nuevas ni descarga de documentos archivados), el máximo de llamadas incluidos fallos y reintentos, la duración en segundos y la aceptación expresa del coste. No consta una excepción de etapa 8.",
+  "account_alias": "Acceso de lectura a Wayback Machine",
+  "plan": "El alias procede de etapa 0. Internet Archive es una biblioteca de investigación sin ánimo de lucro que ofrece acceso público gratuito a Wayback Machine sin plan comercial obligatorio. La modalidad propuesta es la lectura pública sin clave del índice histórico CDX (GET /cdx/search/cdx en web.archive.org). El software CDX contempla opcionalmente una cookie cdx-auth-token para URLs privadas, campos restringidos o índice secundario, fuera de este alcance. Archive-It es un servicio de suscripción independiente para colecciones institucionales y no aplica. Pendiente confirmar si la modalidad sin autenticar resulta viable bajo las protecciones anti-abuso HTTP 429 reforzadas en 2026 o si requiere cuenta o autorización previa del proveedor.",
+  "capabilities": [
+    "Lectura del índice histórico CDX (GET /cdx/search/cdx). Devuelve únicamente metadatos de capturas preexistentes en texto plano o JSON (output=json, con cabecera de columnas en la primera fila y gzip por defecto). Los campos públicos documentados son urlkey, timestamp, original, mimetype, statuscode, digest y length, seleccionables mediante fl=. Permite acotar por URL exacta (matchType=exact por defecto, además de prefix, host y domain), filtrar por expresión regular (filter=[!]campo:regex) y colapsar líneas adyacentes (collapse=campo[:N]).",
+    "Diferencia frente a Availability API y Memento. Wayback Availability JSON API (/wayback/available) solo devuelve la captura accesible más cercana a una fecha o un objeto vacío, sin paginación ni listado múltiple; por ello la verificación de dos capturas en fechas distintas requiere el índice CDX.",
+    "Fechas e instantes históricos. El campo timestamp usa 14 dígitos YYYYMMDDhhmmss y los parámetros from y to aplican un rango inclusivo de 1 a 14 dígitos. Internet Archive documenta un desfase habitual de 3 a 10 horas entre un rastreo y su aparición en Wayback Machine. En VampaMax se registra la fecha histórica de cada captura en UTC separada de la fecha UTC de consulta local; una entrada CDX acredita solo la captura indexada en esa fecha y no la vigencia actual de la página (A21).",
+    "Exclusiones y cobertura incompleta documentadas. Internet Archive advierte expresamente que no archiva toda la web ni garantiza que un sitio o fecha estén completos: pueden faltar páginas por no haberse rastreado, por protección con contraseña o formularios, por depender de JavaScript en el origen, por robots.txt o directivas META, por solicitud de exclusión del titular (info@archive.org), por retiradas de derechos de autor o por bloqueos preventivos de editores ante scraping de IA (FAQ actualizada en mayo-junio de 2026). Además, statuscode refleja el código recibido por el rastreador (2xx, 3xx, 4xx o 5xx) y existen registros warc/revisit de duplicados. La ausencia de filas nunca demuestra inexistencia histórica; distinguir vacío válido, recorte por paginación (parcial), exclusión o bloqueo HTTP 429 (restringido) y fallo de transporte o servicio."
+  ],
+  "conditions": "Limitar el alcance estrictamente a la lectura de metadatos del índice histórico CDX para una página de demostración autorizada. Quedan excluidos Save Page Now, cualquier solicitud de captura nueva, la recuperación o reproducción de documentos archivados (/web/<timestamp>/..., que además puede saltar a otra fecha o cargar recursos de la web viva), el contacto con el sitio registrado, el monitoreo recurrente, IA real, Telegram y gasto (E6-01 vigente). El uso de Wayback Machine está sujeto a los Terms of Use de Internet Archive y su guía de derechos: obliga a respetar la ley aplicable y los derechos de terceros (uso no infractor) y prohíbe interferir con otros usuarios, personal, servidores o recursos del Archivo. En mayo-junio y septiembre de 2026 Internet Archive reiteró que Wayback Machine está diseñada para lectores humanos, aplica rate limiting, filtrado y monitorización contra acceso abusivo y endureció los bloqueos HTTP 429 ante tráfico automatizado intensivo (con posibles falsos positivos). Dudas abiertas: el texto íntegro directo de archive.org/about/terms.php no pudo abrirse desde el lector documental en esta revisión (se contrastó mediante la Access Policy, la actualización oficial de Terms of Use en el blog y la guía de derechos); confirmar su redacción vigente y la admisibilidad de consultas automatizadas acotadas sobre CDX para uso interno privado antes de autorizar pruebas o uso periódico.",
+  "pagination": "CDX documenta dos mecanismos oficiales de paginación. 1) Continuación secuencial por clave (propuesta para VampaMax): combinar limit=N con showResumeKey=true; el servidor emite la clave al final (en línea aparte en texto o como elemento separado tras [] en JSON) solo si quedan filas sin devolver por alcanzar limit o el tope del servidor. Si la segunda página está autorizada, repetir exactamente la misma consulta añadiendo resumeKey=<clave> sin alterar url, from, to ni filtros. Una respuesta válida sin clave indica fin del tramo consultado; si la segunda página vuelve a emitir clave o falla la continuación, registrar cobertura parcial. Conviene verificar en la prueba si pedir un subconjunto de campos con fl= afecta a resumeKey cuando se omite urlkey. 2) Pagination API sobre índices secundarios ZipNum (showNumPages=true, page=i desde 0 y pageSize=P): permite dividir consultas grandes, pero opera sobre un único índice a la vez (puede devolver resultados menos recientes que una consulta no paginada) y responde HTTP 400 si no está habilitada. offset=M no escala porque relee desde el inicio. No se observó ninguna página.",
+  "quotas": "El software wayback-cdx-server documenta un tope configurable por defecto de 150 000 filas por consulta (y pageSize=50 bloques ZipNum de hasta ~3 000 líneas por bloque en Pagination API), pero Internet Archive no garantiza públicamente el límite efectivo vigente en web.archive.org. En cuanto a tasa de peticiones, Internet Archive aplica controles dinámicos de rate limiting, filtrado y monitorización y responde HTTP 429 Too Many Requests ante tráfico automatizado o excesivo (actualización oficial del 2026-09-15, que remite a info@archive.org en caso de bloqueos erróneos). La documentación pública consultada no publica un cupo numérico de peticiones por minuto, hora o día, ni un intervalo de espera oficial para CDX API, ni cabeceras garantizadas de saldo restante. Cada intento HTTP —incluidos fallos, 429 y reintentos— consume del tope max_calls que apruebe el propietario. El límite efectivo de filas, la ventana de tasa y la tolerancia de acceso sin autenticar siguen siendo desconocidos.",
+  "pricing": {
+    "rate": "Internet Archive describe el acceso público a Wayback Machine y sus colecciones como gratuito (0, sostenido por donaciones) y no publica una tarifa comercial para el índice CDX. Archive-It es un servicio institucional de suscripción distinto y queda fuera del alcance. La gratuidad documental no sustituye la confirmación de ausencia de cargos ni la aceptación expresa del coste del ensayo por el propietario.",
+    "currency": null,
+    "taxes": "Acceso público gratuito sin facturación, moneda ni régimen fiscal publicados. Si en el futuro se evaluara un servicio de pago o convenio específico, deberán verificarse moneda, jurisdicción e impuestos aplicables.",
+    "unit": "Acceso público gratuito al índice CDX sin unidad monetaria de cobro. Las unidades operativas documentadas son filas CDX por consulta y peticiones HTTP al servidor CDX."
+  },
+  "references": [
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/matriz.md",
+      "summary": "La fila wayback de etapa 1 registró acceso público gratuito descrito documentalmente, tasa y límite efectivo de filas desconocidos, acceso y cobertura pendientes y ninguna lectura en vivo."
+    },
+    {
+      "kind": "historical",
+      "date": "2026-11-29",
+      "target": "../etapa-1/decisiones.md#wayback-etapa-8",
+      "summary": "El propietario aplazó hasta etapa 8 la validación de la consulta CDX de capturas existentes con la muestra y modalidad previstas. Esa decisión no autoriza el ensayo."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "../etapa-0/pruebas-fuentes.md",
+      "summary": "La fila Wayback Machine deja pendientes URL, fecha de captura conocida, permiso de consulta, modalidad, límites y coste aplicable, sin gasto autorizado (A21)."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "decisiones.md",
+      "summary": "La resolución 8.50 exige evidencia depurada de acceso y coincidencia real para la muestra y modalidad previstas con coste aceptado o una excepción trazable de etapa 8."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md",
+      "summary": "Documentación oficial de Wayback CDX Server API: GET /cdx/search/cdx, campos públicos, matchType, from/to inclusivos, output=json, fl, filter, collapse, tope configurable de 150 000 filas, showResumeKey/resumeKey, Pagination API y cdx-auth-token."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://archive.org/help/wayback_api.php",
+      "summary": "Resumen de APIs de Wayback Machine: distingue Availability JSON API (una única captura más cercana), Memento API y Wayback CDX Server API."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.archive.org/help/using-the-wayback-machine/",
+      "summary": "Explica formato de marca temporal YYYYMMDDhhmmss, desfase de 3 a 10 horas, cobertura incompleta, exclusiones por robots.txt o solicitud del titular, códigos de captura y salto a otra fecha o a la web viva al reproducir."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.archive.org/help/wayback-machine-general-information/",
+      "summary": "Describe Wayback Machine como colección de acceso público gratuito sin afiliación obligatoria, su alcance parcial sobre páginas públicas y las retiradas por derechos de autor o exclusión."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.archive.org/help/faq-publishers-blocking-the-wayback-machine/",
+      "summary": "FAQ publicada en mayo-junio de 2026: documenta bloqueos de editores que crean huecos en la preservación y confirma que Wayback Machine aplica rate limiting, filtrado y monitorización contra scraping abusivo."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/",
+      "summary": "Actualización oficial del 2026-09-15 sobre protecciones HTTP 429 ante oleadas de tráfico automatizado de alto volumen, posibles falsos positivos y ausencia de umbrales numéricos públicos para APIs."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.archive.org/help/internet-archive-access-policy/",
+      "summary": "Política de acceso de Internet Archive como biblioteca sin ánimo de lucro de acceso gratuito, sujeta a los Terms of Use y a restricciones puntuales por derechos o colecciones especiales."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://help.archive.org/help/rights/",
+      "summary": "Guía de derechos y retiradas: recuerda que Internet Archive no garantiza el estado de derechos de autor del material y que el uso debe respetar la ley y los derechos de terceros."
+    },
+    {
+      "kind": "documentary",
+      "date": "2026-12-22",
+      "target": "https://blog.archive.org/2014/12/30/update-to-terms-of-use/",
+      "summary": "Referencia oficial sobre las cláusulas de los Terms of Use que prohíben interferir con usuarios, personal, servidores o recursos y exigen uso legal y no infractor."
+    }
+  ],
+  "coverage": {
+    "scope": "Hipótesis ficticia con dos capturas preexistentes en fechas diferentes de una misma página pública de demostración autorizada (sustituir alias, URL y marcas temporales ilustrativas por la página y los dos timestamps exactos aprobados antes de 8.50; nunca solicitar nuevas capturas ni recuperar documentos archivados). Consulta prevista sobre GET /cdx/search/cdx con matchType=exact, rango inclusivo from/to acotado a cubrir ambas fechas, output=json y campos públicos mínimos (urlkey, timestamp, original, mimetype, statuscode). 1) captura-historica-1: referencia de una captura anterior conocida (ejemplo 20250615100000 UTC). 2) captura-historica-2: referencia de una captura posterior conocida de la misma URL (ejemplo 20260915100000 UTC). Para acreditar cada coincidencia deben concordar exactamente la URL original depurada y el timestamp YYYYMMDDhhmmss, registrando aparte statuscode, mimetype y la fecha UTC local de consulta (A21). Una captura en otra fecha cercana no cuenta como coincidencia; si falta cualquiera de las dos capturas, distinguir vacío válido, recorte con resumeKey (parcial), exclusión o HTTP 429 (restringido) y fallo de servicio, manteniendo la muestra pendiente. No se ha ensayado ninguna muestra.",
+    "expected": {
+      "captura-historica-1": "wayback/demo-bruma/pagina-publica/20250615100000",
+      "captura-historica-2": "wayback/demo-bruma/pagina-publica/20260915100000"
+    },
+    "observed": {}
+  },
+  "operation": null,
+  "limits": {
+    "max_calls": null,
+    "duration_seconds": null,
+    "max_cost": null,
+    "currency": null
+  },
+  "authorization": null,
+  "trial": null,
+  "cost_acceptance": null,
+  "exception": null
+}
